@@ -106,7 +106,7 @@ function getSafeSmtpErrorMessage(err: unknown): string {
   const msg = smtpErr.message || (err instanceof Error ? err.message : '');
 
   if (code === 'EAUTH' || responseCode === 535 || /auth|invalid credentials/i.test(msg)) {
-    return 'Zoho SMTP authentication failed. Verify SMTP_USER, ensure SMTP_PASS is a Zoho App Password, and confirm SMTP_HOST matches your Zoho region (smtp.zoho.com.au or smtp.zoho.com).';
+    return 'Zoho SMTP authentication failed. Check that (1) SMTP Access is enabled in Zoho Mail Settings, (2) SMTP_USER is your primary Zoho mailbox email, and (3) SMTP_PASS is a valid Zoho App Password without spaces.';
   }
   if (responseCode === 553 || responseCode === 550 || command === 'MAIL FROM' || /relay|sender/i.test(msg)) {
     return 'Zoho SMTP rejected the sender address. Ensure MAIL_FROM uses the same email address (or verified alias) as SMTP_USER.';
@@ -124,6 +124,29 @@ function getSafeSmtpErrorMessage(err: unknown): string {
     return 'Unable to reach the Zoho SMTP server. Verify SMTP_HOST and SMTP_PORT in your environment settings.';
   }
   return 'Failed to send your submission via SMTP. Please check your Zoho mail configuration and try again.';
+}
+
+function isAuthError(err: unknown): boolean {
+  const smtpErr = (err && typeof err === 'object' ? err : {}) as SmtpErrorShape;
+  const code = typeof smtpErr.code === 'string' ? smtpErr.code.toUpperCase() : '';
+  const responseCode = typeof smtpErr.responseCode === 'number' ? smtpErr.responseCode : 0;
+  const msg = smtpErr.message || (err instanceof Error ? err.message : '');
+  return code === 'EAUTH' || responseCode === 535 || /auth|invalid credentials/i.test(msg);
+}
+
+function getZohoHostCandidates(configuredHost: string): string[] {
+  const lower = configuredHost.toLowerCase();
+  if (!lower.includes('zoho.')) {
+    return [configuredHost];
+  }
+  const regionalFallbacks = [
+    configuredHost,
+    'smtp.zoho.com.au',
+    'smtp.zoho.com',
+    'smtppro.zoho.com.au',
+    'smtppro.zoho.com',
+  ];
+  return Array.from(new Set(regionalFallbacks));
 }
 
 export async function POST(req: NextRequest) {
@@ -379,44 +402,57 @@ export async function POST(req: NextRequest) {
     orderItemsText,
   ].join('\n');
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-      connectionTimeout: 10000,
-      greetingTimeout: 10000,
-      socketTimeout: 15000,
-    });
+  const hostCandidates = getZohoHostCandidates(smtpHost);
+  let lastError: unknown = null;
+  let lastHost = smtpHost;
 
-    await transporter.sendMail({
-      from: mailFrom,
-      to: mailTo,
-      replyTo: email,
-      subject: resolvedSubject,
-      text,
-      html,
-    });
+  for (const candidateHost of hostCandidates) {
+    lastHost = candidateHost;
+    try {
+      const transporter = nodemailer.createTransport({
+        host: candidateHost,
+        port: smtpPort,
+        secure: smtpSecure,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+        connectionTimeout: 6000,
+        greetingTimeout: 6000,
+        socketTimeout: 10000,
+      });
 
-    return NextResponse.json({ ok: true }, { status: 200 });
-  } catch (err) {
-    const smtpErr = (err && typeof err === 'object' ? err : {}) as SmtpErrorShape;
-    console.error('Failed to dispatch contact email via SMTP:', {
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
-      code: smtpErr.code,
-      responseCode: smtpErr.responseCode,
-      command: smtpErr.command,
-      message: err instanceof Error ? err.message : 'Unknown SMTP error',
-    });
-    return NextResponse.json(
-      { error: getSafeSmtpErrorMessage(err) },
-      { status: 500 }
-    );
+      await transporter.sendMail({
+        from: mailFrom,
+        to: mailTo,
+        replyTo: email,
+        subject: resolvedSubject,
+        text,
+        html,
+      });
+
+      return NextResponse.json({ ok: true }, { status: 200 });
+    } catch (err) {
+      lastError = err;
+      // Only try alternate Zoho regional/pro endpoints if authentication failed on this Zoho host
+      if (!isAuthError(err)) {
+        break;
+      }
+    }
   }
+
+  const smtpErr = (lastError && typeof lastError === 'object' ? lastError : {}) as SmtpErrorShape;
+  console.error('Failed to dispatch contact email via SMTP:', {
+    host: lastHost,
+    port: smtpPort,
+    secure: smtpSecure,
+    code: smtpErr.code,
+    responseCode: smtpErr.responseCode,
+    command: smtpErr.command,
+    message: lastError instanceof Error ? lastError.message : 'Unknown SMTP error',
+  });
+  return NextResponse.json(
+    { error: getSafeSmtpErrorMessage(lastError) },
+    { status: 500 }
+  );
 }
