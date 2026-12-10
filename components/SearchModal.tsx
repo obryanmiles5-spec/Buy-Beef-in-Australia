@@ -18,10 +18,10 @@ const POPULAR_SEARCH_TERMS = [
   'Ribeye Steak',
   '1/4 Beef Share',
   'F1 Wagyu Brisket',
-  'Lamb Cutlets',
+  'Lamb Shanks',
   'Grass-Fed Mince',
-  'BBQ Sausages',
-  'Pork Belly',
+  'Lamb Shoulder',
+  'Pork Share',
   'Carcass Share',
 ];
 
@@ -31,8 +31,7 @@ const SEARCH_CATEGORIES = [
   { id: 'lamb', label: 'Pasture Lamb' },
   { id: 'pork', label: 'Free-Range Pork' },
   { id: 'chicken', label: 'Poultry' },
-  { id: 'fish', label: 'Wild Fish' },
-  { id: 'packs', label: 'Freezer Packs' },
+  { id: 'seafood', label: 'Ocean Seafood' },
 ];
 
 export default function SearchModal({
@@ -87,8 +86,7 @@ export default function SearchModal({
         if (selectedCategory === 'lamb' && product.category !== 'lamb') return false;
         if (selectedCategory === 'pork' && product.category !== 'pork') return false;
         if (selectedCategory === 'chicken' && product.category !== 'chicken') return false;
-        if (selectedCategory === 'fish' && product.category !== 'fish' && product.category !== 'seafood') return false;
-        if (selectedCategory === 'packs' && product.category !== 'packs') return false;
+        if (selectedCategory === 'seafood' && product.category !== 'seafood') return false;
       }
 
       // 2. Query search across multiple fields
@@ -195,7 +193,7 @@ export default function SearchModal({
               id="search-modal-dynamic-input"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Type to filter steaks, brisket, wagyu, quarter carcass, lamb cutlets, sausages..."
+              placeholder="Type to filter steaks, brisket, wagyu, quarter carcass, lamb shanks, pork belly..."
               className="w-full pl-11 pr-10 py-3 bg-[#F8F5EF] border border-[#D5CFC4] focus:border-[#7A1F2B] focus:bg-white rounded-md text-sm text-[#151515] placeholder:text-stone-400 outline-none transition-all shadow-inner"
             />
             {searchQuery && (

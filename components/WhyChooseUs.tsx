@@ -44,7 +44,7 @@ export default function WhyChooseUs({ onOpenCompliance }: WhyChooseUsProps) {
     {
       title: '1/4, 1/2 & Full Carcass Value',
       subtitle: 'Save up to 35% with Nose-to-Tail Shares',
-      description: 'Eliminate supermarket retail markups through ethical whole-animal purchases. Custom break-down sheets allow you to tailor steak thicknesses, roast sizes, sausages, and primal cuts for maximum freezer value.',
+      description: 'Eliminate supermarket retail markups through ethical whole-animal purchases. Custom break-down sheets allow you to tailor steak thicknesses, roast sizes, mince, and primal cuts for maximum freezer value.',
       icon: Sparkles,
       tag: 'Zero-Waste Butchery',
     },

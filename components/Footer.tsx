@@ -63,12 +63,7 @@ export default function Footer({ onOpenCompliance }: FooterProps) {
                 { name: 'Chicken & Poultry', id: 'chicken', slug: 'chicken' },
                 { name: 'Pork & Roasts', id: 'pork', slug: 'pork' },
                 { name: 'Lamb & Cutlets', id: 'lamb', slug: 'lamb' },
-                { name: 'Fish & Fillets', id: 'fish', slug: 'fish-and-fillets' },
                 { name: 'Ocean Seafood', id: 'seafood', slug: 'seafood' },
-                { name: 'Artisan Sausages', id: 'sausages', slug: 'sausages' },
-                { name: 'Curated Meat Packs', id: 'packs', slug: 'meat-packs' },
-                { name: 'BARF Pet Food', id: 'pet-food', slug: 'pet-food' },
-                { name: 'Offal & Specialty', id: 'offal', slug: 'offal-specialty-cuts' },
               ].map((cat) => (
                 <Link
                   key={cat.id}

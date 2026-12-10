@@ -25,7 +25,7 @@ interface SlideData {
   badgeTitle: string;
   badgeDetail: string;
   badgeAction: string;
-  onBadgeAction: 'beef' | 'packs';
+  onBadgeAction: 'beef' | 'lamb';
 }
 
 const SLIDES: SlideData[] = [
@@ -46,16 +46,16 @@ const SLIDES: SlideData[] = [
   {
     id: 2,
     image: '/hero/home3_hd.webp',
-    alt: 'Curated Family Meat Packs and Black Angus Butcher Boxes (Home 3)',
-    eyebrow: 'Pasture-Fed Black Angus & Value Meat Packs',
-    titleLead: 'Family Meat Packs &',
-    titleAccent: 'Black Angus Selections',
-    description: 'Save on curated butcher boxes featuring Australian Black Angus steaks, Wagyu beef patties, free-range poultry, succulent pork crackling roasts, and handcrafted sausages packed in chilled insulated containers.',
-    badgeTag: "Family Value Bundle",
-    badgeTitle: 'Curated Family Meat Pack',
-    badgeDetail: 'Black Angus Steaks + Everyday Cuts',
-    badgeAction: 'Explore Family Meat Packs',
-    onBadgeAction: 'packs',
+    alt: 'Pasture-Fed Australian Lamb, Pork & Carcass Shares (Home 3)',
+    eyebrow: 'Pasture-Fed Carcass Shares & Prime Butcher Cuts',
+    titleLead: 'Pasture-Fed Lamb &',
+    titleAccent: 'Whole Beast Shares',
+    description: 'Order quarter (1/4), half (1/2), and whole beast carcass shares alongside pasture-fed lamb, free-range poultry shares, succulent pork crackling roasts, and ocean-fresh seafood packed in chilled insulated containers.',
+    badgeTag: "Pasture Reserve",
+    badgeTitle: 'Pasture-Fed Lamb & Carcass Shares',
+    badgeDetail: '1/4 Shares, 1/2 Sides & Whole Carcasses',
+    badgeAction: 'Explore Pasture-Fed Lamb',
+    onBadgeAction: 'lamb',
   },
 ];
 
@@ -280,10 +280,10 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
             {/* Secondary CTA */}
             <Link
               id={`hero-rev-cta-secondary-${activeSlide.id}`}
-              href="/shop/meat-packs"
+              href="/shop"
               className="w-full sm:w-auto min-h-[44px] justify-center border border-white/30 hover:border-white/60 text-white font-bold text-[11px] uppercase tracking-widest px-6 sm:px-7 py-3.5 rounded-sm hover:bg-white/10 transition-all flex items-center"
             >
-              Explore Family Meat Packs
+              Browse Full Butcher Catalog
             </Link>
 
             {/* Tertiary Link */}
@@ -389,7 +389,7 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
                   </div>
                   <Link
                     id={`hero-badge-cta-${activeSlide.id}`}
-                    href={activeSlide.onBadgeAction === 'beef' ? '/shop/beef' : '/shop/meat-packs'}
+                    href={activeSlide.onBadgeAction === 'beef' ? '/shop/beef' : '/shop/lamb'}
                     className="shrink-0 bg-[#C7903E] hover:bg-[#B37F33] text-white text-[10px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-sm shadow-md transition-all flex items-center gap-1.5 hover:shadow-lg active:scale-95 cursor-pointer"
                   >
                     <span>{activeSlide.badgeAction}</span>

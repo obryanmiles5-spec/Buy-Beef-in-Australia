@@ -2,7 +2,7 @@ export interface Product {
   id: string;
   name: string;
   slug?: string;
-  category: 'beef' | 'chicken' | 'fish' | 'pork' | 'lamb' | 'seafood' | 'sausages' | 'packs' | 'wholesale' | 'pet-food' | 'offal';
+  category: 'beef' | 'chicken' | 'pork' | 'lamb' | 'seafood' | 'wholesale';
   subCategory?: string;
   shortDescription: string;
   fullDescription: string;

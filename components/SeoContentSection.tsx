@@ -53,14 +53,14 @@ export default function SeoContentSection({ onOpenCompliance }: SeoContentSectio
           </p>
 
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed mt-3">
-            For everyday family dining and high-protein meal preparation, ordering <strong>beef mince online</strong> ensures consistent quality without filler. You will also find specialised cuts including whole and flat briskets for low-and-slow smoking, short ribs, diced casserole beef, and lean stir-fry strips sliced across the grain. Looking for variety? Our curated{' '}
+            For everyday family dining and high-protein meal preparation, ordering <strong>beef mince online</strong> ensures consistent quality without filler. You will also find specialised cuts including whole and flat briskets for low-and-slow smoking, short ribs, diced casserole beef, and lean stir-fry strips sliced across the grain. Looking for variety? Explore our{' '}
             <Link
-              href="/shop/meat-packs"
+              href="/shop/lamb"
               className="text-[#7A1F2B] font-semibold underline hover:text-[#5A1720]"
             >
-              family meat packs
+              pasture-fed lamb cuts
             </Link>{' '}
-            and <strong>BBQ meat packs</strong> combine steaks, sausages, and poultry for maximum household value.
+            alongside free-range poultry shares and Australian farm-raised pork for complete household freezer value.
           </p>
 
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#151515] mt-8 mb-3">

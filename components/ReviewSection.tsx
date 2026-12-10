@@ -45,7 +45,7 @@ export default function ReviewSection() {
     if (selectedTag === 'all') return true;
     if (selectedTag === 'steaks') return review.productCut?.toLowerCase().includes('ribeye') || review.productCut?.toLowerCase().includes('rump') || review.content.toLowerCase().includes('steak');
     if (selectedTag === 'delivery') return review.content.toLowerCase().includes('cold-chain') || review.content.toLowerCase().includes('ice') || review.content.toLowerCase().includes('delivery') || review.content.toLowerCase().includes('packaging');
-    if (selectedTag === 'family') return review.productCut?.toLowerCase().includes('box') || review.productCut?.toLowerCase().includes('pack') || review.content.toLowerCase().includes('family');
+    if (selectedTag === 'family') return review.productCut?.toLowerCase().includes('share') || review.productCut?.toLowerCase().includes('box') || review.content.toLowerCase().includes('family');
     if (selectedTag === 'bbq') return review.content.toLowerCase().includes('bbq') || review.content.toLowerCase().includes('brisket') || review.productCut?.toLowerCase().includes('brisket');
     return true;
   });
@@ -205,7 +205,7 @@ export default function ReviewSection() {
             { id: 'all', label: 'All Reviews (8 Verified)' },
             { id: 'steaks', label: 'Wagyu & Steaks' },
             { id: 'delivery', label: 'Cold-Chain & Delivery' },
-            { id: 'family', label: 'Family Meat Packs' },
+            { id: 'family', label: 'Family Carcass Shares' },
             { id: 'bbq', label: 'BBQ & Brisket' }
           ].map((tag) => (
             <button

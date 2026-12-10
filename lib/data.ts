@@ -88,7 +88,7 @@ export const CATEGORIES: CategoryInfo[] = [
     metaDescription: 'Order fresh Australian free-range chicken online. Quarter (1/4), half (1/2), and full poultry farm shares, breast fillets, thighs, wings, and whole birds delivered cold-chain fresh.',
     h1: 'Fresh Australian Free-Range Poultry (1/4, 1/2, Full Shares & Cuts)',
     introCopy: 'Raised ethically on open green pastures across regional NSW 2642 with generous outdoor roaming access, natural grain forage, and zero chemical washes, hormones, or antibiotics. Available in our popular bulk poultry shares: 1/4 Farm Share, 1/2 Farm Share, and Full Farm Cartons (featuring balanced allocations of whole roasting birds, breast fillets, juicy boneless thighs, party wings, drumsticks, and crumbed schnitzels), alongside individually portioned everyday staples. Vacuum-packed in leak-proof cold-chain pouches to lock in natural moisture and farm freshness.',
-    subcategories: ['Free-Range Poultry Shares', 'Breast Fillets', 'Thighs & Cutlets', 'Drumsticks & Wings', 'Whole Birds'],
+    subcategories: ['Free-Range Poultry Shares'],
     faqSuggestions: [
       {
         question: 'What is included in a 1/4, 1/2, or Full poultry farm share?',
@@ -97,24 +97,6 @@ export const CATEGORIES: CategoryInfo[] = [
       {
         question: 'What is the recommended storage temperature for fresh chicken?',
         answer: 'Store fresh poultry in your refrigerator at or below 4°C, and prepare before the use-by date specified on your package label or freeze immediately at -18°C.'
-      }
-    ]
-  },
-  {
-    id: 'fish',
-    name: 'Fish and Fillets',
-    slug: 'fish-and-fillets',
-    image: '/categories/fish.webp',
-    shortDescription: 'Skin-on salmon portions, white fish fillets, and ocean-fresh catches.',
-    seoTitle: 'Buy Fresh Fish & Fillets Online Australia | Quality Seafood',
-    metaDescription: 'Shop premium ocean fillets, Atlantic salmon portions, barramundi, and white fish online with temperature-controlled cold-chain delivery.',
-    h1: 'Fresh Fish & Portion-Cut Fillets',
-    introCopy: 'Experience pristine seafood delivered straight to your kitchen. From skin-on salmon portions rich in healthy fats to delicate white fish fillets, our seafood is handled under strict cold-chain conditions to preserve moisture and clean ocean flavour.',
-    subcategories: ['Salmon Portions', 'Barramundi Fillets', 'Snapper & White Fish', 'Tuna Steaks', 'Portioned Fish Packs'],
-    faqSuggestions: [
-      {
-        question: 'How quickly should fresh fish be consumed?',
-        answer: 'We recommend consuming fresh fish within 2-3 days of delivery when stored at or below 4°C, or freezing upon receipt.'
       }
     ]
   },
@@ -128,7 +110,7 @@ export const CATEGORIES: CategoryInfo[] = [
     metaDescription: 'Order premium Australian farm-raised pork online. Quarter (1/4), half (1/2), and full pork carcass packs, crackling belly, and cutlets delivered cold-chain fresh.',
     h1: 'Australian Farm-Raised Pork (1/4, 1/2, Full Carcass & Prime Cuts)',
     introCopy: 'Sourced from verified Australian pig farms in the NSW Riverina Basin. Grown with high-welfare standards, natural grain diets, and zero hormone growth promoters. Available in economical 1/4 pork shares, complete 1/2 sides, full carcasses (whole pig for master butchering or festive whole spit roasting), plus restaurant-grade scored crackling bellies, thick-cut loin chops, and St. Louis spare ribs. Every cut is expertly trimmed, scored, vacuum-sealed in barrier film, and delivered in refrigerated cold-chain boxes.',
-    subcategories: ['Pork Carcass Shares', 'Pork Belly', 'Loin Chops & Cutlets', 'Pork Roasts', 'Spare Ribs', 'Pork Mince', 'Diced Pork'],
+    subcategories: ['Pork Carcass Shares'],
     faqSuggestions: [
       {
         question: 'How do 1/4, 1/2, and full pork carcass orders work?',
@@ -154,7 +136,7 @@ export const CATEGORIES: CategoryInfo[] = [
     metaDescription: 'Order premium Australian pasture-fed lamb online. Quarter (1/4), half (1/2), and full lamb carcass packs, French-trimmed cutlets, and roasts delivered cold-chain fresh.',
     h1: 'Pasture-Fed Australian Lamb (1/4, 1/2, Full Carcass & Cuts)',
     introCopy: 'Celebrated worldwide for sweetness, tenderness, and clean natural flavor, our pasture-fed lamb cuts represent the pinnacle of Australian pastoral farming in NSW 2642. Sourced directly from local graziers and custom butchered to your exact requirements. Choose from convenient 1/4 lamb shares, traditional 1/2 sides, whole lamb carcasses (for home freezers or whole spit roasting), gourmet French-trimmed cutlets, slow-braising shanks, and trimmed boneless roasts. Every order is expertly portioned, vacuum-sealed in leak-proof cryovac barrier pouches, and delivered cold-chain fresh.',
-    subcategories: ['Lamb Carcass Shares', 'Lamb Cutlets & Racks', 'Lamb Chops', 'Leg Roasts', 'Lamb Shanks', 'Diced & Souvlaki Lamb', 'Mince'],
+    subcategories: ['Lamb Carcass Shares', 'Lamb Chops', 'Leg Roasts', 'Lamb Shanks', 'Diced & Souvlaki Lamb', 'Mince'],
     faqSuggestions: [
       {
         question: 'What cuts come in a 1/4 or 1/2 lamb order?',
@@ -185,100 +167,6 @@ export const CATEGORIES: CategoryInfo[] = [
       {
         question: 'How is seafood packaged for safe temperature control?',
         answer: 'Seafood is sealed in leak-proof bags and packed with high-capacity frozen cooling gel blocks to maintain consistent cold storage throughout delivery.'
-      }
-    ]
-  },
-  {
-    id: 'sausages',
-    name: 'Sausages',
-    slug: 'sausages',
-    image: '/categories/sausages.webp',
-    shortDescription: 'Gourmet beef, pork, and herb sausages handcrafted in natural casings.',
-    seoTitle: 'Buy Artisan Sausages Online Australia | Gourmet Butcher Sausages',
-    metaDescription: 'Order handcrafted butcher sausages online. Classic beef BBQ sausages, Italian pork, herb and garlic varieties made with premium meat cuts.',
-    h1: 'Handcrafted Artisan Sausages',
-    introCopy: 'Made with coarsely ground whole muscle cuts and balanced seasoning in natural casings. Free from artificial fillers, delivering superior sizzle and snap on the grill.',
-    subcategories: ['Classic Beef BBQ', 'Gourmet Italian Pork', 'Lamb, Mint & Rosemary', 'Gluten-Free Varieties', 'Chipolatas'],
-    faqSuggestions: [
-      {
-        question: 'Are allergen details listed on your sausage packs?',
-        answer: 'Yes, full ingredient lists and common allergens (such as gluten or sulphites) are clearly printed on each physical pack label.'
-      }
-    ]
-  },
-  {
-    id: 'packs',
-    name: 'Meat Packs',
-    slug: 'meat-packs',
-    image: '/categories/packs.webp',
-    shortDescription: 'Curated family value boxes, BBQ party boxes, and monthly meal prep packs.',
-    seoTitle: 'Family Meat Packs & BBQ Boxes Online Australia | Value Meat Delivery',
-    metaDescription: 'Save on family meat packs, weekend BBQ boxes, and freezer bundles online. Packed fresh and delivered cold-chain direct to your door.',
-    h1: 'Family Meat Packs & Curated BBQ Boxes',
-    introCopy: 'Our curated meat boxes combine everyday staples—mince, steaks, chicken breasts, and artisan sausages—giving busy households and entertainers maximum value, convenience, and variety.',
-    subcategories: ['Family Weekday Essentials', 'Weekend BBQ Party Pack', 'Beef Lover Bundle', 'Lean Meal Prep Box', 'Steak Connoisseur Pack'],
-    faqSuggestions: [
-      {
-        question: 'Can individual cuts in a pack be frozen separately?',
-        answer: 'Yes, each cut within our meat boxes is individually vacuum-sealed or packaged for easy, modular freezer storage.'
-      }
-    ]
-  },
-  {
-    id: 'pet-food',
-    name: 'Pet Food',
-    slug: 'pet-food',
-    image: '/categories/pet-food.webp',
-    shortDescription: 'Fresh raw pet mince, recreation marrow bones, and natural preservative-free butcher meats for pets.',
-    seoTitle: 'Buy Raw Pet Food Online Australia | Fresh Butcher Meat for Pets',
-    metaDescription: 'Order fresh raw pet food and marrow bones online in Australia. 100% natural raw meat minces, beef marrow bones, chicken necks, and organ treats delivered cold-chain fresh.',
-    h1: 'Fresh Raw Pet Food & Butcher Bones',
-    introCopy: 'Give your dogs and cats the highest standard of fresh nutrition with 100% Australian, preservative-free butcher raw meats. Ground and prepared fresh with zero artificial colours, binders, sulphur, or chemicals. From nutrient-dense raw beef mince and soft chicken necks to recreational raw marrow bones, we deliver fresh pet nourishment straight to your doorstep.',
-    subcategories: [
-      'Raw Beef Pet Mince',
-      'Chicken Necks & Frames',
-      'Raw Marrow Bones',
-      'Organ & Liver Treats',
-      'Bulk Pet Packs'
-    ],
-    faqSuggestions: [
-      {
-        question: 'Is your pet food raw and preservative-free?',
-        answer: 'Yes! Our pet food is 100% fresh, raw Australian meat with zero preservatives, sulphites, or synthetic additives. It arrives chilled in our temperature-controlled cold-chain packaging.'
-      },
-      {
-        question: 'Can I freeze the pet food portions upon delivery?',
-        answer: 'Absolutely. All pet food is packed in convenient food-grade packaging ideal for portioning and domestic freezer storage at -18°C or below.'
-      }
-    ]
-  },
-  {
-    id: 'offal',
-    name: 'Beef & Meat Offal / Specialty Cuts',
-    slug: 'offal-specialty-cuts',
-    image: '/categories/offal.webp',
-    shortDescription: 'Collagen-rich beef cheeks, gelatinous oxtail, split marrow bones, and nutrient-dense grass-fed liver.',
-    seoTitle: 'Buy Beef Cheeks, Oxtail & Specialty Offal Online Australia | Butcher Offal Delivery',
-    metaDescription: 'Order premium Australian beef cheeks, rich oxtail, beef marrow bones, and grass-fed liver online. Hand-trimmed specialty cuts delivered cold-chain fresh across Australia.',
-    h1: 'Beef & Meat Offal / Specialty Cuts',
-    introCopy: 'Prized by culinary chefs and nose-to-tail traditionalists, our specialty cuts and offal range delivers deep, unadulterated flavour, natural collagen, and unmatched nutrient density. From melt-in-the-mouth slow-braised beef cheeks and rich winter oxtail stews to split marrow bones for roasting and nutrient-dense grass-fed beef liver, our artisan butchers carefully prepare and portion each specialty selection.',
-    subcategories: [
-      'Beef Cheeks',
-      'Oxtail',
-      'Marrow Bones',
-      'Grass-Fed Liver',
-      'Beef Heart',
-      'Kidneys',
-      'Specialty Slow-Cook Cuts'
-    ],
-    faqSuggestions: [
-      {
-        question: 'How are beef cheeks best prepared?',
-        answer: 'Beef cheeks are packed with connective tissue that transforms into luxurious gelatin when braised low and slow with red wine, stock, and aromatics for 3.5 to 4 hours until fork-tender.'
-      },
-      {
-        question: 'Are your marrow bones split for roasting?',
-        answer: 'Yes! We offer both center-cut rounds and canoe-cut split marrow bones ready for direct roasting with garlic and herbs, or for simmering into rich mineral broth.'
       }
     ]
   },
@@ -706,7 +594,10 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Black Angus Prime Steaks',
     shortDescription: 'Prized Brazilian barbecue cut with a thick, juicy fat cap that melts over tender rump meat.',
     fullDescription: 'The crowning glory of the beef hindquarter. Our Black Angus Rump Cap (Picanha) retains the full traditional fat cap. As it roasts or grills over embers, the fat cap bastes the tender, richly flavoured rump meat underneath.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1fxIQMVuH5PYUw7VNIyBqkuzCy65ljBz1',
+    galleryImages: [
+      'https://lh3.googleusercontent.com/d/1fxIQMVuH5PYUw7VNIyBqkuzCy65ljBz1'
+    ],
     defaultPrice: '27.20',
     weightOptions: [
       { weight: 'Sliced Picanha Steaks (4 x 250g / 1kg Pack)', serves: '4 serves', pricePlaceholder: '27.20' },
@@ -914,7 +805,7 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Free-Range Poultry Shares',
     shortDescription: 'Balanced quarter share of Australian pasture-raised poultry: 2 whole roasting birds, breast fillets, juicy thighs, wings, drumsticks & schnitzels.',
     fullDescription: 'Our 1/4 Free-Range Poultry Farm Share provides exceptional farm-direct wholesale value for households and healthy meal prep. Sourced from certified Australian free-range farms in NSW 2642. Yields ~12.5kg of premium poultry: 2 x Whole Roasting Chickens (~1.8kg each), 2.5kg Skinless Breast Fillets, 2.5kg Boneless Thigh Fillets, 2kg Party Wings & Drumettes, 2kg Drumsticks, and 1kg Hand-Crumbed Herb Schnitzels. Portioned into vacuum-sealed cryovac barrier pouches (500g–1kg packs) and labeled for easy freezer organization.',
-    image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1xn8rqiaQMgLI0maN-p3a_UuZM5ciSS1v',
     defaultPrice: '156.00',
     weightOptions: [
       { weight: 'Standard 1/4 Poultry Share (~12.5kg Mixed Cuts & 2 Whole Birds)', serves: '35–40 family meals', pricePlaceholder: '156.00' },
@@ -936,7 +827,7 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Free-Range Poultry Shares',
     shortDescription: 'Complete half farm share of Australian free-range poultry: 4 whole roasting birds, 5kg breasts, 5kg thighs, 4kg wings, drumsticks & schnitzels.',
     fullDescription: 'The ultimate freezer supply for busy families, fitness athletes, and home cooks. A full half farm flock allocation yielding ~25kg of premium free-range chicken: 4 x Whole Roasting Chickens (~1.8kg each), 5kg Skinless Breast Fillets, 5kg Boneless Thigh Fillets, 4kg Wings & Drumettes, 3kg Drumsticks, and 2kg Hand-Crumbed Herb Schnitzels. Packed in modular vacuum pouches (approx. 500g–1kg packs) ready for immediate domestic freezing.',
-    image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1zL5GHJBcEiszNGd1QqcIIBYfnlWNwbNT',
     defaultPrice: '300.00',
     weightOptions: [
       { weight: 'Standard 1/2 Poultry Share (~25kg Mixed Cuts & 4 Whole Birds)', serves: '70–80 family meals', pricePlaceholder: '300.00' },
@@ -958,7 +849,7 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Free-Range Poultry Shares',
     shortDescription: 'Wholesale whole flock farm reserve: 8 whole roasting birds, 10kg breasts, 10kg thighs, 8kg wings, 6kg drumsticks, and schnitzels.',
     fullDescription: 'Commercial homestead and volume buying direct from Australian free-range farms in NSW 2642. Yields ~50kg of prime, pasture-raised poultry: 8 x Whole Roasting Chickens, 10kg Skinless Breast Fillets, 10kg Boneless Thigh Fillets, 8kg Wings & Drumettes, 6kg Drumsticks, and 4kg Artisan Schnitzels. Hand-trimmed under strict HACCP cold-chain hygiene, vacuum-packed, and shipped in multi-carton insulated refrigerated containers.',
-    image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1BGZs78ocdrwkJAlpGjHn1W-BiMH-ClqJ',
     defaultPrice: '568.00',
     weightOptions: [
       { weight: 'Whole Flock Farm Carton (~50kg Commercial & Home Reserve)', serves: '150–170 family meals', pricePlaceholder: '568.00' },
@@ -971,139 +862,6 @@ export const ALL_PRODUCTS: Product[] = [
     allergensPlaceholder: '100% Australian Free-Range Chicken. (Schnitzels contain wheat, dairy, egg).',
     originPlaceholder: 'Certified Australian Free-Range Poultry — NSW 2642.',
     badge: 'Whole Flock Reserve',
-    isFeatured: true
-  },
-  {
-    id: 'chicken-thigh-fillets',
-    name: 'Free-Range Chicken Thigh Fillets (Skinless & Boneless)',
-    category: 'chicken',
-    subCategory: 'Thighs & Cutlets',
-    shortDescription: 'Ultra-succulent skinless, boneless chicken thigh fillets that stay moist under high heat.',
-    fullDescription: 'The chef\'s secret for curry, stir-fries, and char-grilling. Thigh meat has slightly higher natural intramuscular fat that prevents drying out, delivering maximum succulence and deep chicken flavor.',
-    image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '10.00',
-    weightOptions: [
-      { weight: '500g Pack (~3–4 Fillets)', serves: '2–3 serves', pricePlaceholder: '10.00' },
-      { weight: '1kg Family Pack (~6–8 Fillets)', serves: '4–6 serves', pricePlaceholder: '18.40' },
-      { weight: '2kg Value Pack', serves: '8–12 serves', pricePlaceholder: '34.40' }
-    ],
-    stockStatus: 'Fresh Daily • In Stock',
-    cutInformation: 'Skinless, boneless thigh fillets trimmed of excess cartilage and surface fat.',
-    storageInstructions: 'Refrigerate at 0°C to 4°C. Domestic freeze at -18°C.',
-    cookingSuggestions: 'Marinate in yogurt, lemon, and garlic for tandoori or souvlaki skewers. Grill over medium-high heat for 6–8 minutes per side.',
-    allergensPlaceholder: '100% Australian Free-Range Chicken. Nil allergens.',
-    originPlaceholder: 'Australian Free-Range Flocks — NSW 2642 Regional Supply.',
-    badge: 'Juicy & Moist',
-    isFeatured: false
-  },
-  {
-    id: 'chicken-thigh-cutlets',
-    name: 'Free-Range Chicken Thigh Cutlets (Bone-In, Skin-On)',
-    category: 'chicken',
-    subCategory: 'Thighs & Cutlets',
-    shortDescription: 'Juicy bone-in chicken thighs with skin on for golden, crispy roasting or grilling.',
-    fullDescription: 'Bone-in thigh cutlets lock in natural juices and collagen during slow baking, curries, or barbecue grilling. Sourced from certified Australian pasture-roaming flocks.',
-    image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '13.52',
-    weightOptions: [
-      { weight: '1kg Pack (~4–5 Thighs)', serves: '4 serves', pricePlaceholder: '13.52' },
-      { weight: '2kg Value Pack (~8–10 Thighs)', serves: '8 serves', pricePlaceholder: '25.60' }
-    ],
-    stockStatus: 'In Stock • Crispy Skin',
-    cutInformation: 'Bone-in, skin-on prime thigh cutlets with trimmed edges.',
-    storageInstructions: 'Keep refrigerated at 0–4°C. Suitable for domestic freezing.',
-    cookingSuggestions: 'Roast skin-side up at 200°C for 35–40 minutes until skin crackles and turns deeply golden.',
-    allergensPlaceholder: '100% Australian Chicken. Nil allergens.',
-    originPlaceholder: 'Australian Free-Range Poultry — NSW Regional Farms.',
-    badge: 'BBQ & Roasts',
-    isFeatured: false
-  },
-  {
-    id: 'chicken-whole-roast',
-    name: 'Whole Free-Range Roasting Bird (~1.8kg Oven-Ready)',
-    category: 'chicken',
-    subCategory: 'Whole Birds',
-    shortDescription: 'Plump, pasture-raised Australian whole roasting bird with giblets removed.',
-    fullDescription: 'Ideal for Sunday family roasts, rotisserie, or smoking. Uniformly sized for even cooking, packed fresh with moisture retained and neck/cavity cleaned.',
-    image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '17.60',
-    weightOptions: [
-      { weight: 'Whole Bird (~1.8kg)', serves: '4–6 serves', pricePlaceholder: '17.60' },
-      { weight: 'Twin Pack (2 x 1.8kg Birds)', serves: '8–12 serves', pricePlaceholder: '32.00' }
-    ],
-    stockStatus: 'In Stock • Trussed & Ready',
-    cutInformation: 'Whole fresh bird, cavity cleaned and expertly trussed for even roasting.',
-    storageInstructions: 'Refrigerate at 0–4°C. Suitable for freezer storage at -18°C.',
-    cookingSuggestions: 'Rub skin with butter and sea salt, season cavity with half a lemon and thyme sprigs. Roast at 190°C for 75–80 minutes until juices run completely clear.',
-    allergensPlaceholder: '100% Free-Range Australian Poultry. Nil allergens.',
-    originPlaceholder: 'Certified Free-Range Australian Poultry — NSW 2642 Region.',
-    badge: 'Sunday Roast',
-    isFeatured: true
-  },
-  {
-    id: 'chicken-wings-party',
-    name: 'Free-Range Chicken Wings & Party Drumettes',
-    category: 'chicken',
-    subCategory: 'Drumsticks & Wings',
-    shortDescription: 'Plump free-range chicken wings pre-cut into flats and drumettes for crispy buffalo or sticky BBQ wings.',
-    fullDescription: 'Freshly portioned Australian chicken wings. High skin-to-meat ratio ensures maximum crunch when baked, air-fried, or smoked on the barbecue.',
-    image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '9.60',
-    weightOptions: [
-      { weight: '1kg Party Pack (~12–14 pieces)', serves: '3–4 serves', pricePlaceholder: '9.60' },
-      { weight: '2kg Value Smoker Pack (~25–28 pieces)', serves: '6–8 serves', pricePlaceholder: '17.60' }
-    ],
-    stockStatus: 'In Stock • Fresh Cut',
-    cutInformation: '3-piece wings jointed into flats (mid-wings) and drumettes with wing-tips removed.',
-    storageInstructions: 'Keep chilled below 4°C. Freeze at -18°C for up to 6 months.',
-    cookingSuggestions: 'Toss in baking powder and sea salt, bake on a wire rack at 210°C for 40 mins for ultra-crispy skin, then glaze with warm hot sauce and butter.',
-    allergensPlaceholder: '100% Australian Chicken. Nil allergens.',
-    originPlaceholder: 'Australian Free-Range Poultry.',
-    badge: 'Game Day Classic',
-    isFeatured: false
-  },
-  {
-    id: 'chicken-drumsticks-pack',
-    name: 'Free-Range Chicken Drumsticks (Family Value Pack)',
-    category: 'chicken',
-    subCategory: 'Drumsticks & Wings',
-    shortDescription: 'Succulent, tender chicken drumsticks ideal for family tray bakes, marinades, and BBQ.',
-    fullDescription: 'Affordable, succulent, and family friendly. Sourced from plump pasture-raised birds, these drumsticks brown beautifully with sticky honey-soy or lemon-herb marinades.',
-    image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '7.92',
-    weightOptions: [
-      { weight: '1kg Pack (~6–8 Drumsticks)', serves: '3–4 serves', pricePlaceholder: '7.92' },
-      { weight: '2kg Family Pack (~14–16 Drumsticks)', serves: '6–8 serves', pricePlaceholder: '14.80' }
-    ],
-    stockStatus: 'In Stock • Great Everyday Value',
-    cutInformation: 'Skin-on lower leg cut from free-range chickens, cleanly jointed.',
-    storageInstructions: 'Refrigerate at 0°C to 4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Bake in a single layer at 200°C for 35 minutes, turning halfway and basting with your favorite marinade.',
-    allergensPlaceholder: '100% Australian Chicken. Nil allergens.',
-    originPlaceholder: 'NSW Regional Australian Farms.',
-    badge: 'Family Value',
-    isFeatured: false
-  },
-  {
-    id: 'chicken-schnitzels-crumbed',
-    name: 'Hand-Crumbed Herb & Garlic Chicken Schnitzels',
-    category: 'chicken',
-    subCategory: 'Breast Fillets',
-    shortDescription: 'Tender chicken breast hand-crumbed in our butcher golden breadcrumb with rosemary, garlic & parmesan.',
-    fullDescription: 'Made fresh in-house daily. Whole free-range chicken breast fillets gently tenderized and coated in crunchy panko crumbs, sea salt, cracked pepper, garlic, and dried rosemary. Ready to pan-fry for a pub-quality chicken parmigiana at home.',
-    image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '13.20',
-    weightOptions: [
-      { weight: '4 x 200g Schnitzels (800g Pack)', serves: '4 serves', pricePlaceholder: '13.20' },
-      { weight: '8 x 200g Schnitzels (1.6kg Family Pack)', serves: '8 serves', pricePlaceholder: '24.80' }
-    ],
-    stockStatus: 'Fresh Made Daily • In Stock',
-    cutInformation: 'Hand-flattened free-range chicken breast coated in artisan herb breadcrumbs.',
-    storageInstructions: 'Keep chilled below 4°C. Consume within 3 days or freeze separated with baking paper.',
-    cookingSuggestions: 'Shallow fry in vegetable or olive oil over medium-high heat for 3–4 minutes per side until golden and crispy.',
-    allergensPlaceholder: 'Contains Gluten (Wheat), Dairy (Parmesan Cheese), Egg (Crumb wash).',
-    originPlaceholder: '100% Australian Chicken Breast — Crumbed In-House NSW 2642.',
-    badge: 'Pub Style Schnitty',
     isFeatured: true
   },
 
@@ -1176,120 +934,6 @@ export const ALL_PRODUCTS: Product[] = [
     originPlaceholder: 'Verified Australian Farm-Raised Pork — NSW 2642.',
     badge: 'Whole Pig Reserve',
     isFeatured: true
-  },
-  {
-    id: 'pork-belly-crackling',
-    name: 'Australian Pork Belly (Scored for Crunchy Crackling)',
-    category: 'pork',
-    subCategory: 'Pork Belly',
-    shortDescription: 'Tender pork belly with fine fat layers and butcher-scored rind for guaranteed crackling.',
-    fullDescription: 'Prepared from prime Australian pork sides. Precision machine-scored at 5mm intervals so salt and oil penetrate deeply, creating crunchy blistered crackling while the luscious layers of belly meat remain meltingly tender.',
-    image: 'https://images.unsplash.com/photo-1602498456745-e9503b30470b?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '21.20',
-    weightOptions: [
-      { weight: '1kg Roast Slab', serves: '3–4 serves', pricePlaceholder: '21.20' },
-      { weight: '2kg Large Slab', serves: '6–8 serves', pricePlaceholder: '39.92' },
-      { weight: '3kg Whole Sheet (Feast)', serves: '10–12 serves', pricePlaceholder: '57.60' }
-    ],
-    stockStatus: 'In Stock • Precision Scored',
-    cutInformation: 'Belly roast with rind on, scored by butcher at 5mm intervals.',
-    storageInstructions: 'Refrigerate at 0–4°C. Pat rind dry with paper towels prior to seasoning.',
-    cookingSuggestions: 'Rub rind generously with olive oil and coarse sea salt; blast at 220°C for 25 mins to blister crackling, then reduce oven to 160°C for 90 mins.',
-    allergensPlaceholder: '100% Australian Pork. Nil allergens.',
-    originPlaceholder: '100% Australian Farm-Raised Pork — NSW/VIC Riverina Basin.',
-    badge: 'Crispy Crackling',
-    isFeatured: true
-  },
-  {
-    id: 'pork-loin-cutlets',
-    name: 'Free-Range Pork Loin Cutlets (French-Trimmed)',
-    category: 'pork',
-    subCategory: 'Loin Chops & Cutlets',
-    shortDescription: 'Succulent French-trimmed bone-in pork loin chops with an edge ribbon of fat.',
-    fullDescription: 'Cut thick (approx. 25mm) to prevent drying out. Free-range grain-fed pork from regional farms, delivering clean pork sweetness on the barbecue or cast iron skillet.',
-    image: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '11.60',
-    weightOptions: [
-      { weight: '2 x 250g Cutlets (500g)', serves: '2 serves', pricePlaceholder: '11.60' },
-      { weight: '4 x 250g Cutlets (1kg)', serves: '4 serves', pricePlaceholder: '21.52' },
-      { weight: '6 x 250g Cutlets (1.5kg Pack)', serves: '6 serves', pricePlaceholder: '31.20' }
-    ],
-    stockStatus: 'In Stock • Thick Cut',
-    cutInformation: 'Loin cutlets on the rib bone, French trimmed for clean presentation.',
-    storageInstructions: 'Keep chilled at 0–4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Sear in cast iron with butter and sage leaves for 4 minutes per side to internal temp of 65°C, then rest 5 minutes.',
-    allergensPlaceholder: '100% Australian Pork. Nil allergens.',
-    originPlaceholder: 'Pasture-Raised Australian Pork — NSW 2642 Region.',
-    badge: 'Tender & Lean',
-    isFeatured: false
-  },
-  {
-    id: 'pork-scotch-fillet-roast',
-    name: 'Pork Scotch Fillet / Collar Butt (Pulled Pork & Steaks)',
-    category: 'pork',
-    subCategory: 'Pork Roasts',
-    shortDescription: 'Marbling-rich pork collar neck roast. The supreme cut for juicy pulled pork and tender steaks.',
-    fullDescription: 'Also known as Boston Butt or Collar. Packed with natural intramuscular marbling that renders completely into gelatinous tenderness during low-and-slow smoking or slow roasting.',
-    image: 'https://images.unsplash.com/photo-1602498456745-e9503b30470b?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '22.40',
-    weightOptions: [
-      { weight: 'Sliced Pork Scotch Steaks (4 x 250g / 1kg)', serves: '4 serves', pricePlaceholder: '19.20' },
-      { weight: 'Whole Collar Roast (~1.5kg)', serves: '6–8 serves', pricePlaceholder: '22.40' },
-      { weight: 'Whole Smoker Boston Butt (~3.0kg)', serves: '12–15 serves', pricePlaceholder: '43.20' }
-    ],
-    stockStatus: 'In Stock • Pitmaster Spec',
-    cutInformation: 'Pork neck/collar primal with dense internal marbling and no bone.',
-    storageInstructions: 'Refrigerate below 4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Rub with brown sugar and smoked paprika. Smoke at 110°C for 8 hours until internal temp hits 95°C and shreds effortlessly.',
-    allergensPlaceholder: '100% Raw Australian Pork. Nil allergens.',
-    originPlaceholder: 'Australian Pork — NSW 2642.',
-    badge: 'Pulled Pork Gold',
-    isFeatured: true
-  },
-  {
-    id: 'pork-spare-ribs-st-louis',
-    name: 'Australian Pork St. Louis Spare Ribs (Full Rack)',
-    category: 'pork',
-    subCategory: 'Spare Ribs',
-    shortDescription: 'Full St. Louis cut pork spare ribs with brisket bone trimmed away for uniform meat thickness.',
-    fullDescription: 'The champion barbecue cut. Trimmed flat and square with thick, meaty coverage across the entire rack. Membrane removed from the bone side for maximum smoke absorption.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '23.60',
-    weightOptions: [
-      { weight: '1 x Full Rack (~1.2kg)', serves: '2–3 serves', pricePlaceholder: '23.60' },
-      { weight: '2 x Full Racks (~2.4kg Smoker Pack)', serves: '5–6 serves', pricePlaceholder: '44.80' }
-    ],
-    stockStatus: 'In Stock • Membrane Removed',
-    cutInformation: 'St. Louis square-trimmed pork belly rib rack with membrane peeled.',
-    storageInstructions: 'Keep refrigerated below 4°C. Freeze up to 6 months.',
-    cookingSuggestions: 'Use the 3-2-1 method: 3 hours smoke at 110°C, 2 hours wrapped in foil with butter and apple juice, 1 hour unwrapped with glaze.',
-    allergensPlaceholder: '100% Australian Pork. Nil allergens.',
-    originPlaceholder: 'Riverina NSW Farm-Raised Pork.',
-    badge: 'BBQ Pitmaster',
-    isFeatured: false
-  },
-  {
-    id: 'premium-pork-mince',
-    name: 'Premium Lean Australian Pork Mince (Coarse Butcher Grind)',
-    category: 'pork',
-    subCategory: 'Pork Mince',
-    shortDescription: 'Freshly minced Australian pork shoulder trim. Essential for dumplings, pork meatballs, and san choy bau.',
-    fullDescription: 'Ground fresh daily from trimmed pork shoulder cuts with an optimal 85/15 meat-to-fat balance. Clean sweetness with zero fillers, binders, or preservatives.',
-    image: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '7.92',
-    weightOptions: [
-      { weight: '500g Vacuum Pack', serves: '2–3 serves', pricePlaceholder: '7.92' },
-      { weight: '1kg Family Pack', serves: '4–6 serves', pricePlaceholder: '15.12' },
-      { weight: '2kg Bulk Pack', serves: '8–10 serves', pricePlaceholder: '28.00' }
-    ],
-    stockStatus: 'In Stock • Fresh Ground Daily',
-    cutInformation: 'Freshly ground from boneless pork shoulder muscle trims.',
-    storageInstructions: 'Refrigerate at 0–4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Brown in a hot wok with ginger, garlic, soy sauce, and scallions for authentic Asian lettuce wraps.',
-    allergensPlaceholder: '100% Pure Australian Pork. Nil allergens.',
-    originPlaceholder: '100% Australian Pork — NSW 2642.',
-    badge: 'Dumpling & Wok Staple',
-    isFeatured: false
   },
 
   // ==========================================
@@ -1369,29 +1013,6 @@ export const ALL_PRODUCTS: Product[] = [
     allergensPlaceholder: '100% Australian Whole Carcass Lamb. Nil allergens.',
     originPlaceholder: 'Pastoral Verified Prime Lamb — Southern Slopes NSW 2642.',
     badge: 'Whole Lamb Reserve',
-    isFeatured: true
-  },
-  {
-    id: 'lamb-cutlets-french',
-    name: 'Pasture-Fed Lamb Cutlets (French-Trimmed)',
-    category: 'lamb',
-    subCategory: 'Lamb Cutlets & Racks',
-    shortDescription: 'The pinnacle of tender Australian lamb—sweet, tender, and meticulously trimmed.',
-    fullDescription: 'Expertly prepared by our master butchers with clean bone handles. Sourced from lush pasturelands in NSW and regional Australia for unbeatable tenderness and delicate, sweet lamb flavor.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '21.52',
-    weightOptions: [
-      { weight: '6 Cutlets (~500g Pack)', serves: '2 serves', pricePlaceholder: '21.52' },
-      { weight: '12 Cutlets (~1kg Family Pack)', serves: '4 serves', pricePlaceholder: '41.60' },
-      { weight: 'Whole 8-Bone French Rack (~800g Roast)', serves: '3–4 serves', pricePlaceholder: '35.20' }
-    ],
-    stockStatus: 'In Stock • Hand French-Trimmed',
-    cutInformation: 'Rib cutlets French trimmed to the eye with bone handles cleanly denuded.',
-    storageInstructions: 'Refrigerate at 0–4°C. Consume within 3 days or freeze at -18°C.',
-    cookingSuggestions: 'Flash grill over smoking hot charcoal or pan-fry in butter, garlic, and fresh rosemary for 2 mins per side for perfect pink medium-rare.',
-    allergensPlaceholder: '100% Pasture-Fed Australian Lamb. Nil allergens.',
-    originPlaceholder: '100% Australian Pasture-Fed Lamb — Southern Slopes NSW 2642.',
-    badge: 'Butcher Premium',
     isFeatured: true
   },
   {
@@ -1524,99 +1145,6 @@ export const ALL_PRODUCTS: Product[] = [
   },
 
   // ==========================================
-  // FISH & FILLETS CATEGORY
-  // ==========================================
-  {
-    id: 'atlantic-salmon-portions',
-    name: 'Huon Tasmanian Atlantic Salmon Portions (Skin-On)',
-    category: 'fish',
-    subCategory: 'Salmon Portions',
-    shortDescription: 'Pristine ocean salmon portions rich in healthy Omega-3 oils with crispy skin potential.',
-    fullDescription: 'Portion-cut from ocean-farmed Tasmanian Atlantic salmon. Pin-bone removed and scaled, vacuum-packed fresh to preserve vibrant orange colour, delicate flaky texture, and rich taste.',
-    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '15.60',
-    weightOptions: [
-      { weight: '2 x 200g Portions (400g Pack)', serves: '2 serves', pricePlaceholder: '15.60' },
-      { weight: '4 x 200g Portions (800g Family Pack)', serves: '4 serves', pricePlaceholder: '29.20' },
-      { weight: 'Whole Side Fillet (~1.2kg Side)', serves: '6–8 serves', pricePlaceholder: '41.60' }
-    ],
-    stockStatus: 'Fresh Catch • In Stock',
-    cutInformation: 'Centre-cut salmon portions, skin-on, scaled, and 100% pin-bone free.',
-    storageInstructions: 'Keep refrigerated at 0–3°C. Consume within 3 days or freeze immediately.',
-    cookingSuggestions: 'Pat skin bone-dry, season with flaky sea salt, and fry skin-side down in a hot skillet with olive oil for 4 mins, flip for 2 mins for medium-rare center.',
-    allergensPlaceholder: 'Contains Fish (Atlantic Salmon).',
-    originPlaceholder: 'Sustainably Farmed Huon Tasmanian Waters, Australia.',
-    badge: 'Rich in Omega-3',
-    isFeatured: true
-  },
-  {
-    id: 'barramundi-fillets',
-    name: 'Cone Bay Australian Saltwater Barramundi Fillets',
-    category: 'fish',
-    subCategory: 'Barramundi Fillets',
-    shortDescription: 'Sweet, buttery Australian Barramundi fillets with tender flaky white flesh.',
-    fullDescription: 'Iconic Australian saltwater fish raised in high-tidal ocean pens. Known for delicate sweetness, firm white flakes, and zero muddy undertones. Cleanly portioned with skin on for pan-frying or oven baking.',
-    image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '17.20',
-    weightOptions: [
-      { weight: '2 x 200g Portions (400g Pack)', serves: '2 serves', pricePlaceholder: '17.20' },
-      { weight: '4 x 200g Portions (800g Pack)', serves: '4 serves', pricePlaceholder: '31.92' }
-    ],
-    stockStatus: 'In Stock • Saltwater Farmed',
-    cutInformation: 'Ocean-farmed saltwater barramundi fillets, boneless and scaled.',
-    storageInstructions: 'Refrigerate at 0–3°C or domestic freeze at -18°C.',
-    cookingSuggestions: 'Score skin lightly, dust in cornflour, and sear in foamy butter with lemon slices and capers until skin is shattered-glass crispy.',
-    allergensPlaceholder: 'Contains Fish (Barramundi).',
-    originPlaceholder: 'Australian Ocean Aquaculture — Cone Bay WA.',
-    badge: 'Crispy Skin Favourite',
-    isFeatured: false
-  },
-  {
-    id: 'wild-snapper-fillets',
-    name: 'Wild-Caught Australian Ocean Snapper Fillets',
-    category: 'fish',
-    subCategory: 'Snapper & White Fish',
-    shortDescription: 'Line-caught Australian pink snapper with mild, sweet white flesh and moist flakes.',
-    fullDescription: 'Wild-caught from clean coastal reef waters. Hand-filleted by fishmongers, boneless with skin on. Highly versatile for steaming with ginger-shallot oil, grilling, or baking with Mediterranean tomatoes.',
-    image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '19.20',
-    weightOptions: [
-      { weight: '2 x 180g Fillets (360g Pack)', serves: '2 serves', pricePlaceholder: '19.20' },
-      { weight: '4 x 180g Fillets (720g Pack)', serves: '4 serves', pricePlaceholder: '36.00' }
-    ],
-    stockStatus: 'In Stock • Line Caught',
-    cutInformation: 'Boneless snapper fillets, scaled with skin on.',
-    storageInstructions: 'Keep chilled below 3°C. Consume within 2 days.',
-    cookingSuggestions: 'Pan-fry in olive oil with garlic and cherry tomatoes for 3 minutes per side.',
-    allergensPlaceholder: 'Contains Fish (Snapper).',
-    originPlaceholder: 'Wild Caught Australian Coastal Waters.',
-    badge: 'Wild Ocean Reef',
-    isFeatured: false
-  },
-  {
-    id: 'yellowfin-tuna-steaks',
-    name: 'Yellowfin Tuna Loin Steaks (Sashimi Grade)',
-    category: 'fish',
-    subCategory: 'Tuna Steaks',
-    shortDescription: 'Deep ruby-red Yellowfin Tuna steaks with firm meaty texture. Ideal for quick searing or poke bowls.',
-    fullDescription: 'Sashimi-grade Yellowfin Tuna cut into thick loin steaks. Dense, meaty texture reminiscent of beef steak, with clean ocean flavor. Best enjoyed rare or medium-rare.',
-    image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '20.80',
-    weightOptions: [
-      { weight: '2 x 200g Steaks (400g Pack)', serves: '2 serves', pricePlaceholder: '20.80' },
-      { weight: '4 x 200g Steaks (800g Pack)', serves: '4 serves', pricePlaceholder: '39.20' }
-    ],
-    stockStatus: 'In Stock • Sashimi Grade',
-    cutInformation: 'Center-cut loin portion with all dark bloodline muscle trimmed away.',
-    storageInstructions: 'Store on ice below 2°C or freeze at -18°C.',
-    cookingSuggestions: 'Coat edges in toasted sesame seeds and flash-sear in a smoking pan for 45 seconds per side. Slice thin and serve with wasabi and ponzu.',
-    allergensPlaceholder: 'Contains Fish (Tuna).',
-    originPlaceholder: 'Wild Caught Australian Ocean Waters.',
-    badge: 'Sashimi Grade',
-    isFeatured: true
-  },
-
-  // ==========================================
   // SEAFOOD CATEGORY
   // ==========================================
   {
@@ -1705,399 +1233,6 @@ export const ALL_PRODUCTS: Product[] = [
     allergensPlaceholder: 'Contains Fish, Crustacea (Prawns), Molluscs (Squid, Scallops).',
     originPlaceholder: 'Australian & Sustainably Sourced Seafood.',
     badge: 'Pasta & Paella Master',
-    isFeatured: false
-  },
-
-  // ==========================================
-  // ARTISAN SAUSAGES CATEGORY
-  // ==========================================
-  {
-    id: 'traditional-beef-bbq-snags',
-    name: 'Traditional Butcher Beef BBQ Sausages (Natural Casings)',
-    category: 'sausages',
-    subCategory: 'Classic Beef BBQ',
-    shortDescription: 'Australian butcher sausages made with coarse-ground beef in natural hog casings.',
-    fullDescription: 'The quintessential Aussie barbecue staple. Coarsely ground Australian beef trim with cracked pepper, sea salt, and minimal breadcrumb in natural casings for great snap and zero bursting.',
-    image: 'https://images.unsplash.com/photo-1597652758151-512918809489?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '13.20',
-    weightOptions: [
-      { weight: '1kg Pack (~12 Sausages)', serves: '4–6 serves', pricePlaceholder: '13.20' },
-      { weight: '2kg Family BBQ Pack (~24 Sausages)', serves: '8–12 serves', pricePlaceholder: '24.00' },
-      { weight: '5kg Club & Catering Box (~60 Sausages)', serves: '25+ serves', pricePlaceholder: '54.40' }
-    ],
-    stockStatus: 'In Stock • Hand Linked Daily',
-    cutInformation: 'Natural hog casings linked by hand with coarse beef mince.',
-    storageInstructions: 'Refrigerate at 0–4°C. Freeze within 3 days for up to 3 months.',
-    cookingSuggestions: 'Cook gently on medium-low grill heat, turning frequently for 12–15 minutes to allow fat to render smoothly without splitting skins.',
-    allergensPlaceholder: 'Contains Gluten (Wheat), Sulphites (Preservative 223).',
-    originPlaceholder: '100% Australian Beef — Handcrafted in NSW 2642.',
-    badge: 'Aussie BBQ Staple',
-    isFeatured: true
-  },
-  {
-    id: 'gourmet-italian-pork-sausages',
-    name: 'Gourmet Italian Pork & Fennel Sausages (Tuscan Recipe)',
-    category: 'sausages',
-    subCategory: 'Gourmet Italian Pork',
-    shortDescription: 'Rustic coarse pork sausages seasoned with whole toasted fennel seed and garlic.',
-    fullDescription: 'Handcrafted artisan Italian snags. Made from prime Australian pork shoulder and belly cuts with cracked black pepper, toasted fennel seeds, and fresh garlic in natural casings.',
-    image: 'https://images.unsplash.com/photo-1585325701165-351af916e581?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '15.12',
-    weightOptions: [
-      { weight: '1kg Pack (~10 Thick Sausages)', serves: '4–5 serves', pricePlaceholder: '15.12' },
-      { weight: '2kg Pack (~20 Thick Sausages)', serves: '8–10 serves', pricePlaceholder: '28.00' }
-    ],
-    stockStatus: 'In Stock • Artisan Tuscan Recipe',
-    cutInformation: '100% Australian pork shoulder, natural casing, coarse grind.',
-    storageInstructions: 'Keep chilled at 0–4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Grill whole on the barbecue, or squeeze meat out of casings to form rustic meatballs for authentic Italian pasta sauces and ragù.',
-    allergensPlaceholder: 'Contains Sulphites. Gluten-Free Recipe.',
-    originPlaceholder: 'Australian Farm-Raised Pork — NSW 2642 Butchery.',
-    badge: 'Artisan Crafted',
-    isFeatured: false
-  },
-  {
-    id: 'lamb-rosemary-garlic-sausages',
-    name: 'Pasture-Fed Lamb, Rosemary & Roasted Garlic Sausages',
-    category: 'sausages',
-    subCategory: 'Lamb, Mint & Rosemary',
-    shortDescription: 'Sweet Australian lamb blended with fresh garden rosemary and roasted garlic cloves.',
-    fullDescription: 'A sophisticated gourmet sausage. Ground from pasture-fed Australian lamb trim with aromatic rosemary, roasted garlic, and cracked pepper in natural sheep casings.',
-    image: 'https://images.unsplash.com/photo-1597652758151-512918809489?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '15.60',
-    weightOptions: [
-      { weight: '1kg Pack (~10 Sausages)', serves: '4–5 serves', pricePlaceholder: '15.60' },
-      { weight: '2kg Value Pack (~20 Sausages)', serves: '8–10 serves', pricePlaceholder: '29.20' }
-    ],
-    stockStatus: 'In Stock • Gourmet Blend',
-    cutInformation: 'Coarsely minced Australian lamb trim in natural casings.',
-    storageInstructions: 'Refrigerate at 0–4°C.',
-    cookingSuggestions: 'Grill over medium heat and serve alongside creamy mashed potatoes and rich onion gravy.',
-    allergensPlaceholder: 'Contains Sulphites. Gluten-Free recipe.',
-    originPlaceholder: 'Pasture-Fed Australian Lamb — NSW 2642.',
-    badge: 'Gourmet Selection',
-    isFeatured: false
-  },
-  {
-    id: 'honey-pork-chipolatas',
-    name: 'Aussie Honey & Pork Breakfast Chipolatas',
-    category: 'sausages',
-    subCategory: 'Chipolatas',
-    shortDescription: 'Thin breakfast chipolatas lightly sweetened with pure Australian honey.',
-    fullDescription: 'A weekend breakfast and kid-friendly favorite. Thinly linked in delicate sheep casings with pure Australian clover honey and mild herbs.',
-    image: 'https://images.unsplash.com/photo-1585325701165-351af916e581?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '14.00',
-    weightOptions: [
-      { weight: '1kg Pack (~18–20 Chipolatas)', serves: '5–6 serves', pricePlaceholder: '14.00' },
-      { weight: '2kg Family Pack (~38–40 Chipolatas)', serves: '10–12 serves', pricePlaceholder: '25.60' }
-    ],
-    stockStatus: 'In Stock • Kid-Friendly',
-    cutInformation: 'Thin sheep casing chipolatas with lean Australian pork and natural honey.',
-    storageInstructions: 'Refrigerate at 0–4°C. Freeze up to 3 months.',
-    cookingSuggestions: 'Pan-fry in butter over medium heat for 6–8 minutes until golden.',
-    allergensPlaceholder: 'Contains Gluten, Sulphites, Pure Australian Honey.',
-    originPlaceholder: 'Australian Pork — NSW 2642.',
-    badge: 'Breakfast Favourite',
-    isFeatured: false
-  },
-
-  // ==========================================
-  // CURATED MEAT PACKS CATEGORY
-  // ==========================================
-  {
-    id: 'ultimate-family-essentials-pack',
-    name: 'Ultimate Family Essentials Meat Box (~7.5kg Value Pack)',
-    category: 'packs',
-    subCategory: 'Family Weekday Essentials',
-    shortDescription: 'Curated value box of everyday Australian butcher cuts for two weeks of family meals.',
-    fullDescription: 'Includes: 2.0kg Grass-Fed Black Angus Beef Mince, 1.0kg Black Angus Rump Steaks (4 x 250g), 1.5kg Free-Range Chicken Breast Fillets, 1.0kg Traditional Beef BBQ Sausages, and 2.0kg Australian Pork Loin Cutlets. All cuts individually vacuum-sealed for modular freezer storage.',
-    image: 'https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '135.20',
-    weightOptions: [
-      { weight: 'Standard Family Box (~7.5kg)', serves: '14+ family dinners', pricePlaceholder: '135.20' },
-      { weight: 'Jumbo Mega Box (~12.5kg)', serves: '25+ family dinners', pricePlaceholder: '212.00' }
-    ],
-    stockStatus: 'In Stock • Best Value Box',
-    cutInformation: 'Multi-cut bundle, individually labelled and vacuum sealed in leak-proof cryovac barrier pouches.',
-    storageInstructions: 'Keep refrigerated or freeze portions immediately at -18°C.',
-    cookingSuggestions: 'Versatile weekly rotation: spaghetti bolognese, Friday steak night, chicken schnitzels, and weekend barbecue.',
-    allergensPlaceholder: 'See individual product packaging for allergen declarations (Sausages contain gluten/sulphites; whole cuts are allergen-free).',
-    originPlaceholder: '100% Australian Sourced — Prepared in NSW 2642.',
-    badge: 'Best Value Pack',
-    isFeatured: true
-  },
-  {
-    id: 'aussie-weekend-bbq-pack',
-    name: 'Aussie Weekend BBQ Feast Box (~6.0kg)',
-    category: 'packs',
-    subCategory: 'Weekend BBQ Party Pack',
-    shortDescription: 'Everything needed to feed a hungry gathering: burgers, steaks, wings, and sausages.',
-    fullDescription: 'Includes: 4 x 350g Black Angus Ribeye Steaks (1.4kg), 8 x 160g Handcrafted Beef Burger Patties (1.28kg), 1.0kg Gourmet Italian Pork & Fennel Sausages, 1.0kg Traditional Beef BBQ Sausages, and 1.5kg Free-Range Chicken Wings & Drumettes. Packed with frozen gel packs for same-day weekend grilling.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '116.00',
-    weightOptions: [
-      { weight: 'BBQ Party Box (~6.0kg)', serves: '8–12 people', pricePlaceholder: '116.00' },
-      { weight: 'Mega Entertainer Box (~10.0kg)', serves: '16–20 people', pricePlaceholder: '180.00' }
-    ],
-    stockStatus: 'In Stock • Weekend Ready',
-    cutInformation: 'Fresh party portions trimmed for quick high-heat grilling.',
-    storageInstructions: 'Chilled cold-chain delivery, ready to cook or freeze.',
-    cookingSuggestions: 'Fire up the barbecue to medium-high heat with direct and indirect cooking zones. Cook steaks fast and sausages gently.',
-    allergensPlaceholder: 'Contains Gluten & Sulphites in sausages and burger patties.',
-    originPlaceholder: '100% Australian Beef, Pork & Poultry — NSW 2642.',
-    badge: 'Entertainer Pick',
-    isFeatured: false
-  },
-  {
-    id: 'steak-connoisseur-pack',
-    name: 'Steak Connoisseur Dry-Aged & Wagyu Tasting Box (~4.5kg)',
-    category: 'packs',
-    subCategory: 'Steak Connoisseur Pack',
-    shortDescription: 'The ultimate luxury steak box featuring 21-day dry-aged Scotch Fillets, F1 Wagyu, and King T-Bones.',
-    fullDescription: 'Includes: 2 x 350g Black Angus Scotch Fillets (700g), 2 x 300g F1 Wagyu Striploins MBS 6-7+ (600g), 2 x 450g King Cut T-Bone Steaks (900g), 2 x 200g Centre-Cut Eye Fillets (400g), and 1 x 1.3kg Giant F1 Wagyu Tomahawk Steak MBS 6+. Cut by master butchers.',
-    image: 'https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '199.20',
-    weightOptions: [
-      { weight: 'Luxury Tasting Box (~4.5kg Prime Steaks)', serves: '10–12 steak lovers', pricePlaceholder: '199.20' }
-    ],
-    stockStatus: 'In Stock • Premium Reserve',
-    cutInformation: 'Individually portioned steakhouse grade cuts, wet and dry-aged for optimal tenderness.',
-    storageInstructions: 'Delivered in thermal packaging. Refrigerate at 0–3°C or freeze.',
-    cookingSuggestions: 'Allow steaks to bloom at room temp for 20 mins. Sear in screaming-hot cast iron with butter and sea salt.',
-    allergensPlaceholder: '100% Australian Beef & Wagyu. Nil allergens.',
-    originPlaceholder: 'Black Angus & F1 Wagyu — NSW 2642 Pastoral Stations.',
-    badge: 'Steakhouse Grade',
-    isFeatured: true
-  },
-  {
-    id: 'lean-meal-prep-box',
-    name: 'High-Protein Lean Athlete & Meal Prep Box (~6.5kg)',
-    category: 'packs',
-    subCategory: 'Lean Meal Prep Box',
-    shortDescription: 'Ultra-lean proteins for bodybuilders, athletes, and healthy weekly meal preppers.',
-    fullDescription: 'Includes: 2.5kg Skinless Free-Range Chicken Breast Fillets, 2.0kg Extra Lean Beef Mince (90/10), 1.0kg Black Angus Beef Stir-Fry Strips, and 1.0kg Tasmanian Atlantic Salmon Portions (5 x 200g). Maximum protein yield, zero excess trim.',
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '124.00',
-    weightOptions: [
-      { weight: 'Weekly Athlete Box (~6.5kg)', serves: '18–22 high-protein meals', pricePlaceholder: '124.00' }
-    ],
-    stockStatus: 'In Stock • Extra Lean Trim',
-    cutInformation: '100% skinless, lean-trimmed chicken, ultra-lean beef, and fresh salmon portions.',
-    storageInstructions: 'Refrigerate at 0–3°C or batch cook and freeze meals.',
-    cookingSuggestions: 'Batch bake chicken breasts with lemon pepper, brown lean mince with taco spices, and sear salmon fresh.',
-    allergensPlaceholder: 'Contains Fish (Salmon). Poultry and beef are allergen-free.',
-    originPlaceholder: '100% Australian Lean Meats — NSW 2642.',
-    badge: 'Athlete Fuel',
-    isFeatured: false
-  },
-
-  // ==========================================
-  // RAW PET FOOD CATEGORY
-  // ==========================================
-  {
-    id: 'pet-raw-beef-mince',
-    name: '100% Preservative-Free Raw Beef Pet Mince (1kg / 5kg / 10kg)',
-    category: 'pet-food',
-    subCategory: 'Raw Beef Pet Mince',
-    shortDescription: '100% preservative-free, chemical-free Australian raw beef pet mince freshly ground from lean trims.',
-    fullDescription: 'Crafted specifically for raw-fed canine and feline health. Sourced from 100% Australian grass-fed beef trims with natural fat, sinew, and nutrient balance. Contains zero sulphur dioxide, colour enhancers, fillers, binders, or synthetic preservatives.',
-    image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '6.80',
-    weightOptions: [
-      { weight: '1kg Roll / Tub', serves: 'Daily pet portion', pricePlaceholder: '6.80' },
-      { weight: '5kg Value Box (5 x 1kg Rolls)', serves: 'Weekly pet supply', pricePlaceholder: '30.40' },
-      { weight: '10kg Breeder Pack (10 x 1kg Rolls)', serves: 'Fortnightly supply', pricePlaceholder: '55.20' }
-    ],
-    stockStatus: 'In Stock • Fresh Ground Daily',
-    cutInformation: 'Freshly minced Australian beef muscle trims, rich in natural proteins and enzymes with zero chemical washes.',
-    storageInstructions: 'Refrigerate below 4°C for up to 3 days, or portion and freeze at -18°C for up to 6 months.',
-    cookingSuggestions: 'Serve raw in accordance with canine BARF raw-feeding protocols. Thaw safely in the refrigerator.',
-    allergensPlaceholder: '100% Natural Raw Beef Meat — Preservative-Free & Sulphur-Free Pet Food.',
-    originPlaceholder: '100% Australian Grass-Fed Beef — NSW 2642.',
-    badge: '100% Natural Raw',
-    isFeatured: true
-  },
-  {
-    id: 'pet-beef-marrow-bones',
-    name: 'Raw Beef Marrow Recreational Bones (Clean Sawn)',
-    category: 'pet-food',
-    subCategory: 'Raw Marrow Bones',
-    shortDescription: 'Clean-cut raw beef femur marrow bones for canine dental health, recreation, and mental enrichment.',
-    fullDescription: 'Thick-walled Australian beef marrow bones machine-sawn into clean, accessible lengths. Natural raw bones provide essential bioavailable calcium, minerals, and rich marrow, while cleaning tartar and plaque from teeth under human supervision.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '9.60',
-    weightOptions: [
-      { weight: 'Pack of 3 Bones (~1.2kg)', serves: 'Recreational chews', pricePlaceholder: '9.60' },
-      { weight: 'Bulk Bag of 8 Bones (~3.2kg)', serves: 'Multi-pet value bag', pricePlaceholder: '22.40' }
-    ],
-    stockStatus: 'In Stock • Sawn Daily',
-    cutInformation: 'Centre-cut beef femur bones containing natural nutritious bone marrow.',
-    storageInstructions: 'Keep frozen at -18°C. Can be fed frozen outdoors on warm days for a cooling treat.',
-    cookingSuggestions: 'NEVER cook marrow bones. Always feed raw and supervised to prevent splintering.',
-    allergensPlaceholder: '100% Natural Raw Beef Bone — Pet Animal Consumption Only.',
-    originPlaceholder: 'Australian Beef Cattle — NSW 2642.',
-    badge: 'Dental & Enrichment',
-    isFeatured: true
-  },
-  {
-    id: 'pet-chicken-necks',
-    name: 'Fresh Raw Chicken Necks & Frames for Pets (1kg / 3kg)',
-    category: 'pet-food',
-    subCategory: 'Chicken Necks & Frames',
-    shortDescription: 'Soft, digestible raw poultry bones rich in natural calcium and glucosamine for dogs and cats.',
-    fullDescription: 'An ideal source of natural chondroitin, glucosamine, and calcium for puppies, adult dogs, and cats. Free from artificial preservatives and chemical washes, packed fresh daily.',
-    image: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '6.00',
-    weightOptions: [
-      { weight: '1kg Bag (~15–20 Necks)', serves: 'Daily raw feeding', pricePlaceholder: '6.00' },
-      { weight: '3kg Bulk Value Pack', serves: 'Multi-meal feeding', pricePlaceholder: '15.60' },
-      { weight: '5kg Breeder Carton', serves: 'Multi-pet supply', pricePlaceholder: '23.20' }
-    ],
-    stockStatus: 'In Stock • Fresh Arrivals Daily',
-    cutInformation: 'Whole fresh Australian chicken necks with soft digestible cartilage and meat.',
-    storageInstructions: 'Refrigerate below 4°C or domestic freeze at -18°C.',
-    cookingSuggestions: 'Always feed raw. Cooked poultry bones can splinter and are dangerous. Feed raw only.',
-    allergensPlaceholder: '100% Raw Australian Poultry — Preservative-Free.',
-    originPlaceholder: 'Australian Free-Range Poultry — NSW Regional Supply.',
-    badge: 'Joints & Calcium',
-    isFeatured: false
-  },
-  {
-    id: 'pet-raw-beef-liver-heart',
-    name: 'Nutrient-Dense Raw Beef Liver & Heart Chunks (Canine Superfood)',
-    category: 'pet-food',
-    subCategory: 'Organ & Liver Treats',
-    shortDescription: 'Fresh diced raw beef liver and heart packed with bioavailable Vitamin A, B-complex, and taurine.',
-    fullDescription: 'Essential organ components for complete raw BARF feeding. 50/50 blend of freshly diced Australian grass-fed beef liver and ox heart. Packed with natural vitamins, minerals, and amino acids vital for canine vitality and shiny coats.',
-    image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '7.60',
-    weightOptions: [
-      { weight: '1kg Diced Organ Tub', serves: '10–14 days raw organ supplement', pricePlaceholder: '7.60' },
-      { weight: '3kg Bulk Value Tub', serves: 'Monthly supply', pricePlaceholder: '20.00' }
-    ],
-    stockStatus: 'In Stock • 100% Pure Organ',
-    cutInformation: 'Freshly diced 50% beef liver and 50% beef heart muscle with zero fillers.',
-    storageInstructions: 'Keep chilled below 4°C or freeze at -18°C.',
-    cookingSuggestions: 'Incorporate as 10% of your dog\'s daily raw meal intake, or dehydrate into wholesome single-ingredient training treats.',
-    allergensPlaceholder: '100% Raw Australian Beef Organ Meat. Nil additives.',
-    originPlaceholder: 'Pasture-Fed Australian Cattle — NSW 2642.',
-    badge: 'Canine Superfood',
-    isFeatured: false
-  },
-
-  // ==========================================
-  // BEEF & MEAT OFFAL / SPECIALTY CUTS
-  // ==========================================
-  {
-    id: 'beef-cheeks-slow-cook',
-    name: 'Australian Black Angus Beef Cheeks (Clean-Trimmed)',
-    category: 'offal',
-    subCategory: 'Beef Cheeks',
-    shortDescription: 'Tender, collagen-dense Black Angus beef cheeks, trimmed and ready for slow braising.',
-    fullDescription: 'Prized by high-end bistros and home chefs. Rich in natural gelatin and connective tissue that yields melting tenderness when braised low and slow with aromatics, garlic, and red wine for 3.5 to 4 hours.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '11.60',
-    weightOptions: [
-      { weight: '500g Pack (~2 Cheeks)', serves: '2 serves', pricePlaceholder: '11.60' },
-      { weight: '1kg Pack (~4 Cheeks)', serves: '4–5 serves', pricePlaceholder: '21.52' },
-      { weight: '2kg Bulk Pack (~8 Cheeks)', serves: '8–10 serves', pricePlaceholder: '40.80' }
-    ],
-    stockStatus: 'In Stock • Hand-Trimmed',
-    cutInformation: 'Trimmed ox cheek, exterior silver skin cleaned, vacuum-sealed in barrier pouches.',
-    storageInstructions: 'Refrigerate at 0–4°C or freeze up to 6 months.',
-    cookingSuggestions: 'Brown deeply in a heavy Dutch oven, then slow braise for 3.5 hours at 150°C with red wine, beef stock, mirepoix vegetables, and fresh thyme.',
-    allergensPlaceholder: '100% Australian Beef. Nil declared allergens.',
-    originPlaceholder: 'Black Angus Beef — NSW 2642 Pastoral Stations.',
-    badge: 'Slow-Cook Master',
-    isFeatured: true
-  },
-  {
-    id: 'pasture-fed-oxtail',
-    name: 'Premium Australian Beef Oxtail (Cross-Cut Pieces)',
-    category: 'offal',
-    subCategory: 'Oxtail',
-    shortDescription: 'Meaty, cross-cut beef oxtail sections for deeply rich stews, soups, and ragùs.',
-    fullDescription: 'Hand-jointed by our butchers into uniform pieces. The center bone and rich marrow infuse cooking liquids with incredible depth, body, and glossy gelatin. The holy grail of cold-weather slow cooking.',
-    image: 'https://images.unsplash.com/photo-1574484284002-952d92456975?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '23.92',
-    weightOptions: [
-      { weight: '1kg Cross-Cut Pieces', serves: '3–4 serves', pricePlaceholder: '23.92' },
-      { weight: '2kg Family Stew Pack', serves: '6–8 serves', pricePlaceholder: '45.60' }
-    ],
-    stockStatus: 'In Stock • Meaty Jointed Pieces',
-    cutInformation: 'Cross-cut oxtail sections with excess exterior fat cleanly trimmed.',
-    storageInstructions: 'Refrigerate at 0–4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Dust in seasoned flour, sear thoroughly until dark mahogany, and simmer gently in a rich tomato, red wine, and beef stock broth for 4 hours until meat slips off the vertebrae.',
-    allergensPlaceholder: '100% Australian Bone-In Beef. Nil allergens.',
-    originPlaceholder: 'Pasture-Fed Australian Cattle — NSW 2642.',
-    badge: 'Rich & Gelatinous',
-    isFeatured: true
-  },
-  {
-    id: 'beef-marrow-bones-canoe',
-    name: 'Artisan Canoe-Cut Beef Marrow Bones (Lengthwise Split)',
-    category: 'offal',
-    subCategory: 'Marrow Bones',
-    shortDescription: 'Lengthwise split beef femur bones exposing pure, rich culinary bone marrow.',
-    fullDescription: 'Lengthwise split (canoe cut) by our master butchers for effortless restaurant-style oven roasting with herbs or making rich, collagen-dense nutrient-packed bone broth.',
-    image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '13.20',
-    weightOptions: [
-      { weight: '2 Split Bones (~700g)', serves: '2 serves', pricePlaceholder: '13.20' },
-      { weight: '4 Split Bones (~1.4kg)', serves: '4 serves', pricePlaceholder: '24.80' },
-      { weight: 'Round Cross-Cut Bones (2kg Soup Pack)', serves: 'Bone broth batch', pricePlaceholder: '15.92' }
-    ],
-    stockStatus: 'In Stock • Canoe Split Daily',
-    cutInformation: 'Canoe split femur bones, washed and ready to roast.',
-    storageInstructions: 'Keep chilled at 0–4°C or freeze for up to 6 months.',
-    cookingSuggestions: 'Roast at 220°C for 18–20 minutes until marrow is golden, bubbling, and aromatic. Top with a fresh flat-leaf parsley and shallot salad, spread on toasted crusty sourdough with sea salt flakes.',
-    allergensPlaceholder: '100% Australian Beef Marrow Bones.',
-    originPlaceholder: 'Pastoral Australian Beef — NSW 2642.',
-    badge: 'Steakhouse Classic',
-    isFeatured: false
-  },
-  {
-    id: 'grass-fed-beef-liver',
-    name: 'Pasture-Raised Grass-Fed Beef Liver (Thin Slices)',
-    category: 'offal',
-    subCategory: 'Grass-Fed Liver',
-    shortDescription: 'Thinly sliced, ultra-fresh Australian beef liver packed with bioavailable vitamins and iron.',
-    fullDescription: 'The original nutrient superfood. Sourced from 100% grass-fed Australian cattle, membrane-stripped and portioned thinly for quick searing with sweet caramelized onions and bacon.',
-    image: 'https://images.unsplash.com/photo-1602498456745-e9503b30470b?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '10.32',
-    weightOptions: [
-      { weight: '500g Thin Slices', serves: '2–3 serves', pricePlaceholder: '10.32' },
-      { weight: '1kg Pack', serves: '4–6 serves', pricePlaceholder: '19.20' }
-    ],
-    stockStatus: 'In Stock • Membrane Stripped',
-    cutInformation: 'Membrane-stripped and thinly sliced across the grain.',
-    storageInstructions: 'Refrigerate at 0–4°C and cook within 2 days, or freeze immediately.',
-    cookingSuggestions: 'Flash fry for 90 seconds per side in hot butter and sage. Do not overcook—best enjoyed medium-rare to keep it tender and sweet.',
-    allergensPlaceholder: '100% Pure Australian Beef Liver. Nil allergens.',
-    originPlaceholder: '100% Grass-Fed Australian Beef — Riverina NSW 2642.',
-    badge: 'Superfood Nutrition',
-    isFeatured: false
-  },
-  {
-    id: 'beef-heart-trimmed',
-    name: 'Pasture-Fed Australian Beef Heart (Clean-Trimmed)',
-    category: 'offal',
-    subCategory: 'Beef Heart',
-    shortDescription: 'Lean, mineral-rich whole muscle meat cut from Australian grass-fed cattle. Excellent for skewers or slow cooking.',
-    fullDescription: 'High in natural CoQ10, iron, and lean protein with minimal fat. Cleaned and trimmed of exterior chambers and valves by our butchers. Slices like an ultra-lean steak for Peruvian anticuchos skewers or long, tender braises.',
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '9.20',
-    weightOptions: [
-      { weight: '500g Sliced Pack', serves: '2–3 serves', pricePlaceholder: '9.20' },
-      { weight: 'Whole Trimmed Heart (~1.4kg)', serves: '5–6 serves', pricePlaceholder: '17.60' }
-    ],
-    stockStatus: 'In Stock • Clean-Trimmed',
-    cutInformation: 'Whole ox heart trimmed of excess fat and valves.',
-    storageInstructions: 'Refrigerate at 0–4°C. Freeze at -18°C.',
-    cookingSuggestions: 'Marinate in red wine vinegar, garlic, and aji panca chili, thread onto skewers, and char on high BBQ heat for 2 minutes per side.',
-    allergensPlaceholder: '100% Australian Beef. Nil allergens.',
-    originPlaceholder: 'Australian Grass-Fed Cattle — NSW 2642.',
-    badge: 'High Mineral & CoQ10',
     isFeatured: false
   },
 
@@ -2250,8 +1385,8 @@ export const TRUSTPILOT_REVIEWS: TrustpilotReview[] = [
     date: '3 weeks ago',
     verified: true,
     title: 'Exceptional cold-chain control even in 32°C heat',
-    content: 'Was slightly nervous ordering fresh salmon and free-range chicken during a warm Melbourne week, but the insulated thermal liner and frozen gel packs kept everything ice-cold. Chicken breasts were so juicy and the salmon had a crispy skin that blew us away. Customer service was super responsive.',
-    productCut: 'Atlantic Salmon Portions & Free-Range Chicken',
+    content: 'Was slightly nervous ordering fresh king prawns and free-range chicken during a warm Melbourne week, but the insulated thermal liner and frozen gel packs kept everything ice-cold. Poultry cuts were so juicy and the prawns were ocean-fresh. Customer service was super responsive.',
+    productCut: 'Australian Wild-Caught King Prawns & Free-Range Chicken',
     helpfulCount: 15
   },
   {
@@ -2261,9 +1396,9 @@ export const TRUSTPILOT_REVIEWS: TrustpilotReview[] = [
     rating: 5,
     date: '1 month ago',
     verified: true,
-    title: 'Family meat pack is phenomenal value for money',
-    content: 'The 7.5kg family pack fed our family of five for nearly three weeks. Zero gristle or water pumping in the mince, and the traditional beef BBQ sausages actually tasted like real butcher snags. Great value and will be on a recurring monthly order for sure.',
-    productCut: 'Ultimate Family Essentials Meat Box',
+    title: '1/4 Beef Share is phenomenal value for money',
+    content: 'The 1/4 Black Angus carcass share fed our family of five for weeks. Zero gristle or water pumping in the mince, and the Scotch fillet steaks tasted like a top steakhouse. Great value and will be on a recurring order for sure.',
+    productCut: '1/4 Black Angus Beef Share',
     helpfulCount: 28
   },
   {
@@ -2274,8 +1409,8 @@ export const TRUSTPILOT_REVIEWS: TrustpilotReview[] = [
     date: '1 month ago',
     verified: true,
     title: 'Verified Australian butcher you can trust',
-    content: 'I always check ABNs before ordering online. The verified ABN 67 124 824 209 linked directly to the Australian Business Register which gave me peace of mind. The pasture-fed French trimmed lamb cutlets and beef short ribs were magnificent. Five stars across the board.',
-    productCut: 'Pasture-Fed Lamb Cutlets & Beef Short Ribs',
+    content: 'I always check ABNs before ordering online. The verified ABN 67 124 824 209 linked directly to the Australian Business Register which gave me peace of mind. The pasture-fed lamb loin chops and beef short ribs were magnificent. Five stars across the board.',
+    productCut: 'Pasture-Fed Lamb Loin Chops & Beef Short Ribs',
     helpfulCount: 22
   },
   {
@@ -2297,9 +1432,9 @@ export const TRUSTPILOT_REVIEWS: TrustpilotReview[] = [
     rating: 5,
     date: '2 months ago',
     verified: true,
-    title: 'Crackling on the pork belly was out of this world',
-    content: 'The pre-scored pork belly made getting blistered crunchy crackling effortless. Followed the butcher tips included in the box and had the best Sunday roast we have made in years. Delivered right to our porch in NSW in perfect chilled condition.',
-    productCut: 'Australian Pork Belly (Scored for Crackling)',
+    title: 'Crackling on our pork share belly was out of this world',
+    content: 'The pre-scored pork belly in our 1/4 pork share made getting blistered crunchy crackling effortless. Followed the butcher tips included in the box and had the best Sunday roast we have made in years. Delivered right to our porch in NSW in perfect chilled condition.',
+    productCut: '1/4 Australian Pork Share (Quarter Carcass)',
     helpfulCount: 21
   }
 ];
@@ -2370,7 +1505,7 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   },
   {
     question: 'What beef cuts can I order online?',
-    answer: `Our online beef range features prime steaks (Ribeye/Scotch Fillet, T-Bone, Rump, Sirloin, Eye Fillet), lean mince, brisket (whole or flat), burger patties, roasts, beef ribs, stir-fry strips, soup bones, offal, and curated family BBQ boxes.`
+    answer: `Our online beef range features prime steaks (Ribeye/Scotch Fillet, T-Bone, Rump, Sirloin, Eye Fillet), lean mince, brisket (whole or flat), burger patties, roasts, beef ribs, stir-fry strips, and whole carcass shares.`
   },
   {
     question: 'Is there a minimum order amount?',
@@ -2446,12 +1581,12 @@ export const COMPLIANCE_SECTIONS = [
   {
     id: 'food-safety',
     title: '6. Food Safety & Domestic Storage Guidance',
-    content: `Adhere to Australian Food Safety Standards (Standard 3.2.2). Store fresh raw meat at or below 4°C in a calibrated refrigerator. Store frozen products at or below -18°C. Keep raw meat separated from cooked and ready-to-eat foods to eliminate cross-contamination risks. Wash cutting boards and utensils with hot soapy water after handling raw meat. Cook ground beef, sausages, and poultry thoroughly before eating.`
+    content: `Adhere to Australian Food Safety Standards (Standard 3.2.2). Store fresh raw meat at or below 4°C in a calibrated refrigerator. Store frozen products at or below -18°C. Keep raw meat separated from cooked and ready-to-eat foods to eliminate cross-contamination risks. Wash cutting boards and utensils with hot soapy water after handling raw meat. Cook ground beef and poultry thoroughly before eating.`
   },
   {
     id: 'labelling-origin',
     title: '7. Country of Origin & Allergen Labelling',
-    content: `All products comply with the Australian Country of Origin Labelling (CoOL) laws under the Food Standards Code. Country of origin details: [INSERT VERIFIED COUNTRY OF ORIGIN - E.G. 100% AUSTRALIAN BEEF]. Any allergen risks (e.g., gluten or sulphites in sausages, marinades, or binders) are declared explicitly on pack labels. Unprocessed primal cuts are 100% pure raw meat with no additives.`
+    content: `All products comply with the Australian Country of Origin Labelling (CoOL) laws under the Food Standards Code. Country of origin details: [INSERT VERIFIED COUNTRY OF ORIGIN - E.G. 100% AUSTRALIAN BEEF]. Any allergen risks (e.g., gluten or sulphites in marinades or binders) are declared explicitly on pack labels. Unprocessed primal cuts are 100% pure raw meat with no additives.`
   },
   {
     id: 'legal-disclaimer',
@@ -2477,7 +1612,7 @@ export const SEO_METADATA_TABLE = [
     primaryKeyword: 'Buy meat online Australia',
     titleTag: 'Shop Premium Meat Online Australia | Fresh Butcher Cuts',
     charCount: 56,
-    metaDescription: 'Browse Australian beef, chicken, lamb, pork, seafood, sausages & value meat packs. Order online with cold-chain home delivery.',
+    metaDescription: 'Browse Australian beef, chicken, lamb, pork & ocean seafood. Order online with cold-chain home delivery.',
     metaCount: 130,
     h1: 'Shop Fresh Meat Online'
   },
@@ -2618,12 +1753,7 @@ export const XML_SITEMAP_ENTRIES = [
   { loc: 'https://pastureandtide.com.au/category/chicken', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/category/pork', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/category/lamb', changefreq: 'weekly', priority: '0.8' },
-  { loc: 'https://pastureandtide.com.au/category/fish', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/category/seafood', changefreq: 'weekly', priority: '0.8' },
-  { loc: 'https://pastureandtide.com.au/category/sausages', changefreq: 'weekly', priority: '0.8' },
-  { loc: 'https://pastureandtide.com.au/category/packs', changefreq: 'weekly', priority: '0.8' },
-  { loc: 'https://pastureandtide.com.au/category/pet-food', changefreq: 'weekly', priority: '0.8' },
-  { loc: 'https://pastureandtide.com.au/category/offal', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/wholesale', changefreq: 'weekly', priority: '0.85' },
   { loc: 'https://pastureandtide.com.au/about', changefreq: 'monthly', priority: '0.7' },
   { loc: 'https://pastureandtide.com.au/contact', changefreq: 'monthly', priority: '0.7' },

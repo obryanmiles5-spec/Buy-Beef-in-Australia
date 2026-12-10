@@ -88,7 +88,9 @@ export default function CategoryGrid({}: CategoryGridProps) {
 
                   <div className="pt-3 border-t border-[#EAE6DF] flex items-center justify-between">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 font-medium">
-                      {category.id === 'beef' ? 'Black Angus & F1 Wagyu' : `${category.subcategories.length} Cuts Available`}
+                      {category.id === 'beef'
+                        ? 'Black Angus & F1 Wagyu'
+                        : `${category.subcategories.length} ${category.subcategories.length === 1 ? 'Cut' : 'Cuts'} Available`}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#7A1F2B] group-hover:text-[#5A1720]">
                       <span>Browse</span>

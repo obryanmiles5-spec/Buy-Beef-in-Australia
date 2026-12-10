@@ -320,7 +320,7 @@ export default function CartDrawer({
                     Your Butcher Cart is Empty
                   </h3>
                   <p className="text-xs text-stone-500 max-w-xs mb-6">
-                    Select from pasture-fed Black Angus beef, prime steaks, whole carcass shares, artisan sausages, or value packs.
+                    Select from pasture-fed Black Angus beef, prime steaks, whole carcass shares, pasture-fed lamb, or free-range poultry.
                   </p>
                   <button
                     type="button"

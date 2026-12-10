@@ -189,10 +189,7 @@ export default function ShopCatalog({
       'Ribs',
       'Brisket',
       'Fillets',
-      'Cutlets',
-      'Sausages',
-      'Packs',
-      'Bones'
+      'Cutlets'
     ];
   }, [activeCategoryInfo]);
 
@@ -204,11 +201,10 @@ export default function ShopCatalog({
     'Brisket',
     'Rump',
     'Chicken',
-    'Salmon',
-    'Pork Belly',
-    'Lamb Cutlets',
-    'Sausages',
-    'Marrow Bones'
+    'Prawns',
+    'Pork Share',
+    'Lamb Shanks',
+    '1/4 Share'
   ];
 
   const handleWeightChange = (productId: string, weight: string) => {

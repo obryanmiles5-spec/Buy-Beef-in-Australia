@@ -95,14 +95,9 @@ export default function Header({
       tagline: 'Free-Range Whole, Breast, Thighs, Wings',
     },
     {
-      id: 'fish',
-      name: 'Fish & Fillets',
-      tagline: 'Wild Barramundi, Atlantic Salmon, Snapper',
-    },
-    {
       id: 'pork',
       name: 'Pork',
-      tagline: 'Free-Range Pork Belly, Cutlets, Ribs',
+      tagline: '1/4, 1/2 & Full Australian Pork Carcass Shares',
     },
     {
       id: 'lamb',
@@ -113,26 +108,6 @@ export default function Header({
       id: 'seafood',
       name: 'Seafood',
       tagline: 'Tiger Prawns, Scallops, Calamari',
-    },
-    {
-      id: 'pet-food',
-      name: 'Pet Food',
-      tagline: 'Raw BARF Diet, Marrow Bones, Minces',
-    },
-    {
-      id: 'sausages',
-      name: 'Artisan Sausages',
-      tagline: 'Gourmet Wagyu, Italian Herb, Gluten-Free',
-    },
-    {
-      id: 'packs',
-      name: 'Curated Meat Packs',
-      tagline: 'Family Value Box, BBQ Master Box, Carnivore Pack',
-    },
-    {
-      id: 'offal',
-      name: 'Beef & Meat Offal / Specialty Cuts',
-      tagline: 'Cheeks, Oxtail, Marrow, Liver',
     },
   ];
 
