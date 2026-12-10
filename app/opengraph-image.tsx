@@ -109,7 +109,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Premium Australian Pasture-Fed Meat & Seafood Delivery
+            Premium Australian Pasture-Fed Meat &amp; Carcass Delivery
           </h1>
           <p
             style={{

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import WhatsAppLiveChat from '@/components/WhatsAppLiveChat';
 
 export const viewport: Viewport = {
   themeColor: '#7A1F2B',
@@ -10,7 +11,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://pastureandtide.com.au'),
   title: 'Buy Beef Online Australia | Premium Meat Delivery',
-  description: 'Premium online beef, seafood and wholesale meat platform for Australian households, BBQ enthusiasts, and commercial food businesses with cold-chain delivery on pastureandtide.com.au.',
+  description: 'Premium online beef, lamb, pork, poultry and wholesale meat platform for Australian households, BBQ enthusiasts, and commercial food businesses with cold-chain delivery on pastureandtide.com.au.',
   keywords: [
     'buy beef online Australia',
     'pastureandtide.com.au',
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Buy Beef Online Australia | Premium Meat Delivery',
-    description: 'Premium online beef, seafood and wholesale meat platform for Australian households, BBQ enthusiasts, and commercial food businesses with cold-chain delivery on pastureandtide.com.au.',
+    description: 'Premium online beef, lamb, pork, poultry and wholesale meat platform for Australian households, BBQ enthusiasts, and commercial food businesses with cold-chain delivery on pastureandtide.com.au.',
     url: 'https://pastureandtide.com.au',
     siteName: 'Pasture & Tide | Buy Beef Online Australia',
     locale: 'en_AU',
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Buy Beef Online Australia | Premium Meat Delivery',
-    description: 'Premium online beef, seafood and wholesale meat platform for Australian households, BBQ enthusiasts, and commercial food businesses with cold-chain delivery on pastureandtide.com.au.',
+    description: 'Premium online beef, lamb, pork, poultry and wholesale meat platform for Australian households, BBQ enthusiasts, and commercial food businesses with cold-chain delivery on pastureandtide.com.au.',
     images: ['https://pastureandtide.com.au/site-logo.svg'],
   },
   robots: {
@@ -74,7 +75,10 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en">
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <WhatsAppLiveChat />
+      </body>
     </html>
   );
 }

@@ -50,7 +50,7 @@ const SLIDES: SlideData[] = [
     eyebrow: 'Pasture-Fed Carcass Shares & Prime Butcher Cuts',
     titleLead: 'Pasture-Fed Lamb &',
     titleAccent: 'Whole Beast Shares',
-    description: 'Order quarter (1/4), half (1/2), and whole beast carcass shares alongside pasture-fed lamb, free-range poultry shares, succulent pork crackling roasts, and ocean-fresh seafood packed in chilled insulated containers.',
+    description: 'Order quarter (1/4), half (1/2), and whole beast carcass shares alongside pasture-fed lamb, free-range poultry shares, succulent pork shares, and artisan butcher cuts packed in chilled insulated containers.',
     badgeTag: "Pasture Reserve",
     badgeTitle: 'Pasture-Fed Lamb & Carcass Shares',
     badgeDetail: '1/4 Shares, 1/2 Sides & Whole Carcasses',

@@ -35,20 +35,47 @@ export default function Footer({ onOpenCompliance }: FooterProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-stone-600">
-              <span className="text-stone-800 font-bold">{BUSINESS_CONFIG.location}</span>
-              <span>•</span>
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#7A1F2B] transition-colors">
-                Facebook
-              </a>
-              <span>•</span>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#7A1F2B] transition-colors">
-                Instagram
-              </a>
-              <span>•</span>
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#7A1F2B] transition-colors">
-                TikTok
-              </a>
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-stone-700">
+                <a
+                  href={`mailto:${BUSINESS_CONFIG.email}`}
+                  className="hover:text-[#7A1F2B] transition-colors font-semibold"
+                >
+                  {BUSINESS_CONFIG.email}
+                </a>
+                <span>•</span>
+                <a
+                  href={BUSINESS_CONFIG.phoneHref}
+                  className="hover:text-[#7A1F2B] transition-colors"
+                >
+                  Call: {BUSINESS_CONFIG.phone}
+                </a>
+                <span>•</span>
+                <a
+                  href={BUSINESS_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2E6B4D] hover:text-[#7A1F2B] font-semibold transition-colors"
+                >
+                  WhatsApp: {BUSINESS_CONFIG.whatsapp}
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-stone-600">
+                <span className="text-stone-800 font-bold">{BUSINESS_CONFIG.location}</span>
+                <span>•</span>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#7A1F2B] transition-colors">
+                  Facebook
+                </a>
+                <span>•</span>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#7A1F2B] transition-colors">
+                  Instagram
+                </a>
+                <span>•</span>
+                <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#7A1F2B] transition-colors">
+                  TikTok
+                </a>
+              </div>
             </div>
           </div>
 
@@ -63,7 +90,6 @@ export default function Footer({ onOpenCompliance }: FooterProps) {
                 { name: 'Chicken & Poultry', id: 'chicken', slug: 'chicken' },
                 { name: 'Pork & Roasts', id: 'pork', slug: 'pork' },
                 { name: 'Lamb & Cutlets', id: 'lamb', slug: 'lamb' },
-                { name: 'Ocean Seafood', id: 'seafood', slug: 'seafood' },
               ].map((cat) => (
                 <Link
                   key={cat.id}

@@ -13,7 +13,7 @@ export default function HowItWorks({ onOpenCompliance }: HowItWorksProps) {
     {
       step: '01',
       title: 'Choose Your Cuts',
-      description: 'Explore premium Australian beef, chicken, pork, lamb, seafood, and family meat packs. Select your preferred pack weights and portion quantities.',
+      description: 'Explore premium Australian beef, chicken, pork, lamb, and whole carcass shares. Select your preferred pack weights and portion quantities.',
       icon: CheckCircle,
     },
     {

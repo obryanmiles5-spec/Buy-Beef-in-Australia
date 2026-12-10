@@ -18,7 +18,8 @@ import {
   Clock,
   Printer,
   ChevronRight,
-  Info
+  Info,
+  Loader2
 } from 'lucide-react';
 import { CartItem } from '@/lib/types';
 import { BUSINESS_CONFIG } from '@/lib/data';
@@ -42,6 +43,45 @@ interface PromoCodeState {
   description: string;
 }
 
+interface OrderSnapshot {
+  orderId: string;
+  placedAt: string;
+  customer: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    street: string;
+    suburb: string;
+    state: string;
+    postcode: string;
+    notes: string;
+  };
+  shippingMethod: 'standard' | 'express-bbq' | 'pickup';
+  paymentMethod: 'card' | 'payid' | 'crypto' | 'bank_transfer';
+  items: CartItem[];
+  calculations: {
+    subtotal: number;
+    totalDiscounts: number;
+    baseShippingFee: number;
+    finalTotal: number;
+  };
+}
+
+const INITIAL_CUSTOMER_STATE = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  street: '',
+  suburb: '',
+  state: 'VIC',
+  postcode: '',
+  notes: '',
+};
+
+const ORDER_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function CartDrawer({
   isOpen,
   onClose,
@@ -54,22 +94,16 @@ export default function CartDrawer({
   const [checkoutStep, setCheckoutStep] = useState<'cart' | 'shipping' | 'delivery' | 'payment' | 'success'>('cart');
   
   // Customer Form State
-  const [customer, setCustomer] = useState({
-    firstName: 'Alex',
-    lastName: 'Smith',
-    email: 'alex.smith@example.com.au',
-    phone: '0412 345 678',
-    street: '142 Collins Street',
-    suburb: 'Melbourne',
-    state: 'VIC',
-    postcode: '3000',
-    notes: 'Please leave in shaded portico near side gate if unattended.',
-  });
+  const [customer, setCustomer] = useState(INITIAL_CUSTOMER_STATE);
 
   const [shippingMethod, setShippingMethod] = useState<'standard' | 'express-bbq' | 'pickup'>('standard');
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'payid' | 'crypto' | 'bank_transfer'>('card');
   const [atlConsent, setAtlConsent] = useState(true);
   const [orderId, setOrderId] = useState('AU-849201');
+  const [shippingError, setShippingError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [placedOrderSnapshot, setPlacedOrderSnapshot] = useState<OrderSnapshot | null>(null);
 
   // Promo Code State
   const [promoInput, setPromoInput] = useState('');
@@ -209,19 +243,164 @@ export default function CartDrawer({
 
   const handleProceedToCheckout = () => {
     if (!calculations.meetsMinimumOrder) return;
+    setShippingError('');
+    setSubmitError('');
     setCheckoutStep('shipping');
   };
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
+  const handleContinueFromShipping = () => {
+    const email = customer.email.trim();
+    if (
+      !customer.firstName.trim() ||
+      !customer.lastName.trim() ||
+      !email ||
+      !customer.phone.trim() ||
+      !customer.street.trim() ||
+      !customer.suburb.trim() ||
+      !customer.postcode.trim()
+    ) {
+      setShippingError('Please complete all required delivery address and contact fields.');
+      return;
+    }
+    if (!ORDER_EMAIL_REGEX.test(email) || email.includes('..')) {
+      setShippingError('Please enter a valid email address for order tracking.');
+      return;
+    }
+    if (!/^\d{4}$/.test(customer.postcode.trim())) {
+      setShippingError('Please enter a valid 4-digit Australian postcode.');
+      return;
+    }
+    setShippingError('');
+    setCheckoutStep('delivery');
+  };
+
+  const handlePlaceOrder = async (e: React.FormEvent | React.MouseEvent) => {
     e.preventDefault();
-    setOrderId(`AU-${Math.floor(100000 + Math.random() * 900000)}`);
-    setCheckoutStep('success');
+    if (isSubmitting || items.length === 0) return;
+
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    const newOrderId = `AU-${Math.floor(100000 + Math.random() * 900000)}`;
+    const fullName = `${customer.firstName.trim()} ${customer.lastName.trim()}`.trim();
+
+    const itemLines = items.map((item) => {
+      const unit = parseFloat(item.pricePerUnit) || 0;
+      return `- ${item.quantity}x ${item.product.name} (${item.selectedWeight}) @ $${unit.toFixed(2)} = $${(unit * item.quantity).toFixed(2)} AUD`;
+    });
+
+    const summaryMessage = [
+      `Order Reference: #${newOrderId}`,
+      `Delivery Address: ${customer.street.trim()}, ${customer.suburb.trim()} ${customer.state} ${customer.postcode.trim()}`,
+      `Delivery Slot: ${shippingMethod}`,
+      `Payment Preference: ${paymentMethod}`,
+      `Authority to Leave: ${atlConsent ? 'Yes' : 'No'}`,
+      customer.notes.trim() ? `Customer Notes: ${customer.notes.trim()}` : '',
+      '',
+      'Ordered Cuts:',
+      ...itemLines,
+      '',
+      `Total: $${calculations.finalTotal.toFixed(2)} AUD`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          formType: 'order',
+          name: fullName,
+          email: customer.email.trim(),
+          phone: customer.phone.trim(),
+          orderNumber: newOrderId,
+          subject: `New Butcher Order #${newOrderId} — ${fullName}`,
+          message: summaryMessage,
+          order: {
+            orderId: newOrderId,
+            shippingMethod,
+            paymentMethod,
+            atlConsent,
+            customer: {
+              firstName: customer.firstName.trim(),
+              lastName: customer.lastName.trim(),
+              email: customer.email.trim(),
+              phone: customer.phone.trim(),
+              street: customer.street.trim(),
+              suburb: customer.suburb.trim(),
+              state: customer.state,
+              postcode: customer.postcode.trim(),
+              notes: customer.notes.trim(),
+            },
+            items: items.map((item) => {
+              const unit = parseFloat(item.pricePerUnit) || 0;
+              return {
+                name: item.product.name,
+                selectedWeight: item.selectedWeight,
+                quantity: item.quantity,
+                pricePerUnit: item.pricePerUnit,
+                lineTotal: unit * item.quantity,
+              };
+            }),
+            calculations: {
+              subtotal: calculations.subtotal,
+              totalDiscounts: calculations.totalDiscounts,
+              baseShippingFee: calculations.baseShippingFee,
+              finalTotal: calculations.finalTotal,
+            },
+          },
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.ok) {
+        setSubmitError(
+          typeof data?.error === 'string' && data.error
+            ? data.error
+            : 'Unable to submit your order right now. Please try again.'
+        );
+        return;
+      }
+
+      setPlacedOrderSnapshot({
+        orderId: newOrderId,
+        placedAt: new Date().toLocaleDateString('en-AU', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        }),
+        customer: { ...customer },
+        shippingMethod,
+        paymentMethod,
+        items: [...items],
+        calculations: {
+          subtotal: calculations.subtotal,
+          totalDiscounts: calculations.totalDiscounts,
+          baseShippingFee: calculations.baseShippingFee,
+          finalTotal: calculations.finalTotal,
+        },
+      });
+      setOrderId(newOrderId);
+      setCustomer(INITIAL_CUSTOMER_STATE);
+      setActivePromo(null);
+      setPromoInput('');
+      onClearCart();
+      setCheckoutStep('success');
+    } catch {
+      setSubmitError('Network error while submitting your order. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
     onClearCart();
     setCheckoutStep('cart');
     setActivePromo(null);
+    setPlacedOrderSnapshot(null);
+    setSubmitError('');
+    setShippingError('');
     onClose();
   };
 
@@ -492,6 +671,16 @@ export default function CartDrawer({
                 <span className="text-[10px] font-mono text-[#2E6B4D] font-bold">NSW 2642 Logistics</span>
               </div>
 
+              {shippingError && (
+                <div
+                  role="alert"
+                  className="p-2.5 bg-red-50 border border-red-200 rounded-xs text-red-800 flex items-start gap-2 text-[11px]"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>{shippingError}</span>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[10px] font-bold text-stone-600 uppercase mb-1">First Name *</label>
@@ -499,6 +688,7 @@ export default function CartDrawer({
                     type="text"
                     value={customer.firstName}
                     onChange={(e) => setCustomer({ ...customer, firstName: e.target.value })}
+                    placeholder="e.g. Alex"
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-xs focus:border-[#7A1F2B] outline-none"
                     required
                   />
@@ -509,6 +699,7 @@ export default function CartDrawer({
                     type="text"
                     value={customer.lastName}
                     onChange={(e) => setCustomer({ ...customer, lastName: e.target.value })}
+                    placeholder="e.g. Smith"
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-xs focus:border-[#7A1F2B] outline-none"
                     required
                   />
@@ -522,6 +713,7 @@ export default function CartDrawer({
                     type="email"
                     value={customer.email}
                     onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
+                    placeholder="you@example.com.au"
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-xs focus:border-[#7A1F2B] outline-none font-mono"
                     required
                   />
@@ -532,6 +724,7 @@ export default function CartDrawer({
                     type="tel"
                     value={customer.phone}
                     onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
+                    placeholder="0400 000 000"
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-xs focus:border-[#7A1F2B] outline-none font-mono"
                     required
                   />
@@ -557,6 +750,7 @@ export default function CartDrawer({
                     type="text"
                     value={customer.suburb}
                     onChange={(e) => setCustomer({ ...customer, suburb: e.target.value })}
+                    placeholder="e.g. Melbourne"
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-xs focus:border-[#7A1F2B] outline-none"
                     required
                   />
@@ -584,6 +778,7 @@ export default function CartDrawer({
                     type="text"
                     value={customer.postcode}
                     onChange={(e) => setCustomer({ ...customer, postcode: e.target.value })}
+                    placeholder="3000"
                     maxLength={4}
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-xs focus:border-[#7A1F2B] outline-none font-mono font-bold"
                     required
@@ -876,6 +1071,16 @@ export default function CartDrawer({
                 </label>
               </div>
 
+              {submitError && (
+                <div
+                  role="alert"
+                  className="p-3 bg-red-50 border border-red-200 rounded-xs text-red-800 flex items-start gap-2 text-[11px]"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               <div className="flex items-center gap-2 text-stone-500 text-[11px] pt-1">
                 <ShieldCheck className="w-4 h-4 text-[#2E6B4D]" />
                 <span>Encrypted with bank-grade 256-bit SSL certificate &amp; PCI-DSS compliant.</span>
@@ -884,7 +1089,7 @@ export default function CartDrawer({
           )}
 
           {/* STEP 4: ORDER SUCCESS & INVOICE */}
-          {checkoutStep === 'success' && (
+          {checkoutStep === 'success' && placedOrderSnapshot && (
             <div className="py-4 space-y-4">
               <div className="text-center space-y-2">
                 <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner">
@@ -894,10 +1099,10 @@ export default function CartDrawer({
                   Order Successfully Placed!
                 </h3>
                 <p className="text-xs font-mono text-[#7A1F2B] font-bold">
-                  Official Butcher Invoice: #{orderId}
+                  Official Butcher Invoice: #{placedOrderSnapshot.orderId}
                 </p>
                 <p className="text-xs text-stone-600 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{customer.firstName}</strong>. Your cuts have been sent to our master butcher team in NSW 2642 for cold-room portioning and temperature-controlled dispatch.
+                  Thank you, <strong>{placedOrderSnapshot.customer.firstName}</strong>. Your cuts have been sent to our master butcher team in NSW 2642 for cold-room portioning and temperature-controlled dispatch.
                 </p>
               </div>
 
@@ -907,29 +1112,35 @@ export default function CartDrawer({
                   <BrandLogo variant="compact" />
                   <div className="text-right font-mono text-[10px] text-stone-500">
                     <p>ABN: {BUSINESS_CONFIG.abn}</p>
-                    <p>{new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                    <p>{placedOrderSnapshot.placedAt}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-[11px] text-stone-700 pb-2 border-b border-[#EAE6DF]">
                   <div>
                     <span className="font-bold text-stone-900 block">Deliver To:</span>
-                    <p>{customer.firstName} {customer.lastName}</p>
-                    <p>{customer.street}</p>
-                    <p>{customer.suburb}, {customer.state} {customer.postcode}</p>
-                    <p className="font-mono">{customer.phone}</p>
+                    <p>{placedOrderSnapshot.customer.firstName} {placedOrderSnapshot.customer.lastName}</p>
+                    <p>{placedOrderSnapshot.customer.street}</p>
+                    <p>{placedOrderSnapshot.customer.suburb}, {placedOrderSnapshot.customer.state} {placedOrderSnapshot.customer.postcode}</p>
+                    <p className="font-mono">{placedOrderSnapshot.customer.phone}</p>
                   </div>
                   <div className="text-right">
                     <span className="font-bold text-stone-900 block">Cold-Chain Slot:</span>
-                    <p>{shippingMethod === 'standard' ? 'Standard Cold-Chain (24–48hr)' : shippingMethod === 'express-bbq' ? 'Priority Friday BBQ Run' : 'Depot Pickup'}</p>
-                    <p className="text-[#2E6B4D] font-bold mt-1">Status: Confirmed &amp; In Prep</p>
+                    <p>
+                      {placedOrderSnapshot.shippingMethod === 'standard'
+                        ? 'Standard Cold-Chain (24–48hr)'
+                        : placedOrderSnapshot.shippingMethod === 'express-bbq'
+                          ? 'Priority Friday BBQ Run'
+                          : 'Depot Pickup'}
+                    </p>
+                    <p className="text-[#2E6B4D] font-bold mt-1">Status: Confirmed &amp; Sent</p>
                   </div>
                 </div>
 
                 {/* Items in Invoice */}
                 <div className="space-y-1.5">
                   <span className="font-bold text-[10px] uppercase font-mono text-stone-500">Ordered Cuts:</span>
-                  {items.map((item, i) => (
+                  {placedOrderSnapshot.items.map((item, i) => (
                     <div key={i} className="flex justify-between text-[11px]">
                       <span>{item.quantity}x {item.product.name} ({item.selectedWeight})</span>
                       <span className="font-mono font-bold">${((parseFloat(item.pricePerUnit) || 0) * item.quantity).toFixed(2)}</span>
@@ -941,21 +1152,21 @@ export default function CartDrawer({
                 <div className="pt-2 border-t border-[#EAE6DF] space-y-1 font-mono text-[11px]">
                   <div className="flex justify-between text-stone-600">
                     <span>Subtotal:</span>
-                    <span>${calculations.subtotal.toFixed(2)} AUD</span>
+                    <span>${placedOrderSnapshot.calculations.subtotal.toFixed(2)} AUD</span>
                   </div>
-                  {calculations.totalDiscounts > 0 && (
+                  {placedOrderSnapshot.calculations.totalDiscounts > 0 && (
                     <div className="flex justify-between text-[#2E6B4D] font-bold">
                       <span>Discounts &amp; Promos:</span>
-                      <span>-${calculations.totalDiscounts.toFixed(2)} AUD</span>
+                      <span>-${placedOrderSnapshot.calculations.totalDiscounts.toFixed(2)} AUD</span>
                     </div>
                   )}
                   <div className="flex justify-between text-stone-600">
                     <span>Cold-Chain Shipping:</span>
-                    <span>{calculations.baseShippingFee === 0 ? 'FREE' : `$${calculations.baseShippingFee.toFixed(2)} AUD`}</span>
+                    <span>{placedOrderSnapshot.calculations.baseShippingFee === 0 ? 'FREE' : `$${placedOrderSnapshot.calculations.baseShippingFee.toFixed(2)} AUD`}</span>
                   </div>
                   <div className="flex justify-between text-xs font-bold text-stone-900 pt-1.5 border-t border-stone-300">
                     <span>Total Paid (inc. Australian GST):</span>
-                    <span className="text-[#7A1F2B] font-serif text-sm">${calculations.finalTotal.toFixed(2)} AUD</span>
+                    <span className="text-[#7A1F2B] font-serif text-sm">${placedOrderSnapshot.calculations.finalTotal.toFixed(2)} AUD</span>
                   </div>
                 </div>
               </div>
@@ -1083,7 +1294,7 @@ export default function CartDrawer({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setCheckoutStep('delivery')}
+                  onClick={handleContinueFromShipping}
                   className="w-full py-2.5 text-xs font-bold text-white bg-[#7A1F2B] hover:bg-[#5F1721] rounded-sm shadow-sm transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Next: Delivery Slot</span>
@@ -1117,7 +1328,8 @@ export default function CartDrawer({
                 <button
                   type="button"
                   onClick={() => setCheckoutStep('delivery')}
-                  className="w-full py-2.5 text-xs font-semibold text-stone-700 bg-stone-200 hover:bg-stone-300 rounded-sm transition-colors"
+                  disabled={isSubmitting}
+                  className="w-full py-2.5 text-xs font-semibold text-stone-700 bg-stone-200 hover:bg-stone-300 disabled:opacity-50 rounded-sm transition-colors"
                 >
                   Back
                 </button>
@@ -1125,10 +1337,20 @@ export default function CartDrawer({
                   type="button"
                   id="complete-order-btn"
                   onClick={handlePlaceOrder}
-                  className="w-full py-2.5 text-xs font-bold text-white bg-[#2E6B4D] hover:bg-[#1f4a35] rounded-sm shadow-sm flex items-center justify-center gap-1.5 transition-colors"
+                  disabled={isSubmitting}
+                  className="w-full py-2.5 text-xs font-bold text-white bg-[#2E6B4D] hover:bg-[#1f4a35] disabled:bg-stone-400 disabled:cursor-not-allowed rounded-sm shadow-sm flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Place Order (${calculations.finalTotal.toFixed(2)})</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Submitting Order...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Place Order (${calculations.finalTotal.toFixed(2)})</span>
+                    </>
+                  )}
                 </button>
               </div>
             )}

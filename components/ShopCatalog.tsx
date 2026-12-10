@@ -201,7 +201,7 @@ export default function ShopCatalog({
     'Brisket',
     'Rump',
     'Chicken',
-    'Prawns',
+    'Tomahawk',
     'Pork Share',
     'Lamb Shanks',
     '1/4 Share'

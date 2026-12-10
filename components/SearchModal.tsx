@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, X, ShoppingBag, ArrowRight, ShieldCheck, Check, Sparkles, Filter } from 'lucide-react';
-import { ALL_PRODUCTS, CATEGORIES } from '@/lib/data';
+import { ALL_PRODUCTS, CATEGORIES, BUSINESS_CONFIG } from '@/lib/data';
 import { Product } from '@/lib/types';
 
 interface SearchModalProps {
@@ -31,7 +31,6 @@ const SEARCH_CATEGORIES = [
   { id: 'lamb', label: 'Pasture Lamb' },
   { id: 'pork', label: 'Free-Range Pork' },
   { id: 'chicken', label: 'Poultry' },
-  { id: 'seafood', label: 'Ocean Seafood' },
 ];
 
 export default function SearchModal({
@@ -86,7 +85,6 @@ export default function SearchModal({
         if (selectedCategory === 'lamb' && product.category !== 'lamb') return false;
         if (selectedCategory === 'pork' && product.category !== 'pork') return false;
         if (selectedCategory === 'chicken' && product.category !== 'chicken') return false;
-        if (selectedCategory === 'seafood' && product.category !== 'seafood') return false;
       }
 
       // 2. Query search across multiple fields
@@ -430,7 +428,9 @@ export default function SearchModal({
         <div className="p-3.5 sm:p-4 bg-white border-t border-[#EAE6DF] flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <p className="text-[11px] text-stone-500 font-sans text-center sm:text-left">
             Need custom whole beast primal cut sheets? Contact our butcher desk at{' '}
-            <strong className="text-stone-700">1300 000 632</strong>
+            <a href={BUSINESS_CONFIG.phoneHref} className="font-bold text-stone-700 hover:text-[#7A1F2B]">
+              {BUSINESS_CONFIG.phone}
+            </a>
           </p>
           <button
             type="button"

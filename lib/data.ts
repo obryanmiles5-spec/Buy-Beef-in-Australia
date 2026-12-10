@@ -10,9 +10,11 @@ export const BUSINESS_CONFIG = {
   abnLookupUrl: 'https://abr.business.gov.au/ABN/View?abn=67124824209',
   location: 'NSW, 2642, Australia',
   address: 'NSW, 2642, Australia',
-  phone: '1300 000 632',
+  phone: '+61 4 8080 2872',
+  phoneHref: 'tel:+61480802872',
   email: 'orders@pastureandtide.com.au',
-  whatsapp: '+61 400 000 632',
+  whatsapp: '+61 4 8080 2872',
+  whatsappUrl: 'https://wa.me/61480802872',
   operatingHours: 'Mon–Fri: 7:00am – 5:00pm AEST',
   minimumOrder: '300',
   freeDeliveryThreshold: '180',
@@ -149,24 +151,6 @@ export const CATEGORIES: CategoryInfo[] = [
       {
         question: 'Are your lamb roasts pre-trimmed?',
         answer: 'Yes, our butchers carefully trim excess surface fat while retaining sufficient fat cap for natural basting during roasting.'
-      }
-    ]
-  },
-  {
-    id: 'seafood',
-    name: 'Seafood',
-    slug: 'seafood',
-    image: '/categories/seafood.webp',
-    shortDescription: 'Wild Australian prawns, calamari, scallops, and mixed seafood.',
-    seoTitle: 'Buy Seafood Online Australia | Prawns, Scallops & Calamari',
-    metaDescription: 'Shop premium seafood delivered cold-chain fresh across Australia. King prawns, sea scallops, calamari, and seafood marinara mixes.',
-    h1: 'Premium Australian Seafood Delivery',
-    introCopy: 'Elevate your dining experience with sustainably sourced Australian and imported seafood. Ideal for weekend barbecues, seafood pastas, and celebration platters.',
-    subcategories: ['Australian Prawns', 'Scallops', 'Squid & Calamari', 'Mixed Seafood Marinara', 'Oysters'],
-    faqSuggestions: [
-      {
-        question: 'How is seafood packaged for safe temperature control?',
-        answer: 'Seafood is sealed in leak-proof bags and packed with high-capacity frozen cooling gel blocks to maintain consistent cold storage throughout delivery.'
       }
     ]
   },
@@ -875,7 +859,7 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Pork Carcass Shares',
     shortDescription: 'Balanced quarter carcass of tender Australian pork: scored crackling belly slab, thick loin chops, rolled roast, spare ribs, and mince.',
     fullDescription: 'Our 1/4 Australian Pork Share offers exceptional value for families, smokers, and BBQ enthusiasts. Sourced from Australian high-welfare grain-fed pork in NSW 2642. Hand-butchered into table-ready favorites: machine-scored crackling belly slab (~1.5kg), thick French-trimmed loin cutlets, boneless rolled shoulder roast, St. Louis cut meaty spare ribs, and freshly minced lean pork. All portions are vacuum-sealed in durable cryovac barrier packs and labeled for your freezer.',
-    image: 'https://images.unsplash.com/photo-1602498456745-e9503b30470b?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1q5FAu4pLu92X6PRWbQQDhDgt-TmHOyDm',
     defaultPrice: '196.00',
     weightOptions: [
       { weight: 'Standard 1/4 Pork Share (~15kg–18kg dressed yield)', serves: '40–50 family meals', pricePlaceholder: '196.00' },
@@ -897,7 +881,7 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Pork Carcass Shares',
     shortDescription: 'Complete half side of Australian pork: full scored belly, French-trimmed loin cutlets, scotch collar roast, leg roast, spare ribs, and mince.',
     fullDescription: 'The complete pork lover\'s freezer supply. A full half side of prime Australian pork, hung and custom portioned to your butchery requests. Delivers a generous whole scored belly sheet (for succulent roasts or homemade bacon), thick French-trimmed loin cutlets, pork scotch fillet collar butt (for championship pulled pork), whole leg roast, meaty St. Louis ribs, pork hock for pea-and-ham soup, and lean mince. Individually cryovaced and labeled.',
-    image: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1HWoQKmfvgAEio3VPv3964AT_RG2VaO--',
     defaultPrice: '372.00',
     weightOptions: [
       { weight: 'Standard 1/2 Pork Side (~32kg–36kg dressed yield)', serves: '85–100 family meals', pricePlaceholder: '372.00' },
@@ -919,7 +903,7 @@ export const ALL_PRODUCTS: Product[] = [
     subCategory: 'Pork Carcass Shares',
     shortDescription: 'Whole Australian pork carcass. Available custom-butchered into individual cuts or prepared whole for traditional spit roasting.',
     fullDescription: 'Wholesale-rate whole pig purchasing direct from Australian regional farms. Sourced from high-health, high-welfare farms in NSW 2642. Options include: (A) Full master butcher breakdown into vacuum-sealed table cuts (2 full belly slabs, 2 racks of ribs, dozens of loin chops, 2 scotch collar butts, 2 leg roasts, 2 shoulder roasts, hocks, and bulk mince), OR (B) Whole dressed suckling/market pig prepped, cleaned, and trussed ready for a traditional charcoal spit roast event. Dispatched cold-chain across Australia.',
-    image: 'https://images.unsplash.com/photo-1602498456745-e9503b30470b?q=80&w=800&auto=format&fit=crop',
+    image: 'https://lh3.googleusercontent.com/d/1y6x4EGar-YpUejYBMajJ0i9o1ym7o2Vr',
     defaultPrice: '704.00',
     weightOptions: [
       { weight: 'Whole Pig Butcher Breakdown (~65kg–72kg dressed yield)', serves: '180–200 family meals', pricePlaceholder: '704.00' },
@@ -1145,98 +1129,6 @@ export const ALL_PRODUCTS: Product[] = [
   },
 
   // ==========================================
-  // SEAFOOD CATEGORY
-  // ==========================================
-  {
-    id: 'australian-king-prawns',
-    name: 'Australian Wild-Caught King Prawns (U10 Jumbo Raw)',
-    category: 'seafood',
-    subCategory: 'Australian Prawns',
-    shortDescription: 'Jumbo wild ocean king prawns with firm, sweet meat and rich oceanic flavour.',
-    fullDescription: 'Trawled from pristine Australian ocean currents and snap chilled to preserve crunch and natural sea sweetness. Thick shells and generous meat make these the ultimate prawn for sizzling garlic BBQ skewers or festive platters.',
-    image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '36.80',
-    weightOptions: [
-      { weight: '1kg Box (Raw U10 Jumbo ~16–20 prawns)', serves: '3–4 serves', pricePlaceholder: '36.80' },
-      { weight: '2kg Bulk Pack', serves: '6–8 serves', pricePlaceholder: '70.40' }
-    ],
-    stockStatus: 'In Stock • Jumbo U10 Grade',
-    cutInformation: 'Whole shell-on raw jumbo king prawns with head intact.',
-    storageInstructions: 'Store in freezer at -18°C or thaw in cold salted water immediately before cooking.',
-    cookingSuggestions: 'Split down the back with a sharp knife, brush with garlic herb butter, and char on high BBQ heat for 2–3 minutes until shells turn vibrant coral pink.',
-    allergensPlaceholder: 'Contains Crustacea (Wild Prawns).',
-    originPlaceholder: 'Wild Caught Australian Ocean Waters.',
-    badge: 'Wild Ocean Caught',
-    isFeatured: true
-  },
-  {
-    id: 'tasmanian-sea-scallops',
-    name: 'Tasmanian Sea Scallops (Roe-Off Dry-Packed)',
-    category: 'seafood',
-    subCategory: 'Scallops',
-    shortDescription: 'Plump, tender wild scallops harvested from pure cool Tasmanian coastal bays.',
-    fullDescription: 'Chemical-free sea scallops with clean, translucent meat that caramelises beautifully in foaming butter without leaching water. No added water or chemical phosphates.',
-    image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '20.80',
-    weightOptions: [
-      { weight: '500g Tub (~20–25 Scallops)', serves: '2–3 serves', pricePlaceholder: '20.80' },
-      { weight: '1kg Value Tub (~40–50 Scallops)', serves: '4–6 serves', pricePlaceholder: '38.40' }
-    ],
-    stockStatus: 'In Stock • Dry Packed (No Water Added)',
-    cutInformation: 'Fresh shucked sea scallops, dry-packed with roe removed.',
-    storageInstructions: 'Keep chilled below 2°C or freeze at -18°C.',
-    cookingSuggestions: 'Pat completely dry with paper towels. Sear in a screaming-hot cast iron pan with butter for 90 seconds per side until a golden crust forms with a translucent center.',
-    allergensPlaceholder: 'Contains Molluscs (Scallops).',
-    originPlaceholder: 'Tasmanian Australian Waters.',
-    badge: 'Dry-Packed Sweetness',
-    isFeatured: false
-  },
-  {
-    id: 'australian-calamari-squid',
-    name: 'Wild Australian Calamari Squid Tubes & Rings',
-    category: 'seafood',
-    subCategory: 'Squid & Calamari',
-    shortDescription: 'Tender wild-caught Australian calamari tubes, cleaned and ready for salt & pepper dusting.',
-    fullDescription: 'Freshly cleaned calamari with membrane and wings removed. Sliced into rings or scored into diamond patterns for flash frying. Naturally tender with zero rubberiness when cooked rapidly.',
-    image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '14.80',
-    weightOptions: [
-      { weight: '500g Cleaned Tubes', serves: '2–3 serves', pricePlaceholder: '14.80' },
-      { weight: '1kg Value Pack', serves: '4–6 serves', pricePlaceholder: '27.20' }
-    ],
-    stockStatus: 'In Stock • Hand Cleaned',
-    cutInformation: 'Cleaned calamari tubes with quill and ink sac removed.',
-    storageInstructions: 'Refrigerate below 3°C or freeze at -18°C.',
-    cookingSuggestions: 'Score inside in a cross-hatch pattern, dust in seasoned cornflour with Szechuan pepper and sea salt, and flash-fry in hot oil for 60 seconds.',
-    allergensPlaceholder: 'Contains Molluscs (Squid/Calamari).',
-    originPlaceholder: 'Wild Caught Australian Coastal Waters.',
-    badge: 'Salt & Pepper Favourite',
-    isFeatured: false
-  },
-  {
-    id: 'gourmet-seafood-marinara-mix',
-    name: 'Fresh Gourmet Seafood Marinara Medley (500g / 1kg)',
-    category: 'seafood',
-    subCategory: 'Mixed Seafood Marinara',
-    shortDescription: 'Premium ocean mix of king prawn pieces, tender calamari rings, salmon chunks, and plump scallops.',
-    fullDescription: 'Hand-blended seafood medley prepared with real fillet chunks and whole shellfish. Perfect for rich tomato marinara pasta, Spanish paella, and seafood chowders.',
-    image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?q=80&w=800&auto=format&fit=crop',
-    defaultPrice: '18.00',
-    weightOptions: [
-      { weight: '500g Fresh Medley Pack', serves: '2–3 serves', pricePlaceholder: '18.00' },
-      { weight: '1kg Family Pasta Pack', serves: '4–6 serves', pricePlaceholder: '32.80' }
-    ],
-    stockStatus: 'In Stock • Hand Blended Fresh',
-    cutInformation: 'Combination of salmon fillet bites, wild calamari rings, prawn cutlets, and sea scallops.',
-    storageInstructions: 'Keep chilled below 3°C. Consume within 2 days or freeze immediately.',
-    cookingSuggestions: 'Simmer in garlic, white wine, chili, and crushed San Marzano tomatoes for 4–5 minutes until just cooked through, toss with al dente linguine.',
-    allergensPlaceholder: 'Contains Fish, Crustacea (Prawns), Molluscs (Squid, Scallops).',
-    originPlaceholder: 'Australian & Sustainably Sourced Seafood.',
-    badge: 'Pasta & Paella Master',
-    isFeatured: false
-  },
-
-  // ==========================================
   // WHOLESALE & COMMERCIAL FOOD SERVICE CATEGORY
   // ==========================================
   {
@@ -1385,8 +1277,8 @@ export const TRUSTPILOT_REVIEWS: TrustpilotReview[] = [
     date: '3 weeks ago',
     verified: true,
     title: 'Exceptional cold-chain control even in 32°C heat',
-    content: 'Was slightly nervous ordering fresh king prawns and free-range chicken during a warm Melbourne week, but the insulated thermal liner and frozen gel packs kept everything ice-cold. Poultry cuts were so juicy and the prawns were ocean-fresh. Customer service was super responsive.',
-    productCut: 'Australian Wild-Caught King Prawns & Free-Range Chicken',
+    content: 'Was slightly nervous ordering fresh pasture-fed lamb and free-range chicken during a warm Melbourne week, but the insulated thermal liner and frozen gel packs kept everything ice-cold. Poultry cuts were so juicy and the lamb was tender and sweet. Customer service was super responsive.',
+    productCut: 'Pasture-Fed Lamb Loin Chops & Free-Range Chicken',
     helpfulCount: 15
   },
   {
@@ -1612,7 +1504,7 @@ export const SEO_METADATA_TABLE = [
     primaryKeyword: 'Buy meat online Australia',
     titleTag: 'Shop Premium Meat Online Australia | Fresh Butcher Cuts',
     charCount: 56,
-    metaDescription: 'Browse Australian beef, chicken, lamb, pork & ocean seafood. Order online with cold-chain home delivery.',
+    metaDescription: 'Browse Australian beef, chicken, lamb, pork & wholesale meat. Order online with cold-chain home delivery.',
     metaCount: 130,
     h1: 'Shop Fresh Meat Online'
   },
@@ -1753,7 +1645,6 @@ export const XML_SITEMAP_ENTRIES = [
   { loc: 'https://pastureandtide.com.au/category/chicken', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/category/pork', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/category/lamb', changefreq: 'weekly', priority: '0.8' },
-  { loc: 'https://pastureandtide.com.au/category/seafood', changefreq: 'weekly', priority: '0.8' },
   { loc: 'https://pastureandtide.com.au/wholesale', changefreq: 'weekly', priority: '0.85' },
   { loc: 'https://pastureandtide.com.au/about', changefreq: 'monthly', priority: '0.7' },
   { loc: 'https://pastureandtide.com.au/contact', changefreq: 'monthly', priority: '0.7' },

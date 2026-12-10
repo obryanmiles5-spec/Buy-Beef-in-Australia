@@ -104,11 +104,6 @@ export default function Header({
       name: 'Lamb',
       tagline: 'Grass-Fed Cutlets, Racks, Lamb Shanks, Slow-Cook Packs',
     },
-    {
-      id: 'seafood',
-      name: 'Seafood',
-      tagline: 'Tiger Prawns, Scallops, Calamari',
-    },
   ];
 
   const getCategoryHref = (deptId: string) => {
@@ -444,7 +439,7 @@ export default function Header({
 
                   {/* Call Master Butcher */}
                   <a
-                    href={`tel:${BUSINESS_CONFIG.phone}`}
+                    href={BUSINESS_CONFIG.phoneHref}
                     className="flex items-center gap-2 p-2.5 bg-white rounded-sm border border-[#EAE6DF] hover:border-[#2E6B4D] transition-colors text-left min-h-[44px]"
                   >
                     <div className="w-7 h-7 rounded-sm bg-[#2E6B4D]/10 text-[#2E6B4D] flex items-center justify-center shrink-0">

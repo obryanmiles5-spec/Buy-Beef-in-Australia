@@ -84,7 +84,7 @@ export default function MobileBottomNav({
         {/* 4. Call Master Butcher */}
         <a
           id="mobile-bottom-call-btn"
-          href={`tel:${BUSINESS_CONFIG.phone}`}
+          href={BUSINESS_CONFIG.phoneHref}
           className="flex flex-col items-center justify-center py-1 min-h-[48px] rounded-sm text-stone-500 hover:text-[#2E6B4D] transition-colors"
           aria-label={`Call Butcher on ${BUSINESS_CONFIG.phone}`}
         >

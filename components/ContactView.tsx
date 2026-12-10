@@ -11,7 +11,9 @@ import {
   Send, 
   CheckCircle2, 
   Truck, 
-  ArrowRight 
+  ArrowRight,
+  Loader2,
+  AlertCircle
 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '@/lib/data';
 
@@ -20,20 +22,70 @@ interface ContactViewProps {
   onOpenCompliance: (sectionId?: string) => void;
 }
 
+const INITIAL_CONTACT_FORM = {
+  name: '',
+  email: '',
+  phone: '',
+  orderNumber: '',
+  subject: 'General Enquiry',
+  message: '',
+};
+
 export default function ContactView({ onOpenCompliance }: ContactViewProps) {
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    orderNumber: '',
-    subject: 'General Enquiry',
-    message: '',
-  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submittedReceipt, setSubmittedReceipt] = useState<{
+    name: string;
+    email: string;
+    subject: string;
+  } | null>(null);
+  const [formData, setFormData] = useState(INITIAL_CONTACT_FORM);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          formType: 'contact',
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          orderNumber: formData.orderNumber,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.ok) {
+        setSubmitError(
+          typeof data?.error === 'string' && data.error
+            ? data.error
+            : 'Unable to send your message right now. Please check your details and try again.'
+        );
+        return;
+      }
+
+      setSubmittedReceipt({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject,
+      });
+      setFormData(INITIAL_CONTACT_FORM);
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Network error while sending your message. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -65,7 +117,12 @@ export default function ContactView({ onOpenCompliance }: ContactViewProps) {
                   <Phone className="w-5 h-5 text-[#C7903E] flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-stone-400 text-xs font-bold uppercase tracking-wider">Phone Number</p>
-                    <p className="text-white font-mono">{BUSINESS_CONFIG.phone}</p>
+                    <a
+                      href={BUSINESS_CONFIG.phoneHref}
+                      className="text-white font-mono hover:text-[#C7903E] transition-colors"
+                    >
+                      {BUSINESS_CONFIG.phone}
+                    </a>
                   </div>
                 </div>
 
@@ -73,15 +130,35 @@ export default function ContactView({ onOpenCompliance }: ContactViewProps) {
                   <Mail className="w-5 h-5 text-[#C7903E] flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-stone-400 text-xs font-bold uppercase tracking-wider">Email Address</p>
-                    <p className="text-white font-mono">{BUSINESS_CONFIG.email}</p>
+                    <a
+                      href={`mailto:${BUSINESS_CONFIG.email}`}
+                      className="text-white font-mono hover:text-[#C7903E] transition-colors break-all"
+                    >
+                      {BUSINESS_CONFIG.email}
+                    </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MessageSquare className="w-5 h-5 text-[#2E6B4D] flex-shrink-0 mt-0.5" />
+                  <MessageSquare className="w-5 h-5 text-[#25D366] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-stone-400 text-xs font-bold uppercase tracking-wider">WhatsApp Support</p>
-                    <p className="text-white font-mono">{BUSINESS_CONFIG.whatsapp}</p>
+                    <p className="text-stone-400 text-xs font-bold uppercase tracking-wider">WhatsApp Live Chat</p>
+                    <a
+                      href={BUSINESS_CONFIG.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white font-mono hover:text-[#25D366] transition-colors block"
+                    >
+                      {BUSINESS_CONFIG.whatsapp}
+                    </a>
+                    <a
+                      href={`${BUSINESS_CONFIG.whatsappUrl}?text=${encodeURIComponent('Hi Pasture & Tide, I would like to chat with your butcher team.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-1 text-[11px] font-semibold text-[#25D366] hover:underline"
+                    >
+                      Start WhatsApp Chat →
+                    </a>
                   </div>
                 </div>
 
@@ -129,18 +206,21 @@ export default function ContactView({ onOpenCompliance }: ContactViewProps) {
               Fill in your details below and our team will respond within 24 hours during standard trading days.
             </p>
 
-            {submitted ? (
+            {submitted && submittedReceipt ? (
               <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
                 <h3 className="font-serif text-xl font-bold text-emerald-900 mb-1">
                   Message Sent Successfully
                 </h3>
                 <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto mb-4">
-                  Thank you, {formData.name}. We have logged your enquiry regarding &ldquo;{formData.subject}&rdquo; and sent a copy to {formData.email}.
+                  Thank you, {submittedReceipt.name}. We have received your enquiry regarding &ldquo;{submittedReceipt.subject}&rdquo; and will reply to {submittedReceipt.email} shortly.
                 </p>
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setSubmittedReceipt(null);
+                  }}
                   className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2 px-4 rounded"
                 >
                   Send Another Message
@@ -148,6 +228,15 @@ export default function ContactView({ onOpenCompliance }: ContactViewProps) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-800 flex items-start gap-2"
+                  >
+                    <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block font-bold text-stone-700 uppercase tracking-wider mb-1">
@@ -214,6 +303,7 @@ export default function ContactView({ onOpenCompliance }: ContactViewProps) {
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded focus:ring-1 focus:ring-[#7A1F2B] outline-none font-medium"
                   >
+                    <option value="General Enquiry">General Enquiry</option>
                     <option value="Delivery Postcode / ETA Question">Delivery Postcode / ETA Question</option>
                     <option value="Butcher Cut Sizing & Custom Request">Butcher Cut Sizing & Custom Request</option>
                     <option value="Order Tracking & Cold-Chain Query">Order Tracking & Cold-Chain Query</option>
@@ -239,10 +329,20 @@ export default function ContactView({ onOpenCompliance }: ContactViewProps) {
                 <button
                   type="submit"
                   id="submit-contact-enquiry"
-                  className="w-full sm:w-auto bg-[#7A1F2B] hover:bg-[#5F1721] text-white font-bold text-xs py-3 px-8 rounded-lg shadow transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto bg-[#7A1F2B] hover:bg-[#5F1721] disabled:bg-stone-400 disabled:cursor-not-allowed text-white font-bold text-xs py-3 px-8 rounded-lg shadow transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Send Enquiry</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Send Enquiry</span>
+                    </>
+                  )}
                 </button>
               </form>
             )}

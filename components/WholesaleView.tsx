@@ -9,7 +9,9 @@ import {
   DollarSign, 
   CheckCircle2, 
   HelpCircle, 
-  ChevronDown 
+  ChevronDown,
+  Loader2,
+  AlertCircle
 } from 'lucide-react';
 import { BUSINESS_CONFIG, WHOLESALE_FAQS } from '@/lib/data';
 
@@ -17,20 +19,30 @@ interface WholesaleViewProps {
   onOpenCompliance: (sectionId?: string) => void;
 }
 
+const INITIAL_WHOLESALE_FORM = {
+  businessName: '',
+  abn: '',
+  contactName: '',
+  email: '',
+  phone: '',
+  deliverySuburb: '',
+  postcode: '',
+  weeklyVolume: 'under_100kg',
+  productsRequired: '',
+  message: '',
+};
+
 export default function WholesaleView({ onOpenCompliance }: WholesaleViewProps) {
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    businessName: '',
-    abn: '',
-    contactName: '',
-    email: '',
-    phone: '',
-    deliverySuburb: '',
-    postcode: '',
-    weeklyVolume: 'under_100kg',
-    productsRequired: '',
-    message: '',
-  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submittedReceipt, setSubmittedReceipt] = useState<{
+    contactName: string;
+    businessName: string;
+    abn: string;
+    email: string;
+  } | null>(null);
+  const [formData, setFormData] = useState(INITIAL_WHOLESALE_FORM);
 
   const [openFaqIndices, setOpenFaqIndices] = useState<number[]>([0]);
 
@@ -40,9 +52,63 @@ export default function WholesaleView({ onOpenCompliance }: WholesaleViewProps) 
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    const trimmedMessage = formData.message.trim();
+    const compiledMessage =
+      trimmedMessage ||
+      `Wholesale account enquiry from ${formData.businessName.trim()} (ABN: ${formData.abn.trim()}). Suburb: ${formData.deliverySuburb.trim()} ${formData.postcode.trim()}. Weekly volume: ${formData.weeklyVolume}.${formData.productsRequired.trim() ? ` Products required: ${formData.productsRequired.trim()}.` : ''}`;
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          formType: 'wholesale',
+          name: formData.contactName,
+          email: formData.email,
+          phone: formData.phone,
+          subject: `Wholesale Account Application — ${formData.businessName.trim() || formData.contactName.trim()}`,
+          message: compiledMessage,
+          wholesale: {
+            businessName: formData.businessName,
+            abn: formData.abn,
+            deliverySuburb: formData.deliverySuburb,
+            postcode: formData.postcode,
+            weeklyVolume: formData.weeklyVolume,
+            productsRequired: formData.productsRequired,
+          },
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.ok) {
+        setSubmitError(
+          typeof data?.error === 'string' && data.error
+            ? data.error
+            : 'Unable to submit your wholesale application right now. Please try again.'
+        );
+        return;
+      }
+
+      setSubmittedReceipt({
+        contactName: formData.contactName.trim(),
+        businessName: formData.businessName.trim(),
+        abn: formData.abn.trim(),
+        email: formData.email.trim(),
+      });
+      setFormData(INITIAL_WHOLESALE_FORM);
+      setSubmitted(true);
+    } catch {
+      setSubmitError('Network error while submitting your wholesale application. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -164,19 +230,22 @@ export default function WholesaleView({ onOpenCompliance }: WholesaleViewProps) 
             </p>
           </div>
 
-          {submitted ? (
+          {submitted && submittedReceipt ? (
             <div className="p-8 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
               <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
               <h3 className="font-serif text-xl font-bold text-emerald-900 mb-1">
                 Wholesale Enquiry Received
               </h3>
               <p className="text-xs sm:text-sm text-emerald-800 max-w-md mx-auto mb-4">
-                Thank you, {formData.contactName || 'Trade Customer'}. Your application for{' '}
-                <span className="font-semibold">{formData.businessName || 'your business'}</span> (ABN: {formData.abn || '[INSERT ABN]'}) has been received. Our team will contact you at {formData.email || 'your email'} shortly.
+                Thank you, {submittedReceipt.contactName || 'Trade Customer'}. Your application for{' '}
+                <span className="font-semibold">{submittedReceipt.businessName || 'your business'}</span> (ABN: {submittedReceipt.abn || 'Provided'}) has been received. Our team will contact you at {submittedReceipt.email} shortly.
               </p>
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={() => {
+                  setSubmitted(false);
+                  setSubmittedReceipt(null);
+                }}
                 className="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2 px-4 rounded"
               >
                 Submit Another Enquiry
@@ -184,6 +253,15 @@ export default function WholesaleView({ onOpenCompliance }: WholesaleViewProps) 
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+              {submitError && (
+                <div
+                  role="alert"
+                  className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-800 flex items-start gap-2"
+                >
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                  <span>{submitError}</span>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block font-bold text-stone-700 uppercase tracking-wider mb-1">
@@ -331,9 +409,17 @@ export default function WholesaleView({ onOpenCompliance }: WholesaleViewProps) 
               <button
                 type="submit"
                 id="submit-wholesale-enquiry"
-                className="w-full bg-[#7A1F2B] hover:bg-[#5F1721] text-white font-bold text-sm py-3.5 px-6 rounded-lg shadow-md transition-all uppercase tracking-wider"
+                disabled={isSubmitting}
+                className="w-full bg-[#7A1F2B] hover:bg-[#5F1721] disabled:bg-stone-400 disabled:cursor-not-allowed text-white font-bold text-sm py-3.5 px-6 rounded-lg shadow-md transition-all uppercase tracking-wider flex items-center justify-center gap-2"
               >
-                Request Wholesale Pricing
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting Application...</span>
+                  </>
+                ) : (
+                  <span>Request Wholesale Pricing</span>
+                )}
               </button>
             </form>
           )}

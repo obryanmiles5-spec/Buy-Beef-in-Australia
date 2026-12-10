@@ -25,7 +25,7 @@ export default function AboutView({ onOpenCompliance }: AboutViewProps) {
             About Pasture & Tide
           </h1>
           <p className="text-base sm:text-lg text-stone-600 leading-relaxed">
-            Bridging the gap between traditional Australian pastoral farming and modern home kitchens, {BUSINESS_CONFIG.businessName} delivers master-butchered Black Angus, F1 Wagyu, free-range poultry, and ocean-fresh seafood directly from NSW 2642 to tables nationwide.
+            Bridging the gap between traditional Australian pastoral farming and modern home kitchens, {BUSINESS_CONFIG.businessName} delivers master-butchered Black Angus, F1 Wagyu, pasture-fed lamb, farm-raised pork, and free-range poultry directly from NSW 2642 to tables nationwide.
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export default function AboutView({ onOpenCompliance }: AboutViewProps) {
               From Verdant Pastures and Pristine Tides to Your Kitchen Table
             </h2>
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed mb-4">
-              Founded in the rich agricultural heartland of New South Wales (NSW 2642), <strong>Pasture & Tide</strong> was born out of a singular, uncompromising vision: to eliminate the anonymous supermarket middleman and provide Australian households with direct access to top-tier, export-grade proteins. Our name reflects our dual commitment to land-based pastoral excellence—raising grass-fed and grain-finished Black Angus and F1 Wagyu on open, chemical-free pastures—and ocean-harvested seafood sourced under strict sustainability and cold-chain protocols.
+              Founded in the rich agricultural heartland of New South Wales (NSW 2642), <strong>Pasture & Tide</strong> was born out of a singular, uncompromising vision: to eliminate the anonymous supermarket middleman and provide Australian households with direct access to top-tier, export-grade proteins—raising grass-fed and grain-finished Black Angus and F1 Wagyu on open, chemical-free pastures alongside pasture-fed lamb, farm-raised pork, and free-range poultry under strict cold-chain protocols.
             </p>
             <p className="text-sm text-stone-600 leading-relaxed">
               Every cut that leaves our packing room is handled by master butchers with decades of knife-work heritage. We adhere rigorously to Australian Food Safety Standard 3.2.2, ensuring that whether you order an artisan 1/4 carcass share for your home chest freezer, a dry-aged Scotch fillet for a weekend gathering, or weekly family poultry boxes, you receive restaurant-quality precision every single time.
