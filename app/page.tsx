@@ -182,12 +182,14 @@ export default function HomePage() {
       {
         '@type': 'ButcherShop',
         '@id': 'https://pastureandtide.com.au/#store',
-        name: 'Pasture & Tide | Buy Beef Online Australia',
+        name: "Pasture & Tide | Australia's Farm-Direct Wagyu Beef & Artisan Butcher",
         alternateName: 'Pasture & Tide',
+        slogan: BUSINESS_CONFIG.tagline,
         url: 'https://pastureandtide.com.au',
         logo: 'https://pastureandtide.com.au/site-logo.svg',
         image: 'https://pastureandtide.com.au/site-logo.svg',
-        description: 'Online beef and fresh meat delivery service in Australia. Buy premium beef cuts, steaks, chicken, pork, lamb, and family packs.',
+        description: "Australia's farm-direct Wagyu beef and artisan butcher. Buy MB7+ F1 Wagyu beef steaks, Black Angus, carcass shares, lamb, pork, and free-range poultry online.",
+        knowsAbout: ['Wagyu beef', 'F1 Wagyu beef', 'Black Angus beef', 'Beef carcass shares', 'Cold-chain meat delivery'],
         telephone: BUSINESS_CONFIG.phone,
         email: BUSINESS_CONFIG.email,
         address: {

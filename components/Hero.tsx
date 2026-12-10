@@ -32,15 +32,15 @@ const SLIDES: SlideData[] = [
   {
     id: 1,
     image: '/hero/home2_hd.webp',
-    alt: 'Premium Australian Black Angus & F1 Wagyu Cuts (Home 2)',
-    eyebrow: 'Prime Australian Black Angus & Wagyu Butcher',
-    titleLead: 'Prime Black Angus',
-    titleAccent: '& F1 Wagyu Steaks',
-    description: `Ethically sourced, grain-finished and pasture-raised Black Angus and F1 Wagyu (MBS 4+ to 9+). Available in quarter (1/4), half (1/2), and full carcass shares, plus artisan-cut Tomahawks and Ribeye delivered cold-chain fresh across Australia.`,
-    badgeTag: "Butcher Reserve",
-    badgeTitle: 'Black Angus & Wagyu Ribeye MBS 5+',
-    badgeDetail: 'Dry-Aged, Tomahawks & Prime Steaks',
-    badgeAction: 'Shop Black Angus & Wagyu',
+    alt: 'Premium Australian Wagyu Beef & Black Angus Cuts',
+    eyebrow: BUSINESS_CONFIG.tagline,
+    titleLead: 'Farm-Direct Wagyu Beef',
+    titleAccent: '& Prime Black Angus Cuts',
+    description: `Ethically raised Australian Wagyu beef (MBS 5–7+) and Black Angus delivered cold-chain fresh. Order quarter (1/4), half (1/2), and full carcass shares, or artisan-trimmed Wagyu Ribeye, Striploin, and Tomahawks.`,
+    badgeTag: "Wagyu Beef Reserve",
+    badgeTitle: 'F1 Wagyu Beef Ribeye MBS 7+',
+    badgeDetail: 'Dry-Aged, Tomahawks & 1/4 Wagyu Shares',
+    badgeAction: 'Shop Wagyu Beef',
     onBadgeAction: 'beef',
   },
   {
@@ -273,7 +273,7 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
               href="/shop/beef"
               className="w-full sm:w-auto min-h-[44px] justify-center bg-[#C7903E] hover:bg-[#B37F33] text-white font-bold text-[11px] uppercase tracking-widest px-6 sm:px-7 py-3.5 rounded-sm shadow-md transition-all flex items-center gap-2 hover:shadow-lg active:scale-98"
             >
-              <span>Shop Black Angus &amp; Wagyu</span>
+              <span>Shop Wagyu Beef &amp; Angus</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
 
@@ -293,6 +293,25 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
               className="text-center sm:text-left text-[#C7903E] hover:text-[#E0AE5C] text-[11px] font-bold uppercase tracking-widest py-2 px-3 transition-colors"
             >
               Wholesale Supply →
+            </Link>
+          </div>
+
+          {/* Direct Wagyu Beef Inbound Links Bar */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mb-6 text-[11px] text-stone-300">
+            <span className="font-mono uppercase tracking-wider text-[#C7903E] font-bold text-[10px]">
+              Popular Wagyu Beef:
+            </span>
+            <Link href="/product/wagyu-scotch-fillet" className="hover:text-[#E0AE5C] underline underline-offset-2 transition-colors">
+              Wagyu Beef Ribeye MBS 7+
+            </Link>
+            <Link href="/product/wagyu-striploin-sirloin" className="hover:text-[#E0AE5C] underline underline-offset-2 transition-colors">
+              Wagyu Beef Striploin
+            </Link>
+            <Link href="/product/wagyu-tomahawk-steak" className="hover:text-[#E0AE5C] underline underline-offset-2 transition-colors">
+              Wagyu Beef Tomahawk
+            </Link>
+            <Link href="/product/quarter-f1-wagyu" className="hover:text-[#E0AE5C] underline underline-offset-2 transition-colors">
+              1/4 Wagyu Beef Share
             </Link>
           </div>
 

@@ -85,7 +85,7 @@ export default function BrandLogo({
           </div>
           <span className="text-[10px] tracking-[0.14em] uppercase font-mono text-[#605D58] flex items-center gap-1.5 mt-0.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#2E6B4D] shrink-0" />
-            <span>NSW 2642 • AUSTRALIA</span>
+            <span>FARM-DIRECT WAGYU BEEF • NSW 2642</span>
           </span>
         </div>
       </div>
@@ -121,7 +121,7 @@ export default function BrandLogo({
         </div>
         <div className="flex items-center gap-1.5 text-[8.5px] sm:text-[9.5px] tracking-[0.14em] uppercase font-mono text-[#706E6B] mt-0.5">
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#2E6B4D] shrink-0" />
-          <span className="font-bold text-[#2E6B4D] tracking-wider hidden xs:inline">FARM-DIRECT</span>
+          <span className="font-bold text-[#7A1F2B] tracking-wider hidden xs:inline">FARM-DIRECT WAGYU BEEF</span>
           <span className="text-stone-300 hidden xs:inline">•</span>
           <span className="truncate">NSW 2642 AUSTRALIA</span>
         </div>

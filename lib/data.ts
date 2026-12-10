@@ -4,6 +4,7 @@ export const BUSINESS_CONFIG = {
   businessName: 'PastureANDtide',
   registeredBusinessName: 'PastureANDtide',
   entityName: 'PastureANDtide',
+  tagline: "Australia's Farm-Direct Wagyu Beef & Artisan Butcher",
   domain: 'pastureandtide.com.au',
   abn: '67 124 824 209',
   abnVerifiedText: 'Verified ABN: 67 124 824 209',
@@ -28,7 +29,7 @@ export const BUSINESS_CONFIG = {
 };
 
 export const ANNOUNCEMENT_SLIDES = [
-  { id: 1, text: `NSW, 2642, Australia • Cold-Chain Temperature Controlled Dispatch Across Australia` },
+  { id: 1, text: `Australia's Farm-Direct Wagyu Beef & Artisan Butcher • NSW, 2642 Cold-Chain Dispatch` },
   { id: 2, text: `Rated 4.9/5 Excellent on Trustpilot (348+ Verified Reviews)`, isTrustpilot: true },
   { id: 3, text: `Free Temperature-Controlled Delivery on Orders Over $${BUSINESS_CONFIG.freeDeliveryThreshold}` },
   { id: 4, text: `Minimum Order: $${BUSINESS_CONFIG.minimumOrder} — Packed in Insulated Cold-Chain Boxes` },
