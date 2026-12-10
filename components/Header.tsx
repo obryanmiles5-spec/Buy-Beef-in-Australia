@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { 
   Search, 
   User, 
@@ -35,18 +36,28 @@ interface HeaderProps {
 
 export default function Header({
   currentView = 'home',
-  onNavigate,
   cartCount,
   onOpenCart,
   onOpenSearch,
   onOpenAccount,
   onOpenCompliance,
-  onOpenBlueprint,
 }: HeaderProps) {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [shopDropdownOpen, setShopDropdownOpen] = useState(false);
   const [mobileShopAccordionOpen, setMobileShopAccordionOpen] = useState(false);
+
+  const activeView = (() => {
+    if (!pathname) return currentView;
+    if (pathname === '/') return 'home';
+    if (pathname.startsWith('/shop') || pathname.startsWith('/product') || pathname.startsWith('/category')) return 'shop';
+    if (pathname.startsWith('/wholesale')) return 'wholesale';
+    if (pathname.startsWith('/about')) return 'about';
+    if (pathname.startsWith('/contact')) return 'contact';
+    if (pathname.startsWith('/blog')) return 'blog';
+    return currentView;
+  })();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -173,10 +184,7 @@ export default function Header({
               <Link
                 href="/"
                 id="brand-logo-btn"
-                onClick={() => {
-                  onNavigate?.('home');
-                  setMobileMenuOpen(false);
-                }}
+                onClick={() => setMobileMenuOpen(false)}
                 className="text-left group flex items-center min-w-0 py-1 cursor-pointer focus:outline-none"
               >
                 <BrandLogo variant="full" />
@@ -197,14 +205,11 @@ export default function Header({
                       <Link
                         href="/shop"
                         id="shop-dropdown-btn"
-                        onClick={() => {
-                          onNavigate?.('shop');
-                          setShopDropdownOpen(false);
-                        }}
+                        onClick={() => setShopDropdownOpen(false)}
                         aria-haspopup="true"
                         aria-expanded={shopDropdownOpen}
                         className={`flex items-center gap-1.5 py-2 transition-colors ${
-                          currentView === 'shop' || currentView === 'category'
+                          activeView === 'shop' || activeView === 'category'
                             ? 'text-[#7A1F2B] border-b-2 border-[#7A1F2B]'
                             : 'hover:text-[#7A1F2B]'
                         }`}
@@ -244,10 +249,7 @@ export default function Header({
                                     role="menuitem"
                                     id={`shop-dropdown-${dept.id}`}
                                     href={getCategoryHref(dept.id)}
-                                    onClick={() => {
-                                      setShopDropdownOpen(false);
-                                      onNavigate?.('category', dept.id);
-                                    }}
+                                    onClick={() => setShopDropdownOpen(false)}
                                     className="text-left p-2.5 hover:bg-[#F8F5EF] rounded-sm transition-colors flex items-start justify-between group/item"
                                   >
                                     <div className="flex-1 pr-2">
@@ -271,10 +273,7 @@ export default function Header({
                             <div className="px-4 py-3 bg-[#F8F5EF] border-t border-[#EAE6DF] flex items-center justify-between gap-3">
                               <Link
                                 href="/wholesale"
-                                onClick={() => {
-                                  setShopDropdownOpen(false);
-                                  onNavigate?.('wholesale');
-                                }}
+                                onClick={() => setShopDropdownOpen(false)}
                                 className="text-left flex items-center gap-2 group/ws text-xs font-bold text-stone-700 hover:text-[#7A1F2B]"
                               >
                                 <span className="w-2 h-2 rounded-full bg-[#C7903E]" />
@@ -284,10 +283,7 @@ export default function Header({
 
                               <Link
                                 href="/shop"
-                                onClick={() => {
-                                  setShopDropdownOpen(false);
-                                  onNavigate?.('shop');
-                                }}
+                                onClick={() => setShopDropdownOpen(false)}
                                 className="py-1.5 px-3.5 text-[11px] font-bold uppercase tracking-wider text-[#7A1F2B] hover:text-white hover:bg-[#7A1F2B] rounded-sm transition-colors flex items-center gap-1.5 border border-[#7A1F2B]/30"
                               >
                                 <span>All Cuts</span>
@@ -308,15 +304,8 @@ export default function Header({
                   <Link
                     key={item.label}
                     href={href}
-                    onClick={() => {
-                      if (item.categoryId) {
-                        onNavigate?.(item.view, item.categoryId);
-                      } else {
-                        onNavigate?.(item.view);
-                      }
-                    }}
                     className={`py-2 transition-colors flex items-center gap-1 ${
-                      currentView === item.view
+                      activeView === item.view
                         ? 'text-[#7A1F2B] border-b-2 border-[#7A1F2B]'
                         : isWholesale
                         ? 'text-[#C7903E] hover:text-[#B37F33]'
@@ -374,7 +363,6 @@ export default function Header({
                 <Link
                   href="/shop"
                   id="header-order-now-btn"
-                  onClick={() => onNavigate?.('shop')}
                   className="hidden md:inline-flex bg-[#7A1F2B] text-white px-5 sm:px-6 py-2 sm:py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] rounded-sm hover:bg-[#5A1720] transition-colors shadow-sm whitespace-nowrap cursor-pointer"
                 >
                   Order Now
@@ -393,15 +381,8 @@ export default function Header({
                 <Link
                   key={item.label}
                   href={href}
-                  onClick={() => {
-                    if (item.categoryId) {
-                      onNavigate?.(item.view, item.categoryId);
-                    } else {
-                      onNavigate?.(item.view);
-                    }
-                  }}
                   className={`whitespace-nowrap hover:text-[#7A1F2B] ${
-                    currentView === item.view ? 'text-[#7A1F2B] font-bold' : 'text-stone-600'
+                    activeView === item.view ? 'text-[#7A1F2B] font-bold' : 'text-stone-600'
                   }`}
                 >
                   {item.label}
@@ -537,40 +518,28 @@ export default function Header({
                 <div className="grid grid-cols-4 gap-1 mb-2.5">
                   <Link
                     href="/shop/beef"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onNavigate?.('category', 'beef');
-                    }}
+                    onClick={() => setMobileMenuOpen(false)}
                     className="py-1 px-1 bg-white/10 hover:bg-[#C7903E] hover:text-[#151515] text-[9px] font-bold rounded-xs text-center transition-colors truncate"
                   >
                     Beef
                   </Link>
                   <Link
                     href="/shop/lamb"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onNavigate?.('category', 'lamb');
-                    }}
+                    onClick={() => setMobileMenuOpen(false)}
                     className="py-1 px-1 bg-white/10 hover:bg-[#C7903E] hover:text-[#151515] text-[9px] font-bold rounded-xs text-center transition-colors truncate"
                   >
                     Lamb
                   </Link>
                   <Link
                     href="/shop/pork"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onNavigate?.('category', 'pork');
-                    }}
+                    onClick={() => setMobileMenuOpen(false)}
                     className="py-1 px-1 bg-white/10 hover:bg-[#C7903E] hover:text-[#151515] text-[9px] font-bold rounded-xs text-center transition-colors truncate"
                   >
                     Pork
                   </Link>
                   <Link
                     href="/shop/chicken"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onNavigate?.('category', 'chicken');
-                    }}
+                    onClick={() => setMobileMenuOpen(false)}
                     className="py-1 px-1 bg-white/10 hover:bg-[#C7903E] hover:text-[#151515] text-[9px] font-bold rounded-xs text-center transition-colors truncate"
                   >
                     Poultry
@@ -578,10 +547,7 @@ export default function Header({
                 </div>
                 <Link
                   href="/shop/beef"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate?.('shop', 'beef');
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="w-full text-center text-[10px] text-[#C7903E] hover:text-white font-bold tracking-wider uppercase flex items-center justify-center gap-1"
                 >
                   <span>Explore All Carcase Shares</span>
@@ -594,12 +560,9 @@ export default function Header({
                 {/* Home */}
                 <Link
                   href="/"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate?.('home');
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`w-full text-left py-3 px-3 rounded-sm text-xs font-bold uppercase tracking-wider min-h-[44px] flex items-center transition-colors ${
-                    currentView === 'home' ? 'bg-[#7A1F2B] text-white shadow-xs' : 'text-[#4A4A4A] hover:bg-[#EAE6DF]/60'
+                    activeView === 'home' ? 'bg-[#7A1F2B] text-white shadow-xs' : 'text-[#4A4A4A] hover:bg-[#EAE6DF]/60'
                   }`}
                 >
                   Home
@@ -627,10 +590,7 @@ export default function Header({
                         <Link
                           key={dept.id}
                           href={getCategoryHref(dept.id)}
-                          onClick={() => {
-                            setMobileMenuOpen(false);
-                            onNavigate?.('category', dept.id);
-                          }}
+                          onClick={() => setMobileMenuOpen(false)}
                           className="w-full text-left py-2 px-2.5 rounded-sm text-xs text-stone-800 hover:text-[#7A1F2B] hover:bg-[#F8F5EF] flex items-center justify-between font-medium min-h-[40px] transition-colors"
                         >
                           <div className="flex flex-col">
@@ -643,10 +603,7 @@ export default function Header({
                       <div className="pt-2 border-t border-[#EAE6DF] mt-1">
                         <Link
                           href="/shop"
-                          onClick={() => {
-                            setMobileMenuOpen(false);
-                            onNavigate?.('shop');
-                          }}
+                          onClick={() => setMobileMenuOpen(false)}
                           className="w-full text-center py-2 px-2.5 text-[11px] font-bold uppercase tracking-wider text-white bg-[#7A1F2B] hover:bg-[#5A1720] rounded-xs transition-colors flex items-center justify-center gap-1.5 min-h-[38px]"
                         >
                           <span>View Complete Catalog (All Cuts)</span>
@@ -662,12 +619,9 @@ export default function Header({
                 {/* Wholesale Supply */}
                 <Link
                   href="/wholesale"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate?.('wholesale');
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`w-full text-left py-3 px-3 rounded-sm text-xs font-bold uppercase tracking-wider min-h-[44px] flex items-center justify-between transition-colors ${
-                    currentView === 'wholesale' ? 'bg-[#7A1F2B] text-white' : 'text-[#151515] hover:bg-[#EAE6DF]/60'
+                    activeView === 'wholesale' ? 'bg-[#7A1F2B] text-white' : 'text-[#151515] hover:bg-[#EAE6DF]/60'
                   }`}
                 >
                   <span className="text-[#C7903E] font-bold">Wholesale Meat Supply</span>
@@ -679,12 +633,9 @@ export default function Header({
                 {/* About Us */}
                 <Link
                   href="/about"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate?.('about');
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`w-full text-left py-3 px-3 rounded-sm text-xs font-semibold uppercase tracking-wider min-h-[44px] flex items-center transition-colors ${
-                    currentView === 'about' ? 'bg-[#7A1F2B] text-white' : 'text-stone-700 hover:bg-[#EAE6DF]/60'
+                    activeView === 'about' ? 'bg-[#7A1F2B] text-white' : 'text-stone-700 hover:bg-[#EAE6DF]/60'
                   }`}
                 >
                   About Our Butcher &amp; Farm
@@ -693,12 +644,9 @@ export default function Header({
                 {/* Contact Us */}
                 <Link
                   href="/contact"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate?.('contact');
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`w-full text-left py-3 px-3 rounded-sm text-xs font-semibold uppercase tracking-wider min-h-[44px] flex items-center transition-colors ${
-                    currentView === 'contact' ? 'bg-[#7A1F2B] text-white' : 'text-stone-700 hover:bg-[#EAE6DF]/60'
+                    activeView === 'contact' ? 'bg-[#7A1F2B] text-white' : 'text-stone-700 hover:bg-[#EAE6DF]/60'
                   }`}
                 >
                   Contact Us &amp; Regional Hub
@@ -707,12 +655,9 @@ export default function Header({
                 {/* Blog & Cooking Guides */}
                 <Link
                   href="/blog"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate?.('blog');
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`w-full text-left py-3 px-3 rounded-sm text-xs font-semibold uppercase tracking-wider min-h-[44px] flex items-center transition-colors ${
-                    currentView === 'blog' ? 'bg-[#7A1F2B] text-white' : 'text-stone-700 hover:bg-[#EAE6DF]/60'
+                    activeView === 'blog' ? 'bg-[#7A1F2B] text-white' : 'text-stone-700 hover:bg-[#EAE6DF]/60'
                   }`}
                 >
                   Blog &amp; Butchery Guides
@@ -774,10 +719,7 @@ export default function Header({
               <Link
                 href="/shop"
                 id="mobile-menu-order-now-btn"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onNavigate?.('shop');
-                }}
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full bg-[#7A1F2B] hover:bg-[#5A1720] text-white text-xs font-bold uppercase tracking-widest py-3.5 px-4 rounded-sm flex items-center justify-center gap-2 shadow-sm transition-colors min-h-[48px] cursor-pointer"
               >
                 <span>Order Meat Online Now</span>

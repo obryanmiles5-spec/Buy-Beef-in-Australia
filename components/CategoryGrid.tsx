@@ -8,7 +8,7 @@ interface CategoryGridProps {
   onSelectCategory?: (categoryId: string) => void;
 }
 
-export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
+export default function CategoryGrid({}: CategoryGridProps) {
   return (
     <section
       id="shop-by-category-section"
@@ -38,7 +38,6 @@ export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
             <Link
               id="category-grid-view-all-btn"
               href="/shop"
-              onClick={() => onSelectCategory?.('beef')}
               className="text-[11px] font-bold uppercase tracking-widest text-white bg-[#7A1F2B] hover:bg-[#5A1720] px-4 py-2.5 rounded-sm transition-colors flex items-center gap-1.5 shadow-xs"
             >
               <span>View Full Catalog</span>
@@ -57,7 +56,6 @@ export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
                 key={category.id}
                 id={`category-card-${category.id}`}
                 href={href}
-                onClick={() => onSelectCategory?.(category.id)}
                 className="group relative bg-white rounded-sm overflow-hidden border border-[#EAE6DF] hover:border-[#C7903E] hover:shadow-xl transition-all duration-300 flex flex-col justify-between cursor-pointer"
               >
                 <div className="relative aspect-[16/10] sm:aspect-[16/11] overflow-hidden bg-stone-100">

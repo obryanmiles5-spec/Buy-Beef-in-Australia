@@ -13,7 +13,6 @@ interface FeaturedProductsProps {
 }
 
 export default function FeaturedProducts({
-  onSelectProduct,
   onAddToCart,
   onOpenCompliance,
 }: FeaturedProductsProps) {
@@ -96,7 +95,6 @@ export default function FeaturedProducts({
                 {/* Image Container with Badge (1:1 Aspect Ratio) */}
                 <Link 
                   href={`/product/${product.id}`}
-                  onClick={() => onSelectProduct?.(product)}
                   className="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer block" 
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,7 +127,7 @@ export default function FeaturedProducts({
                     </p>
 
                     {/* Product Title */}
-                    <Link href={`/product/${product.id}`} onClick={() => onSelectProduct?.(product)}>
+                    <Link href={`/product/${product.id}`}>
                       <h3
                         className="font-serif text-lg sm:text-xl font-bold text-[#151515] group-hover:text-[#7A1F2B] transition-colors cursor-pointer line-clamp-1 mb-2"
                       >
@@ -190,7 +188,6 @@ export default function FeaturedProducts({
                       <Link
                         id={`view-btn-${product.id}`}
                         href={`/product/${product.id}`}
-                        onClick={() => onSelectProduct?.(product)}
                         className="w-full min-h-[44px] bg-white hover:bg-[#F8F5EF] text-stone-800 text-[11px] font-bold uppercase tracking-wider py-2.5 px-2 rounded-sm border border-[#EAE6DF] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5" />

@@ -1,13 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { BUSINESS_CONFIG } from '@/lib/data';
 
 interface SeoContentSectionProps {
-  onNavigate: (view: string, categoryId?: string) => void;
+  onNavigate?: (view: string, categoryId?: string) => void;
   onOpenCompliance: (sectionId?: string) => void;
 }
 
-export default function SeoContentSection({ onNavigate, onOpenCompliance }: SeoContentSectionProps) {
+export default function SeoContentSection({ onOpenCompliance }: SeoContentSectionProps) {
   return (
     <section
       id="seo-content-section"
@@ -42,25 +43,23 @@ export default function SeoContentSection({ onNavigate, onOpenCompliance }: SeoC
           </h3>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
             Navigating an online meat catalog should be intuitive and informative. Our curated selection of{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('category', 'beef')}
+            <Link
+              href="/shop/beef"
               className="text-[#7A1F2B] font-semibold underline hover:text-[#5A1720]"
             >
               beef cuts online
-            </button>{' '}
+            </Link>{' '}
             covers every culinary occasion. For steak lovers seeking reliable <strong>steak delivery</strong>, we offer succulent Ribeye (Scotch Fillet), prime Rump steaks, and classic bone-in T-bones. Each cut is trimmed to remove excessive surface fat while maintaining the natural marbling required for tenderness and depth of flavour.
           </p>
 
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed mt-3">
             For everyday family dining and high-protein meal preparation, ordering <strong>beef mince online</strong> ensures consistent quality without filler. You will also find specialised cuts including whole and flat briskets for low-and-slow smoking, short ribs, diced casserole beef, and lean stir-fry strips sliced across the grain. Looking for variety? Our curated{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('category', 'packs')}
+            <Link
+              href="/shop/meat-packs"
               className="text-[#7A1F2B] font-semibold underline hover:text-[#5A1720]"
             >
               family meat packs
-            </button>{' '}
+            </Link>{' '}
             and <strong>BBQ meat packs</strong> combine steaks, sausages, and poultry for maximum household value.
           </p>
 
@@ -88,13 +87,12 @@ export default function SeoContentSection({ onNavigate, onOpenCompliance }: SeoC
           </h3>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
             Beyond domestic kitchens, we act as a dedicated{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('wholesale')}
+            <Link
+              href="/wholesale"
               className="text-[#7A1F2B] font-semibold underline hover:text-[#5A1720]"
             >
               wholesale meat supplier
-            </button>{' '}
+            </Link>{' '}
             catering to cafes, pubs, restaurants, catering businesses, and butcher retailers. Commercial partners benefit from primal and sub-primal carton buys, tailored portioning, and scheduled cold-chain delivery designed to fit demanding hospitality prep schedules.
           </p>
 
@@ -103,13 +101,12 @@ export default function SeoContentSection({ onNavigate, onOpenCompliance }: SeoC
           </h3>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
             To experience the best texture and safety from your order, immediate refrigeration is essential. Store chilled fresh meat in your domestic refrigerator between 0°C and 4°C. Cuts intended for later dates should be frozen immediately at -18°C. For cooking guidance, internal core temperatures, and chef-tested steak recipes, explore our instructional{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('blog')}
+            <Link
+              href="/blog"
               className="text-[#7A1F2B] font-semibold underline hover:text-[#5A1720]"
             >
               Butcher Cooking Guides & Blog
-            </button>.
+            </Link>.
           </p>
 
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#151515] mt-8 mb-3">
@@ -117,13 +114,12 @@ export default function SeoContentSection({ onNavigate, onOpenCompliance }: SeoC
           </h3>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
             Whether you have questions about specific cut thicknesses, delivery postcodes, or placing custom carton orders, our Australian support staff is here to help. Reach out through our{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            <Link
+              href="/contact"
               className="text-[#7A1F2B] font-semibold underline hover:text-[#5A1720]"
             >
               Contact Page
-            </button>{' '}
+            </Link>{' '}
             or call us on {BUSINESS_CONFIG.phone} during operating hours ({BUSINESS_CONFIG.operatingHours}). Start your order today and experience modern, dependable meat delivery.
           </p>
         </article>

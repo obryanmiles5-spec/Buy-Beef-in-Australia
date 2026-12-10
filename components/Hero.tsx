@@ -131,22 +131,6 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
 
   const activeSlide = SLIDES[currentSlide];
 
-  const handlePrimaryClick = () => {
-    onShopBeef?.();
-  };
-
-  const handleSecondaryClick = () => {
-    onExploreMeatPacks?.();
-  };
-
-  const handleBadgeClick = () => {
-    if (activeSlide.onBadgeAction === 'beef') {
-      onShopBeef?.();
-    } else {
-      onExploreMeatPacks?.();
-    }
-  };
-
   return (
     <section
       id="hero-rev-slider"
@@ -287,7 +271,6 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
             <Link
               id={`hero-rev-cta-primary-${activeSlide.id}`}
               href="/shop/beef"
-              onClick={() => onShopBeef?.()}
               className="w-full sm:w-auto min-h-[44px] justify-center bg-[#C7903E] hover:bg-[#B37F33] text-white font-bold text-[11px] uppercase tracking-widest px-6 sm:px-7 py-3.5 rounded-sm shadow-md transition-all flex items-center gap-2 hover:shadow-lg active:scale-98"
             >
               <span>Shop Black Angus &amp; Wagyu</span>
@@ -298,7 +281,6 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
             <Link
               id={`hero-rev-cta-secondary-${activeSlide.id}`}
               href="/shop/meat-packs"
-              onClick={() => onExploreMeatPacks?.()}
               className="w-full sm:w-auto min-h-[44px] justify-center border border-white/30 hover:border-white/60 text-white font-bold text-[11px] uppercase tracking-widest px-6 sm:px-7 py-3.5 rounded-sm hover:bg-white/10 transition-all flex items-center"
             >
               Explore Family Meat Packs
@@ -308,7 +290,6 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
             <Link
               id={`hero-rev-cta-wholesale-${activeSlide.id}`}
               href="/wholesale"
-              onClick={() => onWholesale?.()}
               className="text-center sm:text-left text-[#C7903E] hover:text-[#E0AE5C] text-[11px] font-bold uppercase tracking-widest py-2 px-3 transition-colors"
             >
               Wholesale Supply →
@@ -409,7 +390,6 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
                   <Link
                     id={`hero-badge-cta-${activeSlide.id}`}
                     href={activeSlide.onBadgeAction === 'beef' ? '/shop/beef' : '/shop/meat-packs'}
-                    onClick={handleBadgeClick}
                     className="shrink-0 bg-[#C7903E] hover:bg-[#B37F33] text-white text-[10px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-sm shadow-md transition-all flex items-center gap-1.5 hover:shadow-lg active:scale-95 cursor-pointer"
                   >
                     <span>{activeSlide.badgeAction}</span>

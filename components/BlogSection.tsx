@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Clock, BookOpen, ArrowRight, X, Flame, ChefHat, ShieldCheck, Thermometer } from 'lucide-react';
 import { BlogPost } from '@/lib/types';
 import { BLOG_POSTS } from '@/lib/data';
@@ -10,7 +11,7 @@ interface BlogSectionProps {
   onNavigate?: (view: string, category?: string) => void;
 }
 
-export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionProps) {
+export default function BlogSection({}: BlogSectionProps) {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
 
   // Spot 1: Featured BBQ & Grilling Guide (home1.webp - 2500x1667)
@@ -22,20 +23,6 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
   // Supporting Guides
   const storagePost = BLOG_POSTS.find((p) => p.id === 'blog-3') || BLOG_POSTS[2];
   const tempsPost = BLOG_POSTS.find((p) => p.id === 'blog-4') || BLOG_POSTS[3];
-
-  const handleRead = (post: BlogPost) => {
-    if (onOpenArticle) {
-      onOpenArticle(post);
-    } else {
-      setSelectedPost(post);
-    }
-  };
-
-  const handleShopBeef = () => {
-    if (onNavigate) {
-      onNavigate('category', 'beef');
-    }
-  };
 
   return (
     <section
@@ -146,25 +133,23 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
 
                 {/* Actions */}
                 <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#EAE6DF]">
-                  <button
-                    type="button"
+                  <Link
                     id="blog-spotlight-read-btn"
-                    onClick={() => handleRead(featuredBbqPost)}
+                    href={`/blog/${featuredBbqPost.slug}`}
                     className="bg-[#151515] hover:bg-[#7A1F2B] text-white font-bold text-[11px] uppercase tracking-wider py-3.5 px-7 rounded-sm transition-all flex items-center gap-2 shadow-sm cursor-pointer"
                   >
                     <BookOpen className="w-4 h-4" />
                     <span>Read Complete Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </Link>
 
-                  <button
-                    type="button"
+                  <Link
                     id="blog-spotlight-shop-btn"
-                    onClick={handleShopBeef}
+                    href="/shop/beef"
                     className="border border-stone-300 hover:border-stone-500 text-stone-800 font-bold text-[11px] uppercase tracking-wider py-3.5 px-6 rounded-sm hover:bg-stone-50 transition-all cursor-pointer"
                   >
                     Shop BBQ Cuts →
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -239,16 +224,15 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
               </div>
 
               <div className="p-6 pt-0">
-                <button
-                  type="button"
+                <Link
                   id={`read-more-${cutManualPost.id}`}
-                  onClick={() => handleRead(cutManualPost)}
+                  href={`/blog/${cutManualPost.slug}`}
                   className="w-full bg-[#F8F5EF] hover:bg-[#7A1F2B] hover:text-white text-stone-800 text-[11px] font-bold uppercase tracking-wider py-3 px-4 rounded-sm border border-[#EAE6DF] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>Read Butcher Cut Manual</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </Link>
               </div>
             </article>
           )}
@@ -292,15 +276,14 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
                     </p>
                   </div>
 
-                  <button
-                    type="button"
+                  <Link
                     id={`read-more-${storagePost.id}`}
-                    onClick={() => handleRead(storagePost)}
+                    href={`/blog/${storagePost.slug}`}
                     className="self-start text-[11px] font-bold uppercase tracking-wider text-[#7A1F2B] hover:text-[#C7903E] transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Read Storage Protocol</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </Link>
                 </div>
               </article>
             )}
@@ -342,15 +325,14 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
                     </p>
                   </div>
 
-                  <button
-                    type="button"
+                  <Link
                     id={`read-more-${tempsPost.id}`}
-                    onClick={() => handleRead(tempsPost)}
+                    href={`/blog/${tempsPost.slug}`}
                     className="self-start text-[11px] font-bold uppercase tracking-wider text-[#7A1F2B] hover:text-[#C7903E] transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Read Temp Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </Link>
                 </div>
               </article>
             )}
@@ -365,13 +347,12 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
                   Need custom cut thickness or carton primal portions? Our master butchers cut to order for both household packs and commercial hospitality supply.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleShopBeef}
+              <Link
+                href="/shop/beef"
                 className="shrink-0 bg-[#C7903E] hover:bg-[#B37F33] text-white text-[10px] font-bold uppercase tracking-wider px-5 py-2.5 rounded-sm transition-all whitespace-nowrap cursor-pointer shadow-sm"
               >
                 Order Fresh Cuts →
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -432,13 +413,13 @@ export default function BlogSection({ onOpenArticle, onNavigate }: BlogSectionPr
             <div className="mt-8 pt-5 border-t border-[#EAE6DF] flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
               <span className="font-mono text-[10px]">Canonical: /blog/{selectedPost.slug}</span>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleShopBeef}
+                <Link
+                  href="/shop/beef"
+                  onClick={() => setSelectedPost(null)}
                   className="bg-[#C7903E] text-white px-4 py-2 rounded-sm font-bold uppercase tracking-wider text-[10px] hover:bg-[#B37F33] transition-colors"
                 >
                   Shop Featured Beef
-                </button>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setSelectedPost(null)}

@@ -1,13 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { CheckCircle, Truck, UtensilsCrossed, ArrowRight } from 'lucide-react';
 
 interface HowItWorksProps {
   onOpenCompliance: (sectionId?: string) => void;
-  onShopNow: () => void;
+  onShopNow?: () => void;
 }
 
-export default function HowItWorks({ onOpenCompliance, onShopNow }: HowItWorksProps) {
+export default function HowItWorks({ onOpenCompliance }: HowItWorksProps) {
   const steps = [
     {
       step: '01',
@@ -91,14 +92,13 @@ export default function HowItWorks({ onOpenCompliance, onShopNow }: HowItWorksPr
             <span>Learn cold-chain packaging & delivery zones →</span>
           </button>
           <span className="hidden sm:inline-block text-[#EAE6DF]">|</span>
-          <button
-            type="button"
-            onClick={onShopNow}
+          <Link
+            href="/shop"
             className="inline-flex items-center gap-2 bg-[#7A1F2B] hover:bg-[#5A1720] text-white text-[11px] font-bold uppercase tracking-widest py-3 px-6 rounded-sm shadow-sm transition-colors"
           >
             <span>Start Your Order</span>
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

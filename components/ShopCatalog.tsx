@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { 
   Search, 
   Filter, 
@@ -24,29 +25,41 @@ import { ALL_PRODUCTS, CATEGORIES, BUSINESS_CONFIG } from '@/lib/data';
 
 interface ShopCatalogProps {
   initialCategory?: string;
-  onSelectProduct: (product: Product) => void;
+  onSelectProduct?: (product: Product) => void;
   onAddToCart: (product: Product, weight: string, quantity: number) => void;
   onOpenCompliance: (sectionId?: string) => void;
 }
 
 export default function ShopCatalog({
   initialCategory = 'all',
-  onSelectProduct,
   onAddToCart,
   onOpenCompliance,
 }: ShopCatalogProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
-  const [selectedSubcategory, setSelectedSubcategory] = useState<string>('all');
-  const [prevInitialCategory, setPrevInitialCategory] = useState(initialCategory);
-  if (initialCategory !== prevInitialCategory) {
-    setPrevInitialCategory(initialCategory);
-    setSelectedCategory(initialCategory);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const urlCat = searchParams?.get('cat');
+  const resolvedInitialCat = urlCat || initialCategory;
+
+  const [selectedCategory, setSelectedCategory] = useState<string>(resolvedInitialCat);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>(searchParams?.get('cut') || 'all');
+  const [prevInitialCategory, setPrevInitialCategory] = useState(resolvedInitialCat);
+  if (resolvedInitialCat !== prevInitialCategory) {
+    setPrevInitialCategory(resolvedInitialCat);
+    setSelectedCategory(resolvedInitialCat);
     setSelectedSubcategory('all');
   }
-  const [searchQuery, setSearchQuery] = useState('');
-  const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'in_stock'>('all');
-  const [priceFilter, setPriceFilter] = useState<'all' | 'under30' | '30to60' | '60to150' | 'over150'>('all');
-  const [sortBy, setSortBy] = useState<'popularity' | 'price_asc' | 'price_desc' | 'name'>('popularity');
+  const [searchQuery, setSearchQuery] = useState(searchParams?.get('q') || '');
+  const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'in_stock'>(
+    searchParams?.get('stock') === 'in_stock' ? 'in_stock' : 'all'
+  );
+  const [priceFilter, setPriceFilter] = useState<'all' | 'under30' | '30to60' | '60to150' | 'over150'>(
+    (searchParams?.get('price') as 'all' | 'under30' | '30to60' | '60to150' | 'over150') || 'all'
+  );
+  const [sortBy, setSortBy] = useState<'popularity' | 'price_asc' | 'price_desc' | 'name'>(
+    (searchParams?.get('sort') as 'popularity' | 'price_asc' | 'price_desc' | 'name') || 'popularity'
+  );
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -58,6 +71,30 @@ export default function ShopCatalog({
     });
     return initial;
   });
+
+  // Sync URL query params when search/filter state changes on /shop
+  useEffect(() => {
+    if (!pathname) return;
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (selectedSubcategory !== 'all') params.set('cut', selectedSubcategory);
+    if (priceFilter !== 'all') params.set('price', priceFilter);
+    if (availabilityFilter !== 'all') params.set('stock', availabilityFilter);
+    if (sortBy !== 'popularity') params.set('sort', sortBy);
+
+    const qs = params.toString();
+    const target = qs ? `${pathname}?${qs}` : pathname;
+    router.replace(target, { scroll: false });
+  }, [searchQuery, selectedSubcategory, priceFilter, availabilityFilter, sortBy, pathname, router]);
+
+  const navigateToCategory = (categoryId: string) => {
+    if (categoryId === 'all') {
+      router.push('/shop');
+      return;
+    }
+    const cat = CATEGORIES.find((c) => c.id === categoryId || c.slug === categoryId);
+    router.push(`/shop/${cat?.slug || categoryId}`);
+  };
 
   const activeCategoryInfo = useMemo(() => {
     return CATEGORIES.find((c) => c.id === selectedCategory);
@@ -218,17 +255,17 @@ export default function ShopCatalog({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs text-stone-500 font-mono">
-          <button 
-            type="button" 
+          <Link
+            href="/shop"
             onClick={() => {
               setSelectedCategory('all');
               setSelectedSubcategory('all');
               setSearchQuery('');
-            }} 
+            }}
             className="hover:text-[#7A1F2B] transition-colors"
           >
             Shop All
-          </button>
+          </Link>
           <ChevronRight className="w-3 h-3 text-stone-400" />
           <span className="text-stone-800 font-bold uppercase tracking-wider">
             {activeCategoryInfo ? activeCategoryInfo.name : 'All Butcher Departments'}
@@ -317,12 +354,8 @@ export default function ShopCatalog({
 
           {/* Quick Category Chips for Mobile */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory('all');
-                setSelectedSubcategory('all');
-              }}
+            <Link
+              href="/shop"
               className={`px-3 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border transition-colors ${
                 selectedCategory === 'all'
                   ? 'bg-[#151515] text-white border-[#151515]'
@@ -330,15 +363,11 @@ export default function ShopCatalog({
               }`}
             >
               All Cuts ({categoryCounts.all})
-            </button>
+            </Link>
             {CATEGORIES.map((cat) => (
-              <button
+              <Link
                 key={cat.id}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(cat.id);
-                  setSelectedSubcategory('all');
-                }}
+                href={`/shop/${cat.slug || cat.id}`}
                 className={`px-3 py-1.5 rounded-sm text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border transition-colors ${
                   selectedCategory === cat.id
                     ? 'bg-[#7A1F2B] text-white border-[#7A1F2B]'
@@ -346,7 +375,7 @@ export default function ShopCatalog({
                 }`}
               >
                 {cat.name} ({categoryCounts[cat.id] || 0})
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -451,14 +480,10 @@ export default function ShopCatalog({
               </div>
 
               <div className="space-y-1 max-h-[380px] overflow-y-auto pr-1">
-                {/* All Cuts Button */}
-                <button
-                  type="button"
+                {/* All Cuts Link */}
+                <Link
                   id="category-filter-all"
-                  onClick={() => {
-                    setSelectedCategory('all');
-                    setSelectedSubcategory('all');
-                  }}
+                  href="/shop"
                   className={`w-full text-left px-3 py-2 rounded-sm text-xs font-medium flex items-center justify-between transition-all ${
                     selectedCategory === 'all'
                       ? 'bg-[#7A1F2B] text-white font-bold shadow-xs'
@@ -475,7 +500,7 @@ export default function ShopCatalog({
                   >
                     {categoryCounts.all}
                   </span>
-                </button>
+                </Link>
 
                 {/* Individual Categories */}
                 {CATEGORIES.map((cat) => {
@@ -483,14 +508,10 @@ export default function ShopCatalog({
                   const count = categoryCounts[cat.id] || 0;
 
                   return (
-                    <button
+                    <Link
                       key={cat.id}
-                      type="button"
                       id={`category-filter-${cat.id}`}
-                      onClick={() => {
-                        setSelectedCategory(cat.id);
-                        setSelectedSubcategory('all');
-                      }}
+                      href={`/shop/${cat.slug || cat.id}`}
                       className={`w-full text-left px-3 py-2 rounded-sm text-xs transition-all flex items-center justify-between ${
                         isSelected
                           ? 'bg-[#7A1F2B] text-white font-bold shadow-xs'
@@ -507,7 +528,7 @@ export default function ShopCatalog({
                       >
                         {count}
                       </span>
-                    </button>
+                    </Link>
                   );
                 })}
               </div>
@@ -721,6 +742,7 @@ export default function ShopCatalog({
                     <button
                       type="button"
                       onClick={() => {
+                        navigateToCategory('all');
                         setSelectedCategory('all');
                         setSelectedSubcategory('all');
                       }}
@@ -817,7 +839,10 @@ export default function ShopCatalog({
                   {selectedCategory !== 'all' && searchQuery.trim() && (
                     <button
                       type="button"
-                      onClick={() => setSelectedCategory('all')}
+                      onClick={() => {
+                        setSelectedCategory('all');
+                        navigateToCategory('all');
+                      }}
                       className="px-4 py-2.5 bg-[#7A1F2B] hover:bg-[#5A1720] text-white text-xs font-bold uppercase tracking-wider rounded-sm transition-colors"
                     >
                       Search &ldquo;{searchQuery}&rdquo; in All Categories
@@ -860,7 +885,6 @@ export default function ShopCatalog({
                       {/* Product Image Box (1:1 Aspect Ratio) */}
                       <Link
                         href={`/product/${product.id}`}
-                        onClick={() => onSelectProduct?.(product)}
                         className="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer block"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -892,7 +916,7 @@ export default function ShopCatalog({
                             </span>
                           </div>
 
-                          <Link href={`/product/${product.id}`} onClick={() => onSelectProduct?.(product)}>
+                          <Link href={`/product/${product.id}`}>
                             <h3
                               className="font-serif text-base font-bold text-[#151515] group-hover:text-[#7A1F2B] transition-colors cursor-pointer line-clamp-1 mb-1.5"
                             >
@@ -949,7 +973,6 @@ export default function ShopCatalog({
                           <div className="grid grid-cols-2 gap-2">
                             <Link
                               href={`/product/${product.id}`}
-                              onClick={() => onSelectProduct?.(product)}
                               className="w-full bg-white hover:bg-[#F8F5EF] text-stone-800 text-[11px] font-bold uppercase tracking-wider py-2 px-2 rounded-sm border border-[#EAE6DF] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />

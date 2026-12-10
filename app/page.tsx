@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
@@ -14,26 +15,17 @@ import BlogSection from '@/components/BlogSection';
 import SeoContentSection from '@/components/SeoContentSection';
 import FaqSection from '@/components/FaqSection';
 import Footer from '@/components/Footer';
-import ShopCatalog from '@/components/ShopCatalog';
-import WholesaleView from '@/components/WholesaleView';
-import AboutView from '@/components/AboutView';
-import ContactView from '@/components/ContactView';
-import ProductDetailModal from '@/components/ProductDetailModal';
 import DeliveryComplianceModal from '@/components/DeliveryComplianceModal';
 import BlueprintCenterModal from '@/components/BlueprintCenterModal';
 import CartDrawer from '@/components/CartDrawer';
 import MobileBottomNav from '@/components/MobileBottomNav';
 import SearchModal from '@/components/SearchModal';
-import { Product, CartItem, BlogPost } from '@/lib/types';
+import { Product, CartItem } from '@/lib/types';
 import { BUSINESS_CONFIG, CATEGORIES } from '@/lib/data';
-import { Search, User, X } from 'lucide-react';
+import { User } from 'lucide-react';
 
 export default function HomePage() {
   const router = useRouter();
-
-  // Navigation & View State
-  const [currentView, setCurrentView] = useState<string>('home');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   // Modals & Drawers State
   const [cartOpen, setCartOpen] = useState(false);
@@ -42,7 +34,6 @@ export default function HomePage() {
   const [blueprintModalOpen, setBlueprintModalOpen] = useState(false);
   const [complianceModalOpen, setComplianceModalOpen] = useState(false);
   const [complianceInitialSection, setComplianceInitialSection] = useState<string>('delivery-info');
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
 
   // Cart Items State with localStorage sync
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
@@ -106,47 +97,6 @@ export default function HomePage() {
       window.removeEventListener('pt_cart_updated', handleStorage);
     };
   }, []);
-
-  const [headerSearchQuery, setHeaderSearchQuery] = useState('');
-
-  // Navigation Handlers - Push real URL paths for proper browser history
-  const handleNavigate = (view: string, categoryId?: string) => {
-    if (view === 'category' && categoryId) {
-      const cat = CATEGORIES.find((c) => c.id === categoryId || c.slug === categoryId);
-      router.push(`/shop/${cat?.slug || categoryId}`);
-      return;
-    }
-    if (view === 'shop') {
-      if (categoryId && categoryId !== 'all') {
-        const cat = CATEGORIES.find((c) => c.id === categoryId || c.slug === categoryId);
-        router.push(`/shop/${cat?.slug || categoryId}`);
-      } else {
-        router.push('/shop');
-      }
-      return;
-    }
-    if (view === 'wholesale') {
-      router.push('/wholesale');
-      return;
-    }
-    if (view === 'about') {
-      router.push('/about');
-      return;
-    }
-    if (view === 'contact') {
-      router.push('/contact');
-      return;
-    }
-    if (view === 'blog') {
-      router.push('/blog');
-      return;
-    }
-    if (view === 'home') {
-      router.push('/');
-      return;
-    }
-    router.push(`/${view}`);
-  };
 
   // Cart Operations
   const handleAddToCart = (product: Product, weight: string, quantity: number) => {
@@ -223,14 +173,6 @@ export default function HomePage() {
     setComplianceModalOpen(true);
   };
 
-  const handleHeaderSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (headerSearchQuery.trim()) {
-      setSearchModalOpen(false);
-      router.push(`/shop?q=${encodeURIComponent(headerSearchQuery.trim())}`);
-    }
-  };
-
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   // Structured Data Schema for Google Indexing & Rich Sitelinks
@@ -293,8 +235,7 @@ export default function HomePage() {
 
       {/* Global Header with Sticky Mega-Menu & Banner */}
       <Header
-        currentView={currentView}
-        onNavigate={handleNavigate}
+        currentView="home"
         cartCount={totalCartCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchModalOpen(true)}
@@ -303,112 +244,56 @@ export default function HomePage() {
         onOpenBlueprint={() => setBlueprintModalOpen(true)}
       />
 
-      {/* Main Dynamic View Content */}
+      {/* Main Homepage Content */}
       <main className="flex-grow">
-        {currentView === 'home' && (
-          <>
-            {/* 1. Hero Section */}
-            <Hero
-              onShopBeef={() => handleNavigate('category', 'beef')}
-              onExploreMeatPacks={() => handleNavigate('category', 'packs')}
-              onViewAll={() => handleNavigate('shop')}
-              onWholesale={() => handleNavigate('wholesale')}
-              onOpenCompliance={handleOpenCompliance}
-            />
+        {/* 1. Hero Section */}
+        <Hero onOpenCompliance={handleOpenCompliance} />
 
-            {/* 2. Shop by Category Grid */}
-            <CategoryGrid
-              onSelectCategory={(catId) => {
-                const cat = CATEGORIES.find((c) => c.id === catId || c.slug === catId);
-                router.push(`/shop/${cat?.slug || catId}`);
-              }}
-            />
+        {/* 2. Shop by Category Grid */}
+        <CategoryGrid />
 
-            {/* 3. Featured Meat Cuts */}
-            <FeaturedProducts
-              onSelectProduct={(product) => router.push(`/product/${product.id}`)}
-              onAddToCart={handleAddToCart}
-              onOpenCompliance={handleOpenCompliance}
-            />
+        {/* 3. Featured Meat Cuts */}
+        <FeaturedProducts
+          onAddToCart={handleAddToCart}
+          onOpenCompliance={handleOpenCompliance}
+        />
 
-            {/* 4. Why Choose Us & 5. How It Works (Static background on scroll ending at "What Customers Say") */}
-            <StaticParallaxContainer
-              id="why-choose-us-static-parallax-container"
-              bgImageUrl="/why-choose-bg.jpg"
-              webpUrl="/why-choose-bg.webp"
-              altText="Why Customers Choose Our Online Butcher - Premium Australian MSA Beef, Wagyu & Carcass Shares"
-            >
-              {/* 4. Why Choose Us / Trust Badges */}
-              <WhyChooseUs onOpenCompliance={handleOpenCompliance} />
+        {/* 4. Why Choose Us & 5. How It Works (Static background on scroll ending at "What Customers Say") */}
+        <StaticParallaxContainer
+          id="why-choose-us-static-parallax-container"
+          bgImageUrl="/why-choose-bg.jpg"
+          webpUrl="/why-choose-bg.webp"
+          altText="Why Customers Choose Our Online Butcher - Premium Australian MSA Beef, Wagyu & Carcass Shares"
+        >
+          {/* 4. Why Choose Us / Trust Badges */}
+          <WhyChooseUs onOpenCompliance={handleOpenCompliance} />
 
-              {/* 5. How It Works (3-Step Ordering & Cold Chain) */}
-              <HowItWorks
-                onShopNow={() => handleNavigate('shop')}
-                onOpenCompliance={handleOpenCompliance}
-              />
-            </StaticParallaxContainer>
+          {/* 5. How It Works (3-Step Ordering & Cold Chain) */}
+          <HowItWorks onOpenCompliance={handleOpenCompliance} />
+        </StaticParallaxContainer>
 
-            {/* 6. Reviews & Social Proof - "What Customers Say" (static background ends here) */}
-            <ReviewSection />
+        {/* 6. Reviews & Social Proof - "What Customers Say" (static background ends here) */}
+        <ReviewSection />
 
-            {/* 7. Blog / Recipes & Storage Guides */}
-            <BlogSection onNavigate={handleNavigate} />
+        {/* 7. Blog / Recipes & Storage Guides */}
+        <BlogSection />
 
-            {/* 8. SEO Rich Content & 9. Homepage FAQs (Static background on scroll ending at Footer) */}
-            <StaticParallaxContainer
-              id="seo-faq-static-parallax-container"
-              bgImageUrl="/how-to-buy-beef-bg.jpg"
-              altText="How to Buy Beef Online in Australia: Quality, Convenience & Cold-Chain Delivery"
-            >
-              {/* 8. SEO Rich Content (Buy Beef Online Australia) */}
-              <SeoContentSection
-                onNavigate={handleNavigate}
-                onOpenCompliance={handleOpenCompliance}
-              />
+        {/* 8. SEO Rich Content & 9. Homepage FAQs (Static background on scroll ending at Footer) */}
+        <StaticParallaxContainer
+          id="seo-faq-static-parallax-container"
+          bgImageUrl="/how-to-buy-beef-bg.jpg"
+          altText="How to Buy Beef Online in Australia: Quality, Convenience & Cold-Chain Delivery"
+        >
+          {/* 8. SEO Rich Content (Buy Beef Online Australia) */}
+          <SeoContentSection onOpenCompliance={handleOpenCompliance} />
 
-              {/* 9. Homepage FAQs */}
-              <FaqSection onOpenCompliance={handleOpenCompliance} />
-            </StaticParallaxContainer>
-          </>
-        )}
-
-        {currentView === 'shop' && (
-          <ShopCatalog
-            initialCategory={selectedCategory}
-            onSelectProduct={(product) => setActiveProduct(product)}
-            onAddToCart={handleAddToCart}
-            onOpenCompliance={handleOpenCompliance}
-          />
-        )}
-
-        {currentView === 'wholesale' && (
-          <WholesaleView onOpenCompliance={handleOpenCompliance} />
-        )}
-
-        {currentView === 'about' && (
-          <AboutView
-            onNavigate={handleNavigate}
-            onOpenCompliance={handleOpenCompliance}
-          />
-        )}
-
-        {currentView === 'contact' && (
-          <ContactView
-            onNavigate={handleNavigate}
-            onOpenCompliance={handleOpenCompliance}
-          />
-        )}
-
-        {currentView === 'blog' && (
-          <div className="py-12">
-            <BlogSection />
-          </div>
-        )}
+          {/* 9. Homepage FAQs */}
+          <FaqSection onOpenCompliance={handleOpenCompliance} />
+        </StaticParallaxContainer>
       </main>
 
       {/* Global Footer */}
       <Footer
-        onNavigate={handleNavigate}
         onOpenCompliance={handleOpenCompliance}
         onOpenBlueprint={() => setBlueprintModalOpen(true)}
       />
@@ -424,16 +309,7 @@ export default function HomePage() {
         onOpenCompliance={handleOpenCompliance}
       />
 
-      {/* 2. Product Detail Modal */}
-      <ProductDetailModal
-        product={activeProduct}
-        onClose={() => setActiveProduct(null)}
-        onAddToCart={handleAddToCart}
-        onSelectProduct={(p) => router.push(`/product/${p.id}`)}
-        onOpenCompliance={handleOpenCompliance}
-      />
-
-      {/* 3. Delivery & Food Safety Compliance Hub Modal */}
+      {/* 2. Delivery & Food Safety Compliance Hub Modal */}
       {complianceModalOpen && (
         <DeliveryComplianceModal
           initialSectionId={complianceInitialSection}
@@ -441,13 +317,13 @@ export default function HomePage() {
         />
       )}
 
-      {/* 4. SEO & Spec Architecture Center Modal */}
+      {/* 3. SEO & Spec Architecture Center Modal */}
       <BlueprintCenterModal
         isOpen={blueprintModalOpen}
         onClose={() => setBlueprintModalOpen(false)}
       />
 
-      {/* 5. Quick Search Modal with dynamic filtering & grid layout */}
+      {/* 4. Quick Search Modal with dynamic filtering & grid layout */}
       <SearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}
@@ -467,7 +343,7 @@ export default function HomePage() {
         }}
       />
 
-      {/* 6. Customer Account Login Placeholder Modal */}
+      {/* 5. Customer Account Login Placeholder Modal */}
       {accountModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-stone-200 animate-fade-in text-stone-900 text-center">
@@ -491,16 +367,13 @@ export default function HomePage() {
               >
                 Continue as Guest
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAccountModalOpen(false);
-                  handleNavigate('wholesale');
-                }}
-                className="w-full py-2 bg-stone-100 text-stone-700 font-semibold text-xs rounded-lg hover:bg-stone-200"
+              <Link
+                href="/wholesale"
+                onClick={() => setAccountModalOpen(false)}
+                className="block w-full py-2 bg-stone-100 text-stone-700 font-semibold text-xs rounded-lg hover:bg-stone-200 text-center"
               >
                 Trade / Wholesale Account Login
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -508,10 +381,8 @@ export default function HomePage() {
 
       {/* Mobile Sticky Quick Navigation Bar */}
       <MobileBottomNav
-        currentView={currentView}
-        selectedCategory={selectedCategory}
+        currentView="home"
         cartCount={totalCartCount}
-        onNavigate={handleNavigate}
         onOpenCart={() => setCartOpen(true)}
       />
     </div>

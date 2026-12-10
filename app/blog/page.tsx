@@ -13,13 +13,7 @@ export default function BlogPage() {
       showBackBar={true}
     >
       <div className="py-6">
-        <BlogSection
-          onNavigate={(view) => {
-            if (typeof window !== 'undefined') {
-              window.location.href = view === 'home' ? '/' : `/${view}`;
-            }
-          }}
-        />
+        <BlogSection />
       </div>
     </SiteLayout>
   );

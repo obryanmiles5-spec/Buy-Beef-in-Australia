@@ -1,14 +1,15 @@
 'use client';
 
+import Link from 'next/link';
 import { ShieldCheck, Truck, Award, Users, HeartHandshake, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { BUSINESS_CONFIG } from '@/lib/data';
 
 interface AboutViewProps {
-  onNavigate: (view: string) => void;
+  onNavigate?: (view: string) => void;
   onOpenCompliance: (sectionId?: string) => void;
 }
 
-export default function AboutView({ onNavigate, onOpenCompliance }: AboutViewProps) {
+export default function AboutView({ onOpenCompliance }: AboutViewProps) {
   return (
     <div id="about-us-page-view" className="py-12 sm:py-16 bg-[#F8F5EF] text-[#151515] font-sans">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -156,21 +157,19 @@ export default function AboutView({ onNavigate, onOpenCompliance }: AboutViewPro
             Explore our master butcher departments or reach out to our team at {BUSINESS_CONFIG.email} for custom wholesale and home delivery inquiries.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('shop')}
+            <Link
+              href="/shop"
               className="bg-[#7A1F2B] hover:bg-[#5F1721] text-white text-xs sm:text-sm font-semibold py-2.5 px-6 rounded-lg transition-colors flex items-center gap-2 shadow-sm"
             >
               <span>Shop Meat Catalog</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            </Link>
+            <Link
+              href="/contact"
               className="bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs sm:text-sm font-semibold py-2.5 px-6 rounded-lg transition-colors"
             >
               Contact Butcher Team
-            </button>
+            </Link>
           </div>
         </div>
       </div>

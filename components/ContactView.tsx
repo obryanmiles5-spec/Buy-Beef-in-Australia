@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { 
   Phone, 
   Mail, 
@@ -15,11 +16,11 @@ import {
 import { BUSINESS_CONFIG } from '@/lib/data';
 
 interface ContactViewProps {
-  onNavigate: (view: string) => void;
+  onNavigate?: (view: string) => void;
   onOpenCompliance: (sectionId?: string) => void;
 }
 
-export default function ContactView({ onNavigate, onOpenCompliance }: ContactViewProps) {
+export default function ContactView({ onOpenCompliance }: ContactViewProps) {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -103,21 +104,19 @@ export default function ContactView({ onNavigate, onOpenCompliance }: ContactVie
             </div>
 
             <div className="pt-8 border-t border-stone-800 mt-8 space-y-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('wholesale')}
-                className="w-full bg-stone-900 hover:bg-stone-800 text-[#C7903E] text-xs font-semibold py-2.5 px-3 rounded border border-stone-800 text-center"
+              <Link
+                href="/wholesale"
+                className="block w-full bg-stone-900 hover:bg-stone-800 text-[#C7903E] text-xs font-semibold py-2.5 px-3 rounded border border-stone-800 text-center"
               >
                 Need Commercial Pricing? Wholesale Enquiries →
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('shop')}
+              </Link>
+              <Link
+                href="/shop"
                 className="w-full bg-[#7A1F2B] hover:bg-[#5F1721] text-white text-xs font-semibold py-2.5 px-3 rounded text-center flex items-center justify-center gap-1.5"
               >
                 <span>Shop Meat Catalog Now</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </div>
           </div>
 

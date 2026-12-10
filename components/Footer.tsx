@@ -11,7 +11,7 @@ interface FooterProps {
   onOpenBlueprint?: () => void;
 }
 
-export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
+export default function Footer({ onOpenCompliance }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -26,7 +26,7 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
               <div className="mb-2">
-                <Link href="/" onClick={() => onNavigate?.('home')} className="inline-block cursor-pointer">
+                <Link href="/" className="inline-block cursor-pointer">
                   <BrandLogo variant="footer" />
                 </Link>
               </div>
@@ -73,7 +73,6 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
                 <Link
                   key={cat.id}
                   href={`/shop/${cat.slug || cat.id}`}
-                  onClick={() => onNavigate?.('category', cat.id)}
                   className="hover:text-[#7A1F2B] hover:translate-x-0.5 transition-all text-left flex items-center gap-1 py-0.5 text-stone-600 truncate cursor-pointer"
                 >
                   <span className="text-[#C7903E] text-[9px]">›</span>
@@ -92,7 +91,6 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
               <li>
                 <Link
                   href="/contact"
-                  onClick={() => onNavigate?.('contact')}
                   className="hover:text-[#7A1F2B] hover:translate-x-0.5 transition-all text-left flex items-center gap-1 py-0.5 cursor-pointer"
                 >
                   <span className="text-[#C7903E] text-[9px]">›</span>
@@ -141,7 +139,6 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
               <li>
                 <Link
                   href="/about"
-                  onClick={() => onNavigate?.('about')}
                   className="hover:text-[#7A1F2B] hover:translate-x-0.5 transition-all text-left flex items-center gap-1 py-0.5 cursor-pointer"
                 >
                   <span className="text-[#C7903E] text-[9px]">›</span>
@@ -151,7 +148,6 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
               <li>
                 <Link
                   href="/blog"
-                  onClick={() => onNavigate?.('blog')}
                   className="hover:text-[#7A1F2B] hover:translate-x-0.5 transition-all text-left flex items-center gap-1 py-0.5 cursor-pointer"
                 >
                   <span className="text-[#C7903E] text-[9px]">›</span>
@@ -161,7 +157,6 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
               <li>
                 <Link
                   href="/wholesale"
-                  onClick={() => onNavigate?.('wholesale')}
                   className="hover:text-[#7A1F2B] hover:translate-x-0.5 transition-all text-left flex items-center gap-1 py-0.5 cursor-pointer font-medium text-[#7A1F2B]"
                 >
                   <span className="text-[#C7903E] text-[9px]">›</span>
@@ -171,7 +166,6 @@ export default function Footer({ onNavigate, onOpenCompliance }: FooterProps) {
               <li>
                 <Link
                   href="/shop"
-                  onClick={() => onNavigate?.('shop')}
                   className="hover:text-[#7A1F2B] hover:translate-x-0.5 transition-all text-left flex items-center gap-1 py-0.5 cursor-pointer font-medium"
                 >
                   <span className="text-[#C7903E] text-[9px]">›</span>

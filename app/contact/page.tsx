@@ -12,14 +12,7 @@ export default function ContactPage() {
       backFallbackLabel="Back to Home"
       showBackBar={true}
     >
-      <ContactView
-        onNavigate={(view) => {
-          if (typeof window !== 'undefined') {
-            window.location.href = view === 'home' ? '/' : `/${view}`;
-          }
-        }}
-        onOpenCompliance={() => {}}
-      />
+      <ContactView onOpenCompliance={() => {}} />
     </SiteLayout>
   );
 }

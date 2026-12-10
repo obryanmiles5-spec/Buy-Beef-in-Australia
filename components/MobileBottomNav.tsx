@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ShoppingBag, Home, Phone, Layers, Store } from 'lucide-react';
 import { BUSINESS_CONFIG } from '@/lib/data';
 
@@ -16,9 +17,13 @@ export default function MobileBottomNav({
   currentView = 'home',
   selectedCategory = 'all',
   cartCount,
-  onNavigate,
   onOpenCart,
 }: MobileBottomNavProps) {
+  const pathname = usePathname();
+  const isHome = pathname ? pathname === '/' : currentView === 'home';
+  const isShares = pathname ? pathname === '/shop/beef' : currentView === 'shop' && selectedCategory === 'beef';
+  const isShop = pathname ? (pathname === '/shop' || (pathname.startsWith('/shop/') && !isShares)) : currentView === 'shop' && selectedCategory === 'all';
+
   return (
     <nav
       id="mobile-bottom-navigation"
@@ -30,9 +35,8 @@ export default function MobileBottomNav({
         <Link
           id="mobile-bottom-home-btn"
           href="/"
-          onClick={() => onNavigate?.('home')}
           className={`flex flex-col items-center justify-center py-1 min-h-[48px] rounded-sm transition-colors ${
-            currentView === 'home'
+            isHome
               ? 'text-[#7A1F2B] font-bold'
               : 'text-stone-500 hover:text-[#151515]'
           }`}
@@ -46,9 +50,8 @@ export default function MobileBottomNav({
         <Link
           id="mobile-bottom-shop-btn"
           href="/shop"
-          onClick={() => onNavigate?.('shop', 'all')}
           className={`flex flex-col items-center justify-center py-1 min-h-[48px] rounded-sm transition-colors ${
-            currentView === 'shop' && selectedCategory === 'all'
+            isShop
               ? 'text-[#7A1F2B] font-bold'
               : 'text-stone-500 hover:text-[#151515]'
           }`}
@@ -62,9 +65,8 @@ export default function MobileBottomNav({
         <Link
           id="mobile-bottom-shares-btn"
           href="/shop/beef"
-          onClick={() => onNavigate?.('shop', 'beef')}
           className={`flex flex-col items-center justify-center py-1 min-h-[48px] rounded-sm transition-colors ${
-            currentView === 'shop' && selectedCategory === 'beef'
+            isShares
               ? 'text-[#7A1F2B] font-bold'
               : 'text-stone-500 hover:text-[#7A1F2B]'
           }`}

@@ -36,10 +36,30 @@ export default function ProductPageClient({ product }: ProductPageClientProps) {
   const [complianceSection, setComplianceSection] = useState('delivery-info');
 
   useEffect(() => {
+    const handleStorage = () => {
+      const saved = localStorage.getItem('pt_cart_items');
+      if (saved) {
+        try {
+          setCartItems(JSON.parse(saved));
+        } catch {
+          // ignore
+        }
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    window.addEventListener('pt_cart_updated', handleStorage);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('pt_cart_updated', handleStorage);
+    };
+  }, []);
+
+  const syncCart = (updated: CartItem[]) => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('pt_cart_items', JSON.stringify(cartItems));
+      localStorage.setItem('pt_cart_items', JSON.stringify(updated));
+      window.dispatchEvent(new Event('pt_cart_updated'));
     }
-  }, [cartItems]);
+  };
 
   const handleAddToCart = (prod: Product, weight: string, qty: number) => {
     const option = prod.weightOptions.find(w => w.weight === weight) || prod.weightOptions[0];
@@ -47,30 +67,43 @@ export default function ProductPageClient({ product }: ProductPageClientProps) {
 
     setCartItems(prev => {
       const existing = prev.findIndex(item => item.product.id === prod.id && item.selectedWeight === weight);
+      let updated: CartItem[];
       if (existing > -1) {
-        const copy = [...prev];
-        copy[existing].quantity += qty;
-        return copy;
+        updated = [...prev];
+        updated[existing].quantity += qty;
+      } else {
+        updated = [...prev, { product: prod, selectedWeight: weight, quantity: qty, pricePerUnit: unitPrice }];
       }
-      return [...prev, { product: prod, selectedWeight: weight, quantity: qty, pricePerUnit: unitPrice }];
+      syncCart(updated);
+      return updated;
     });
   };
 
   const handleUpdateQuantity = (index: number, newQty: number) => {
     setCartItems(prev => {
-      if (newQty <= 0) return prev.filter((_, i) => i !== index);
-      const copy = [...prev];
-      copy[index].quantity = newQty;
-      return copy;
+      let updated: CartItem[];
+      if (newQty <= 0) {
+        updated = prev.filter((_, i) => i !== index);
+      } else {
+        updated = [...prev];
+        updated[index].quantity = newQty;
+      }
+      syncCart(updated);
+      return updated;
     });
   };
 
   const handleRemoveItem = (index: number) => {
-    setCartItems(prev => prev.filter((_, i) => i !== index));
+    setCartItems(prev => {
+      const updated = prev.filter((_, i) => i !== index);
+      syncCart(updated);
+      return updated;
+    });
   };
 
   const handleClearCart = () => {
     setCartItems([]);
+    syncCart([]);
   };
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
@@ -84,23 +117,6 @@ export default function ProductPageClient({ product }: ProductPageClientProps) {
       {/* Sitewide Header */}
       <Header
         currentView="shop"
-        onNavigate={(view, cat) => {
-          if (view === 'category' && cat) {
-            const categoryMatch = CATEGORIES.find((c) => c.id === cat || c.slug === cat);
-            router.push(`/shop/${categoryMatch?.slug || cat}`);
-          } else if (view === 'shop') {
-            if (cat && cat !== 'all') {
-              const categoryMatch = CATEGORIES.find((c) => c.id === cat || c.slug === cat);
-              router.push(`/shop/${categoryMatch?.slug || cat}`);
-            } else {
-              router.push('/shop');
-            }
-          } else if (view === 'home') {
-            router.push('/');
-          } else {
-            router.push(`/${view}`);
-          }
-        }}
         cartCount={totalCartCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
@@ -184,18 +200,6 @@ export default function ProductPageClient({ product }: ProductPageClientProps) {
 
       {/* Footer */}
       <Footer 
-        onNavigate={(view, cat) => {
-          if (view === 'category' && cat) {
-            const categoryMatch = CATEGORIES.find((c) => c.id === cat || c.slug === cat);
-            router.push(`/shop/${categoryMatch?.slug || cat}`);
-          } else if (view === 'shop') {
-            router.push(cat && cat !== 'all' ? `/shop/${cat}` : '/shop');
-          } else if (view === 'home') {
-            router.push('/');
-          } else {
-            router.push(`/${view}`);
-          }
-        }}
         onOpenCompliance={(sec) => {
           setComplianceSection(sec || 'delivery-info');
           setComplianceModalOpen(true);
@@ -236,9 +240,6 @@ export default function ProductPageClient({ product }: ProductPageClientProps) {
       <MobileBottomNav
         currentView="shop"
         selectedCategory={product.category}
-        onNavigate={(view, cat) => {
-          window.location.href = view === 'shop' && cat ? `/shop/${cat}` : `/${view === 'home' ? '' : view}`;
-        }}
         cartCount={totalCartCount}
         onOpenCart={() => setCartOpen(true)}
       />

@@ -179,7 +179,6 @@ export default function SiteLayout({
       {/* Sitewide Global Header */}
       <Header
         currentView={currentView}
-        onNavigate={handleNavigate}
         cartCount={totalCartCount}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
@@ -231,7 +230,6 @@ export default function SiteLayout({
 
       {/* Sitewide Footer */}
       <Footer
-        onNavigate={handleNavigate}
         onOpenCompliance={(sec) => {
           setComplianceSection(sec || 'delivery-info');
           setComplianceModalOpen(true);
@@ -258,14 +256,18 @@ export default function SiteLayout({
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
         onSelectProduct={(prod) => {
-          window.location.href = `/product/${prod.id}`;
+          setSearchOpen(false);
+          router.push(`/product/${prod.id}`);
         }}
         onAddToCart={handleAddToCart}
         onNavigateToShop={(term, catId) => {
+          setSearchOpen(false);
           if (catId && catId !== 'all') {
-            window.location.href = `/shop/${catId}`;
+            const matchedCat = CATEGORIES.find((c) => c.id === catId || c.slug === catId);
+            const target = `/shop/${matchedCat?.slug || catId}`;
+            router.push(term ? `${target}?q=${encodeURIComponent(term)}` : target);
           } else {
-            window.location.href = '/shop';
+            router.push(term ? `/shop?q=${encodeURIComponent(term)}` : '/shop');
           }
         }}
       />
@@ -291,7 +293,6 @@ export default function SiteLayout({
         currentView={currentView}
         selectedCategory="all"
         cartCount={totalCartCount}
-        onNavigate={handleNavigate}
         onOpenCart={() => setCartOpen(true)}
       />
     </div>

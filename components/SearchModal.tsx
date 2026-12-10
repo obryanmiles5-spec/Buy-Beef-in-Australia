@@ -136,10 +136,14 @@ export default function SearchModal({
     if (onNavigateToShop) {
       onNavigateToShop(searchQuery.trim(), selectedCategory !== 'all' ? selectedCategory : undefined);
     } else {
-      const params = new URLSearchParams();
-      if (searchQuery.trim()) params.set('q', searchQuery.trim());
-      if (selectedCategory !== 'all') params.set('cat', selectedCategory);
-      router.push(`/shop?${params.toString()}`);
+      const term = searchQuery.trim();
+      const matchedCat =
+        selectedCategory !== 'all'
+          ? CATEGORIES.find((c) => c.id === selectedCategory || c.slug === selectedCategory)
+          : undefined;
+      const basePath = matchedCat ? `/shop/${matchedCat.slug || matchedCat.id}` : '/shop';
+      const url = term ? `${basePath}?q=${encodeURIComponent(term)}` : basePath;
+      router.push(url);
     }
   };
 

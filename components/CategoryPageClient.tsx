@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowLeft, ShoppingBag, ShieldCheck, Truck, Check, Sparkles } from 'lucide-react';
 import SiteLayout from '@/components/SiteLayout';
 import { Category, Product } from '@/lib/types';
@@ -18,6 +19,7 @@ export default function CategoryPageClient({
   products,
   categorySlug,
 }: CategoryPageClientProps) {
+  const router = useRouter();
   const [addedCutId, setAddedCutId] = useState<string | null>(null);
 
   const handleQuickAdd = (product: Product) => {
@@ -165,9 +167,9 @@ export default function CategoryPageClient({
               type="button"
               onClick={() => {
                 if (typeof window !== 'undefined' && window.history.length > 1) {
-                  window.history.back();
+                  router.back();
                 } else {
-                  window.location.href = '/shop';
+                  router.push('/shop');
                 }
               }}
               className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-700 hover:text-[#7A1F2B] px-3 py-1.5 bg-white border border-stone-200 rounded-sm hover:border-[#7A1F2B] transition-colors shadow-xs"
@@ -338,9 +340,9 @@ export default function CategoryPageClient({
               type="button"
               onClick={() => {
                 if (typeof window !== 'undefined' && window.history.length > 1) {
-                  window.history.back();
+                  router.back();
                 } else {
-                  window.location.href = '/shop';
+                  router.push('/shop');
                 }
               }}
               className="px-4 py-2 bg-white border border-stone-300 text-stone-800 text-xs font-bold uppercase tracking-wider rounded-sm hover:border-[#7A1F2B] hover:text-[#7A1F2B] transition-colors"
