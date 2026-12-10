@@ -73,6 +73,59 @@ function formatCurrency(value: unknown): string {
   return Number.isFinite(num) ? `$${num.toFixed(2)} AUD` : '$0.00 AUD';
 }
 
+function normalizeEnvValue(raw: string | undefined): string {
+  if (!raw) return '';
+  let val = raw.trim();
+  if (
+    (val.startsWith('"') && val.endsWith('"') && val.length >= 2) ||
+    (val.startsWith("'") && val.endsWith("'") && val.length >= 2)
+  ) {
+    val = val.slice(1, -1).trim();
+  }
+  return val;
+}
+
+function normalizeMailFrom(raw: string | undefined, fallbackUser: string): string {
+  const cleaned = normalizeEnvValue(raw).replace(/\\"/g, '"').trim();
+  if (cleaned) return cleaned;
+  return fallbackUser ? `"Pasture and Tide Orders" <${fallbackUser}>` : '';
+}
+
+interface SmtpErrorShape {
+  code?: string;
+  responseCode?: number;
+  command?: string;
+  message?: string;
+}
+
+function getSafeSmtpErrorMessage(err: unknown): string {
+  const smtpErr = (err && typeof err === 'object' ? err : {}) as SmtpErrorShape;
+  const code = typeof smtpErr.code === 'string' ? smtpErr.code.toUpperCase() : '';
+  const responseCode = typeof smtpErr.responseCode === 'number' ? smtpErr.responseCode : 0;
+  const command = typeof smtpErr.command === 'string' ? smtpErr.command.toUpperCase() : '';
+  const msg = smtpErr.message || (err instanceof Error ? err.message : '');
+
+  if (code === 'EAUTH' || responseCode === 535 || /auth|invalid credentials/i.test(msg)) {
+    return 'Zoho SMTP authentication failed. Verify SMTP_USER, ensure SMTP_PASS is a Zoho App Password, and confirm SMTP_HOST matches your Zoho region (smtp.zoho.com.au or smtp.zoho.com).';
+  }
+  if (responseCode === 553 || responseCode === 550 || command === 'MAIL FROM' || /relay|sender/i.test(msg)) {
+    return 'Zoho SMTP rejected the sender address. Ensure MAIL_FROM uses the same email address (or verified alias) as SMTP_USER.';
+  }
+  if (code === 'EPROTO' || /wrong version number|ssl|tls/i.test(msg)) {
+    return 'SMTP TLS connection mismatch. Use SMTP_PORT=465 with SMTP_SECURE=true, or SMTP_PORT=587 with SMTP_SECURE=false.';
+  }
+  if (
+    code === 'ETIMEDOUT' ||
+    code === 'ECONNREFUSED' ||
+    code === 'ENOTFOUND' ||
+    code === 'EDNS' ||
+    code === 'ESOCKET'
+  ) {
+    return 'Unable to reach the Zoho SMTP server. Verify SMTP_HOST and SMTP_PORT in your environment settings.';
+  }
+  return 'Failed to send your submission via SMTP. Please check your Zoho mail configuration and try again.';
+}
+
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
   try {
@@ -126,24 +179,23 @@ export async function POST(req: NextRequest) {
   }
 
   // Read Zoho SMTP environment variables strictly from server environment
-  const smtpHost = process.env.SMTP_HOST?.trim() || 'smtp.zoho.com.au';
-  const rawPort = process.env.SMTP_PORT?.trim() || '465';
+  const smtpHost = normalizeEnvValue(process.env.SMTP_HOST) || 'smtp.zoho.com.au';
+  const rawPort = normalizeEnvValue(process.env.SMTP_PORT) || '465';
   const parsedPort = Number.parseInt(rawPort, 10);
   const smtpPort = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 465;
-  const envSecure = process.env.SMTP_SECURE?.trim().toLowerCase();
-  const smtpSecure = envSecure ? envSecure === 'true' : smtpPort === 465;
+  const envSecure = normalizeEnvValue(process.env.SMTP_SECURE).toLowerCase();
+  const smtpSecure =
+    smtpPort === 465 ? true : smtpPort === 587 || smtpPort === 25 ? false : envSecure === 'true';
 
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS;
-  const mailFrom =
-    process.env.MAIL_FROM?.trim() ||
-    (smtpUser ? `"Pasture and Tide Orders" <${smtpUser}>` : '');
-  const mailTo = process.env.MAIL_TO?.trim() || smtpUser;
+  const smtpUser = normalizeEnvValue(process.env.SMTP_USER);
+  const smtpPass = normalizeEnvValue(process.env.SMTP_PASS);
+  const mailFrom = normalizeMailFrom(process.env.MAIL_FROM, smtpUser);
+  const mailTo = normalizeEnvValue(process.env.MAIL_TO) || smtpUser;
 
   if (!smtpUser || !smtpPass || !mailFrom || !mailTo) {
     console.error('Missing SMTP environment configuration for /api/contact.');
     return NextResponse.json(
-      { error: 'Email delivery service is not configured on the server.' },
+      { error: 'Email delivery service is not configured on the server. Add SMTP_USER and SMTP_PASS in your environment settings.' },
       { status: 500 }
     );
   }
@@ -336,6 +388,9 @@ export async function POST(req: NextRequest) {
         user: smtpUser,
         pass: smtpPass,
       },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
     });
 
     await transporter.sendMail({
@@ -349,10 +404,18 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (err) {
-    const errMsg = err instanceof Error ? err.message : 'Unknown SMTP error';
-    console.error('Failed to dispatch contact email via SMTP:', errMsg);
+    const smtpErr = (err && typeof err === 'object' ? err : {}) as SmtpErrorShape;
+    console.error('Failed to dispatch contact email via SMTP:', {
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpSecure,
+      code: smtpErr.code,
+      responseCode: smtpErr.responseCode,
+      command: smtpErr.command,
+      message: err instanceof Error ? err.message : 'Unknown SMTP error',
+    });
     return NextResponse.json(
-      { error: 'Failed to send your submission. Please try again shortly.' },
+      { error: getSafeSmtpErrorMessage(err) },
       { status: 500 }
     );
   }
