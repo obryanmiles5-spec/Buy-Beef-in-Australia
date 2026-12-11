@@ -238,12 +238,12 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
       </div>
 
       {/* Slider Main Stage Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 flex flex-col lg:flex-row items-center justify-between min-h-[540px] sm:min-h-[640px]">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-20 lg:py-0 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 min-h-[600px] lg:h-[680px]">
         <div className="max-w-2xl w-full">
           {/* Eyebrow with Natural Tones Gold Rule */}
-          <div className="flex items-center gap-3 mb-3">
-            <span className="w-8 h-[1px] bg-[#C7903E]"></span>
-            <span className="text-[#C7903E] text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase">
+          <div className="flex items-center gap-3 mb-3 min-h-[28px] sm:min-h-[20px]">
+            <span className="w-8 h-[1px] bg-[#C7903E] shrink-0"></span>
+            <span className="text-[#C7903E] text-[10px] sm:text-xs font-bold tracking-[0.25em] sm:tracking-[0.3em] uppercase line-clamp-1">
               {activeSlide.eyebrow}
             </span>
           </div>
@@ -251,7 +251,7 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
           {/* H1 Heading targeting primary butcher keywords */}
           <h1
             key={`title-${activeSlide.id}`}
-            className="font-serif text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-4 animate-fade-in"
+            className="font-serif text-2xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-4 animate-fade-in min-h-[64px] sm:min-h-[120px] lg:min-h-[132px]"
           >
             {activeSlide.titleLead} <br />
             <span className="text-[#C7903E] italic font-normal">{activeSlide.titleAccent}</span>
@@ -260,13 +260,13 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
           {/* Supporting text */}
           <p
             key={`desc-${activeSlide.id}`}
-            className="text-xs sm:text-base text-[#F8F5EF]/80 leading-relaxed mb-6 sm:mb-8 max-w-xl animate-fade-in"
+            className="text-xs sm:text-base text-[#F8F5EF]/80 leading-relaxed mb-6 sm:mb-7 max-w-xl animate-fade-in min-h-[60px] sm:min-h-[78px]"
           >
             {activeSlide.description}
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 mb-8 sm:mb-10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 mb-6 sm:mb-7">
             {/* Primary CTA */}
             <Link
               id={`hero-rev-cta-primary-${activeSlide.id}`}
@@ -316,7 +316,7 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
           </div>
 
           {/* Trust Indicators */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-white/10">
             <div className="flex items-center gap-2.5">
               <div className="p-1.5 rounded-sm bg-white/5 text-[#C7903E] border border-white/10">
                 <ShieldCheck className="w-4 h-4" />
@@ -364,25 +364,35 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
           </div>
         </div>
 
-        {/* High-Resolution Featured Visual Stage (Rev Slider Featured Cut Showcase) */}
-        <div className="w-full lg:w-[460px] xl:w-[500px] shrink-0 mt-8 lg:mt-0">
-          <div
-            key={`stage-${activeSlide.id}`}
-            className="relative rounded-sm overflow-hidden border-2 border-[#C7903E]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-[#1c1c1c] group transition-all duration-500 hover:border-[#C7903E] animate-fade-in"
-          >
-            {/* 100% Crisp High-Res Image Showcase with Exact Identical Height Across Slides */}
-            <div className="relative w-full h-[320px] sm:h-[360px] md:h-[380px] lg:h-[400px] overflow-hidden bg-stone-950">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={activeSlide.image}
-                alt={activeSlide.alt}
-                className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+        {/* High-Resolution Featured Visual Stage (Equal Height & Sides Across All Slides) */}
+        <div className="w-full max-w-[360px] sm:max-w-[420px] lg:w-[440px] lg:max-w-[440px] mx-auto lg:mx-0 shrink-0">
+          <div className="relative rounded-sm overflow-hidden border-2 border-[#C7903E]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-[#1c1c1c] group transition-all duration-500 hover:border-[#C7903E]">
+            {/* Exact Equal Height & Sides (1:1) Across Every Slide */}
+            <div className="relative w-full aspect-square overflow-hidden bg-stone-950">
+              {SLIDES.map((slide, idx) => {
+                const isActive = idx === currentSlide;
+                return (
+                  <div
+                    key={slide.id}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                      isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                );
+              })}
+
               {/* Gradient vignette for rich contrast */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-black/35 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#151515] via-transparent to-black/35 z-10 pointer-events-none" />
 
               {/* Top Bar Badges */}
-              <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
+              <div className="absolute top-3 left-3 flex items-center gap-2 z-20">
                 <div className="bg-[#151515]/90 backdrop-blur-md px-3 py-1 rounded-sm border border-[#C7903E]/40 flex items-center gap-1.5 shadow-md">
                   <span className="w-2 h-2 rounded-full bg-[#C7903E] animate-pulse" />
                   <span className="text-[10px] uppercase font-mono tracking-wider text-[#C7903E] font-bold">
@@ -391,18 +401,18 @@ export default function Hero({ onShopBeef, onExploreMeatPacks, onViewAll, onWhol
                 </div>
               </div>
 
-              <div className="absolute top-3 right-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/20 text-[9px] font-mono tracking-widest text-[#E0AE5C] font-bold shadow-md">
+              <div className="absolute top-3 right-3 z-20 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/20 text-[9px] font-mono tracking-widest text-[#E0AE5C] font-bold shadow-md">
                 ULTRA HD CUT
               </div>
 
               {/* Bottom Cut Details & Direct Action */}
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 bg-gradient-to-t from-[#151515] via-[#151515]/95 to-transparent z-10">
+              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 bg-gradient-to-t from-[#151515] via-[#151515]/95 to-transparent z-20">
                 <div className="flex items-end justify-between gap-3">
-                  <div>
-                    <h3 className="font-serif text-base sm:text-xl font-bold text-white leading-snug drop-shadow-sm">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-base sm:text-xl font-bold text-white leading-snug drop-shadow-sm truncate">
                       {activeSlide.badgeTitle}
                     </h3>
-                    <p className="text-xs text-[#C7903E] font-mono font-medium mt-0.5">
+                    <p className="text-xs text-[#C7903E] font-mono font-medium mt-0.5 truncate">
                       {activeSlide.badgeDetail}
                     </p>
                   </div>
